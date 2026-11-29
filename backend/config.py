@@ -27,8 +27,14 @@ class Settings(BaseSettings):
     GA_MEASUREMENT_ID: str = ""
     GOOGLE_SITE_VERIFICATION: str = ""
 
-    OLLAMA_BASE_URL: str = "http://localhost:11434"
-    DEFAULT_OLLAMA_MODEL: str = "llama3.2:3b"
+    OLLAMA_BASE_URL: str = "http://localhost:11435"
+    DEFAULT_OLLAMA_MODEL: str = "llama3.2:latest"
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-2.0-flash"
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "llama-3.1-8b-instant"
+    OPENAI_API_KEY: str = ""
+    OPENAI_MODEL: str = "gpt-4o-mini"
 
     BACKEND_HOST: str = "0.0.0.0"
     BACKEND_PORT: int = 7006

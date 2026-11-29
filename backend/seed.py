@@ -1,4 +1,4 @@
-"""Idempotent seed data and in-memory fallback dataset for Arpit Jain's portfolio."""
+"""Idempotent seed data and in-memory fallback dataset synced from Arpit Jain's updated Resume & LinkedIn."""
 
 from sqlalchemy.orm import Session
 
@@ -14,7 +14,7 @@ from backend.models import (
 
 
 def get_default_portfolio_dict() -> dict:
-    """Return canonical portfolio dataset strictly grounded in Arpit Jain's supplied resume."""
+    """Return canonical portfolio dataset built from the updated Resume PDF and LinkedIn profile."""
     settings = get_settings()
     phone = settings.SUPPORT_PHONE
 
@@ -23,140 +23,149 @@ def get_default_portfolio_dict() -> dict:
             "id": 1,
             "full_name": "Arpit Jain",
             "headline": "Banking & Finance Professional | Internal Control | Audit | Accounting",
-            "positioning": "Senior Executive | Banking Operations | Internal Control | Audit | Accounting | Financial Operations",
+            "positioning": (
+                "Senior Executive at Kogta Financial (India) Limited | Ex-AU Small Finance Bank (Assistant Manager) | "
+                "Financial Analysis, Internal Control, Compliance & Portfolio Analysis"
+            ),
             "tagline": (
-                "Presently at Kogta Finance Company • Ex-AU Small Finance Bank Limited (Feb 2022 – Feb 2026) • "
-                "Approximately 10 Years Experience (July 2016 – Present) • M.Com (2015) • B.Com (2013) • CPT (2011)"
+                "Senior Executive at Kogta Financial (India) Limited (Mar 2026 – Present) • "
+                "Ex-Assistant Manager, AU Small Finance Bank Ltd. (Feb 2022 – Feb 2026) • "
+                "~10 Years Experience (2016 – Present) • MBA (Finance & Banking, Pursuing) • M.Com (2015) • B.Com (2013) • CPT (2011)"
             ),
             "summary": (
-                "Experienced banking and finance professional presently working at Kogta Finance Company, "
-                "specializing in internal control, loan documentation verification, audit operations, transaction "
-                "monitoring, financial accounting, bank reconciliation and MIS reporting."
+                "Dynamic financial, banking, and internal control professional with ~10 years of experience in "
+                "internal audit & risk control, General Ledger & Pool Account transaction monitoring, portfolio "
+                "analysis, process automation, financial accounting, bank reconciliation, and MIS reporting."
             ),
             "biography": (
-                "I am Arpit Jain, a banking and finance professional with approximately 10 years of experience "
-                "(July 2016 – Present) in internal control, audit operations, accounting, financial reporting and "
-                "banking processes across India. Presently, I am working at Kogta Finance Company. Previously, I "
-                "worked as a Senior Executive at AU Small Finance Bank Limited (Jaipur Headquarters, February 2022 – "
-                "February 2026), contributing to internal control activities covering loan documentation verification, "
-                "repayment schedule checks, examination of reported non-performing assets, quality checks, General Ledger "
-                "and Pool Account daily transaction monitoring, and participation in the Pan-India internal control team "
-                "for error publishing and resolution. Earlier, as Accounts Executive at Rishabh Constructions Pvt. Ltd. "
-                "(July 2016 – 14 February 2022) in Jaipur, I managed statutory books of accounts, bank reconciliation, "
-                "consolidated financial reporting, monthly MIS reporting, fund management coordination, site consolidation "
-                "data preparation, and daily financial reconciliation."
+                "I am Arpit Jain, a banking and finance professional based in Jaipur, Rajasthan, India with "
+                "approximately 10 years of experience (2016 – Present) across financial services, internal control, "
+                "auditing, and corporate accounting. Since March 2026, I have been serving as Senior Executive at "
+                "Kogta Financial (India) Limited in Jaipur, working as a key member of the strategy team responsible "
+                "for automating manual processes, driving process implementation and improvements, and executing "
+                "portfolio analysis. Previously, I spent over 4 years at AU Small Finance Bank Ltd., Jaipur — rising "
+                "from Senior Executive – Internal Control (Feb 2022 – Apr 2025) to Assistant Manager – Internal Control "
+                "& Audit (Apr 2025 – Feb 2026), handling daily General Ledger & Pool Account monitoring, customer "
+                "communication data analysis, risk-based audits, quality checks, and Pan-India error resolution. "
+                "Earlier, at Rishabh Constructions Pvt. Ltd., Jaipur (Jul 2016 – Feb 2022), I served as Accounts "
+                "Executive / Senior Accountant managing statutory books of accounts, reconciliations, budgeting, "
+                "MIS reporting, fund management, and site-level financial consolidation."
             ),
-            "experience_years": "~10 Years (July 2016 – Present)",
-            "location": "Kishangarh, Ajmer, Rajasthan, India",
+            "experience_years": "~10 Years (2016 – Present)",
+            "location": "Jaipur, Rajasthan, India",
             "work_location": "Jaipur, Rajasthan, India",
-            "address": "Jaipur (Work Location) & Kishangarh, Ajmer, Rajasthan, India",
+            "address": "Jaipur, Rajasthan, India (Verified Google Maps Location)",
             "google_maps_url": "https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6",
             "linkedin_url": "https://www.linkedin.com/in/arpit-jain-868715ba/",
             "linkedin_headline": (
-                "Senior Executive – Banking Operations | Internal Control | Audit | Financial Accounting | MIS Reporting"
+                "Dynamic Financial Professional | Expertise in Financial Analysis, Compliance, Business Development, "
+                "Risk Assessment & Customer Management | Strong Leadership & Problem-Solving Skills"
             ),
+            "languages": ["English (Full Professional)", "Hindi (Full Professional)"],
             "map_coordinates": "26.88768° N, 75.70922° E",
             "support_phone": phone,
             "email": "infomailboxaj@gmail.com",
             "resume_pdf_url": "/Resume_Arpit_Jain.pdf",
             "opportunities": (
-                "Open to suitable opportunities in banking operations, internal control, audit operations, accounting, "
-                "financial reporting and finance-related consulting across India and international employers (with "
-                "professional experience based in India)."
+                "Open to leadership and specialist opportunities in Internal Control & Audit, Banking Operations, "
+                "Portfolio & Financial Analysis, Compliance, Accounting, and MIS Reporting across India and global teams."
             ),
             "highlights": [
                 {
-                    "title": "Kogta Finance Company",
-                    "subtitle": "Presently Working — Current Employment",
+                    "title": "Kogta Financial (India) Limited, Jaipur",
+                    "subtitle": "Senior Executive — March 2026 – Present",
                     "detail": (
-                        "Presently working at Kogta Finance Company in banking, finance, and internal control operations."
+                        "Key strategy team member driving automation of manual processes, process implementation & "
+                        "improvements, and portfolio performance analysis."
                     ),
                     "badge": "Current Employment",
                     "target_tab": "experience",
                 },
                 {
-                    "title": "AU Small Finance Bank Limited",
-                    "subtitle": "Senior Executive — February 2022 – February 2026 (Jaipur HQ)",
+                    "title": "AU Small Finance Bank Ltd., Jaipur",
+                    "subtitle": "Assistant Manager (Apr 2025 – Feb 2026) & Senior Executive (Feb 2022 – Apr 2025)",
                     "detail": (
-                        "Assets internal control for customer loans, documentation & approval verification, repayment "
-                        "schedule & NPA examination, audit issue reporting, GL/Pool daily transaction monitoring, and Pan-India error resolution."
+                        "General Ledger & Pool Account monitoring, customer communication audits, risk-based audits, "
+                        "central team quality checks, and Pan-India error resolution."
                     ),
-                    "badge": "Previous Employment",
+                    "badge": "4+ Years Banking Audit",
                     "target_tab": "experience",
                 },
             ],
             "stats": [
-                {"value": "~10 Yrs", "label": "July 2016 – Present"},
-                {"value": "Present", "label": "Kogta Finance Company"},
-                {"value": "2022–2026", "label": "AU Small Finance Bank"},
-                {"value": "M.Com 2015", "label": "MDS University, Ajmer"},
-                {"value": "CPT 2011", "label": "Completed"},
+                {"value": "~10 Yrs", "label": "2016 – Present"},
+                {"value": "Mar 2026+", "label": "Kogta Financial Ltd."},
+                {"value": "4+ Yrs", "label": "AU Small Finance Bank"},
+                {"value": "M.Com 2015", "label": "MDSU, Ajmer"},
+                {"value": "MBA", "label": "VG University (Pursuing)"},
             ],
         },
         "competencies": [
             {
-                "category": "Banking & Internal Control",
-                "title": "Banking Internal Control & Loan Verification",
+                "category": "Internal Audit & Risk Control",
+                "title": "Internal Control, Compliance & Risk Audits",
                 "description": (
-                    "Assets internal control across customer loans, verification of loan documentation and required "
-                    "approvals, checking loan repayment schedules, and examining reported non-performing assets."
+                    "Risk-based audits, compliance checks, audit issue reporting with actionable insights, "
+                    "quality checks to minimize central team errors, and Pan-India error resolution."
                 ),
                 "proficiency": 0,
                 "keywords": [
-                    "Banking Internal Control",
-                    "Loan Documentation Verification",
-                    "Loan Repayment Schedule Verification",
-                    "Non-Performing Asset Examination",
+                    "Internal Audit & Risk Control",
+                    "Risk-Based Audits & Compliance",
+                    "Pan-India Error Resolution",
+                    "Customer Communication Audits",
+                    "Risk Assessment",
                 ],
                 "icon": "bi-shield-check",
                 "sort_order": 1,
             },
             {
-                "category": "Audit & Transaction Monitoring",
-                "title": "Audit Operations & Ledger Monitoring",
+                "category": "Ledger, Portfolio & Automation",
+                "title": "Transaction Monitoring, Portfolio Analysis & Process Automation",
                 "description": (
-                    "Identification and reporting of audit issues to management, quality checks to minimize central "
-                    "team errors, daily General Ledger and Pool Account monitoring, and Pan-India error resolution."
+                    "Daily transaction monitoring in General Ledger & Pool Accounts, portfolio performance analysis, "
+                    "automation of manual processes, and cross-functional process improvements."
                 ),
                 "proficiency": 0,
                 "keywords": [
-                    "Audit Operations",
-                    "Audit Issue Reporting",
-                    "General Ledger Monitoring",
-                    "Pool Account Monitoring",
+                    "General Ledger & Pool Accounts",
+                    "Transaction Monitoring & Reporting",
+                    "Portfolio Analysis",
+                    "Process Automation & Improvements",
                 ],
-                "icon": "bi-bank",
+                "icon": "bi-graph-up-arrow",
                 "sort_order": 2,
             },
             {
-                "category": "Accounting & Reporting",
-                "title": "Financial Accounting, Consolidation & MIS",
+                "category": "Financial Accounting & MIS",
+                "title": "Statutory Accounting, Consolidation & Reporting",
                 "description": (
-                    "Preparation of statutory books of accounts, bank reconciliation, consolidated financial reporting, "
-                    "monthly MIS reporting, fund management coordination, and site consolidation data preparation."
+                    "Statutory books of accounts, bank & site-level reconciliations, consolidated financial reports, "
+                    "budgeting, financial data analysis, and monthly MIS & fund management."
                 ),
                 "proficiency": 0,
                 "keywords": [
-                    "Financial Accounting",
-                    "Statutory Books of Accounts",
-                    "Bank Reconciliation",
-                    "MIS Reporting",
-                    "Financial Consolidation",
+                    "Financial Data Analysis",
+                    "MIS Reporting & Reconciliation",
+                    "Statutory Books & Consolidation",
+                    "Budgeting & Fund Management",
                 ],
                 "icon": "bi-file-earmark-spreadsheet",
                 "sort_order": 3,
             },
             {
-                "category": "Software & Operations Tools",
-                "title": "Accounting Software, Office & Collaboration",
+                "category": "Tools, Leadership & Languages",
+                "title": "Software Tools & Professional Capabilities",
                 "description": (
-                    "Hands-on daily operational execution with accounting ledgers, spreadsheet reporting, and cross-team coordination."
+                    "Accounting & office platforms paired with customer management, business development, leadership, "
+                    "and bilingual communication (English & Hindi — Full Professional)."
                 ),
                 "proficiency": 0,
                 "keywords": [
                     "Tally ERP 9",
                     "MS Office",
-                    "Networking",
+                    "Customer Management & Leadership",
+                    "English & Hindi (Full Professional)",
                 ],
                 "icon": "bi-laptop",
                 "sort_order": 4,
@@ -164,117 +173,134 @@ def get_default_portfolio_dict() -> dict:
         ],
         "experiences": [
             {
-                "role": "Banking, Finance & Internal Control",
-                "organization": "Kogta Finance Company",
-                "period": "Present",
-                "location": "Rajasthan, India",
+                "role": "Senior Executive",
+                "organization": "Kogta Financial (India) Limited",
+                "period": "March 2026 – Present",
+                "location": "Jaipur, Rajasthan, India",
                 "employment_type": "Current Employment",
                 "summary": (
-                    "Presently working at Kogta Finance Company, applying ~10 years of banking, finance, "
-                    "internal control, and accounting experience."
+                    "Working in the strategy and financial operations function in Jaipur, focused on process automation, "
+                    "operational process improvements, and portfolio performance analysis."
                 ),
                 "achievements": [
-                    "Presently working at Kogta Finance Company.",
+                    "Key member in strategy team responsible for automating existing manual processes.",
+                    "Process implementation and continuous operational improvements.",
+                    "Portfolio Analysis — analyze, identify, and action on portfolio performance.",
                 ],
                 "tags": [
-                    "Kogta Finance Company",
-                    "Banking & Finance",
-                    "Internal Control",
+                    "Kogta Financial (India) Limited",
+                    "Process Automation",
+                    "Portfolio Analysis",
+                    "Process Implementation",
                 ],
                 "sort_order": 1,
             },
             {
-                "role": "Senior Executive",
-                "organization": "AU Small Finance Bank Limited",
-                "period": "February 2022 – February 2026",
-                "location": "Jaipur, Rajasthan (Headquarters)",
-                "employment_type": "Previous Employment",
+                "role": "Assistant Manager – Internal Control & Audit",
+                "organization": "AU Small Finance Bank Ltd.",
+                "period": "April 2025 – February 2026",
+                "location": "Jaipur, Rajasthan",
+                "employment_type": "Previous Employment (Promotion)",
                 "summary": (
-                    "Worked in internal control and audit operations at Jaipur Headquarters covering customer loan assets, "
-                    "quality assurance, and daily transaction monitoring."
+                    "Led daily GL & Pool Account monitoring, customer communication data audits, and management "
+                    "support for risk-based audits and compliance checks."
                 ),
                 "achievements": [
-                    "Assets internal control for different types of customer loans.",
-                    "Verification of loan documentation and required approvals.",
-                    "Checking loan repayment schedules.",
-                    "Examination of reported non-performing assets.",
-                    "Identification and reporting of audit issues to management.",
-                    "Quality checks to minimize central team errors.",
-                    "Daily transaction monitoring reports in General Ledger and Pool Account.",
-                    "Participation in the Pan-India internal control team for error publishing and resolution.",
+                    "Monitored daily transactions in General Ledger & Pool Accounts.",
+                    "Conducted data analysis for customer communication (welcome, reset, and closure letters).",
+                    "Supported management in risk-based audits and regulatory compliance checks.",
                 ],
                 "tags": [
-                    "AU Small Finance Bank Limited",
-                    "Banking Internal Control",
-                    "Loan Documentation Verification",
-                    "General Ledger Monitoring",
-                    "Pool Account Monitoring",
+                    "AU Small Finance Bank Ltd.",
+                    "GL & Pool Accounts",
+                    "Customer Communication Audits",
+                    "Risk-Based Audits",
                 ],
                 "sort_order": 2,
             },
             {
-                "role": "Accounts Executive",
-                "organization": "Rishabh Constructions Pvt. Ltd.",
-                "period": "July 2016 – 14 February 2022",
+                "role": "Senior Executive – Internal Control",
+                "organization": "AU Small Finance Bank Ltd.",
+                "period": "February 2022 – April 2025",
                 "location": "Jaipur, Rajasthan",
                 "employment_type": "Previous Employment",
                 "summary": (
-                    "Managed statutory accounting books, bank reconciliations, financial consolidation, and MIS reporting "
-                    "in compliance with time and accuracy norms."
+                    "Executed internal control reviews, quality assurance checks, financial analysis, risk assessment, "
+                    "and Pan-India internal control error reporting and resolution."
                 ),
                 "achievements": [
-                    "Preparation of statutory books of accounts.",
-                    "Bank reconciliation.",
-                    "Consolidated financial reporting.",
-                    "Monthly MIS reporting.",
-                    "Coordination for fund management.",
-                    "Site consolidation data preparation.",
-                    "Daily financial reconciliation.",
+                    "Identified and reported audit findings with actionable insights.",
+                    "Conducted quality checks to minimize central team errors.",
+                    "Member of Pan-India Internal Control Team for error reporting & resolution.",
+                    "Applied financial analysis, compliance, risk assessment, customer management, leadership, and problem-solving.",
+                ],
+                "tags": [
+                    "AU Small Finance Bank Ltd.",
+                    "Internal Control",
+                    "Quality Checks",
+                    "Pan-India Error Resolution",
+                ],
+                "sort_order": 3,
+            },
+            {
+                "role": "Accounts Executive / Senior Accountant",
+                "organization": "Rishabh Constructions Pvt. Ltd.",
+                "period": "July 2016 – February 2022",
+                "location": "Jaipur, Rajasthan",
+                "employment_type": "Previous Employment",
+                "summary": (
+                    "Managed statutory books of accounts, reconciliations, consolidated reporting, MIS coordination, "
+                    "audits, and budgeting across a 5.5+ year tenure."
+                ),
+                "achievements": [
+                    "Prepared statutory books of accounts, bank reconciliations & consolidated reports.",
+                    "Coordinated monthly MIS reporting & fund management.",
+                    "Oversaw site-level financial consolidation & daily reconciliations.",
+                    "Managed financial records, compliance, audit coordination, budgeting, and financial analysis in Tally ERP 9.",
                 ],
                 "tags": [
                     "Rishabh Constructions Pvt. Ltd.",
-                    "Statutory Books of Accounts",
+                    "Statutory Books",
                     "Bank Reconciliation",
                     "MIS Reporting",
-                    "Financial Consolidation",
                     "Tally ERP 9",
                 ],
-                "sort_order": 3,
+                "sort_order": 4,
             },
         ],
         "projects": [
             {
                 "code": "SAMPLE-01",
-                "title": "Illustrative Case Study: Loan Documentation & Approval Verification Workflow",
-                "domain": "Illustrative Sample • Internal Control",
+                "title": "Illustrative Case Study: Manual Process Automation & Portfolio Performance Tracker",
+                "domain": "Illustrative Sample • Strategy & Analytics",
                 "impact_metric": "Sample Template (Non-Confidential)",
                 "summary": (
-                    "An anonymized, illustrative control checklist template showing how customer loan files can be "
-                    "verified for mandatory approvals, repayment schedule consistency, and exception logging."
+                    "An anonymized, illustrative workflow template demonstrating how manual operational spreadsheets "
+                    "can be automated into structured portfolio performance tracking and exception alerts."
                 ),
                 "deliverables": [
-                    "Standardized loan documentation & approval verification checklist",
-                    "Repayment schedule & asset classification review workflow",
-                    "Structured management audit issue summary format",
+                    "Automated manual data-cleanup & validation workflow template",
+                    "Portfolio performance variance & action-item dashboard structure",
+                    "Standardized operational process improvement checklist",
                 ],
-                "tools": ["Banking Internal Control", "Loan Documentation Verification", "MS Office"],
+                "tools": ["Process Automation", "Portfolio Analysis", "MS Office"],
                 "sort_order": 1,
             },
             {
                 "code": "SAMPLE-02",
-                "title": "Illustrative Case Study: Daily General Ledger & Pool Account Monitoring Sheet",
-                "domain": "Illustrative Sample • Ledger Monitoring",
+                "title": "Illustrative Case Study: General Ledger, Pool Account & Customer Communication Audit",
+                "domain": "Illustrative Sample • Internal Control & Audit",
                 "impact_metric": "Sample Template (Non-Confidential)",
                 "summary": (
-                    "An illustrative template demonstrating daily monitoring of General Ledger balances and Pool "
-                    "Account transactions to surface un-reconciled items for team resolution."
+                    "An illustrative template showing daily GL & Pool Account monitoring paired with audit sampling "
+                    "for customer communication templates (welcome, reset, and closure letters)."
                 ),
                 "deliverables": [
-                    "Daily transaction exception monitoring format for GL & Pool Accounts",
-                    "Aging tracker to support Pan-India error publishing & closure",
-                    "Reconciliation sign-off summary template",
+                    "Daily transaction exception monitoring sheet for GL & Pool Accounts",
+                    "Customer communication accuracy & compliance audit checklist",
+                    "Pan-India error tracking & remediation log format",
                 ],
-                "tools": ["General Ledger Monitoring", "Pool Account Monitoring", "Bank Reconciliation"],
+                "tools": ["GL & Pool Monitoring", "Customer Communication Audits", "Internal Audit"],
                 "sort_order": 2,
             },
             {
@@ -284,12 +310,12 @@ def get_default_portfolio_dict() -> dict:
                 "impact_metric": "Sample Template (Non-Confidential)",
                 "summary": (
                     "An illustrative demonstration of multi-site accounting consolidation, daily cash/bank reconciliation, "
-                    "and monthly MIS reporting structure using Tally ERP 9 and spreadsheet schedules."
+                    "budgeting schedules, and monthly MIS reporting using Tally ERP 9."
                 ),
                 "deliverables": [
                     "Statutory ledger & site-level consolidation data workbook",
                     "Daily & monthly bank reconciliation summary schedule",
-                    "Monthly MIS & fund coordination overview template",
+                    "Monthly MIS, budgeting & fund management coordination template",
                 ],
                 "tools": ["Tally ERP 9", "Financial Consolidation", "MIS Reporting", "MS Office"],
                 "sort_order": 3,
@@ -297,11 +323,11 @@ def get_default_portfolio_dict() -> dict:
         ],
         "services": [
             {
-                "title": "Internal Control & Financial Process Support",
+                "title": "Internal Control, Audit & Process Automation Support",
                 "category": "Banking & Finance Consulting",
                 "description": (
-                    "Process documentation reviews, internal quality check frameworks, and operational error-tracking "
-                    "workflows designed to strengthen financial operations accuracy."
+                    "Process documentation reviews, manual workflow automation, internal quality check frameworks, "
+                    "and portfolio/exception monitoring workflows."
                 ),
                 "topics": [
                     "Internal control process support",
@@ -326,8 +352,8 @@ def get_default_portfolio_dict() -> dict:
                 "title": "MIS Reporting & Bookkeeping Support",
                 "category": "Financial Reporting",
                 "description": (
-                    "Bookkeeping support in Tally ERP 9, consolidated accounting schedules, and clear monthly MIS "
-                    "and financial reporting packs."
+                    "Bookkeeping support in Tally ERP 9, consolidated accounting schedules, budgeting coordination, "
+                    "and monthly MIS & financial reporting packs."
                 ),
                 "topics": [
                     "Bookkeeping support",
@@ -343,31 +369,40 @@ def get_default_portfolio_dict() -> dict:
         ),
         "education": [
             {
-                "degree": "Master of Commerce (M.Com)",
-                "institution": "MDS University, Ajmer",
-                "specialization": "Commerce & Accounting",
-                "status": "Completed: 2015",
-                "timeline": "2015",
-                "details": "Master of Commerce degree completed from MDS University, Ajmer in 2015.",
+                "degree": "MBA (Finance & Banking)",
+                "institution": "VG University, Jaipur",
+                "specialization": "Finance & Banking",
+                "status": "Pursuing",
+                "timeline": "Pursuing",
+                "details": "Postgraduate MBA program in Finance & Banking at VG University, Jaipur.",
                 "sort_order": 1,
             },
             {
-                "degree": "Bachelor of Commerce (B.Com)",
-                "institution": "MDS University, Ajmer",
-                "specialization": "Commerce & Accounting",
-                "status": "Completed: 2013",
-                "timeline": "2013",
-                "details": "Bachelor of Commerce degree completed from MDS University, Ajmer in 2013.",
+                "degree": "Master of Commerce (M.Com — Finance & Accounts)",
+                "institution": "Maharshi Dayanand Saraswati University (MDSU), Ajmer",
+                "specialization": "Finance, Accounts & Business/Commerce",
+                "status": "Completed (2015)",
+                "timeline": "2013 – 2015",
+                "details": "Master of Commerce (M.Com) in Finance & Accounts completed from MDS University, Ajmer in 2015.",
                 "sort_order": 2,
             },
             {
-                "degree": "Common Proficiency Test (CPT)",
-                "institution": "CPT Examination",
-                "specialization": "Accounting & Commerce Foundations",
-                "status": "Completed: 2011",
-                "timeline": "2011",
-                "details": "Common Proficiency Test (CPT) completed in 2011.",
+                "degree": "Bachelor of Commerce (B.Com)",
+                "institution": "Maharshi Dayanand Saraswati University (MDSU), Ajmer",
+                "specialization": "Commerce & Accounting",
+                "status": "Completed (2013)",
+                "timeline": "2013",
+                "details": "Bachelor of Commerce degree completed from MDS University, Ajmer in 2013.",
                 "sort_order": 3,
+            },
+            {
+                "degree": "CPT (CA – Foundation)",
+                "institution": "ICAI Common Proficiency Test",
+                "specialization": "Accounting & Commerce Foundations",
+                "status": "Qualified (2011)",
+                "timeline": "2011",
+                "details": "Qualified Common Proficiency Test (CPT / CA Foundation) in 2011.",
+                "sort_order": 4,
             },
         ],
         "blog_posts": [
@@ -380,7 +415,7 @@ def get_default_portfolio_dict() -> dict:
                 "content": (
                     "Internal controls in banking provide a repeatable framework of checks, segregation of duties, and "
                     "authorization reviews that help prevent operational errors and policy deviations. By verifying "
-                    "transactions and approvals consistently, banks strengthen risk governance and ensure reliable financial records."
+                    "transactions and approvals consistently, institutions strengthen risk governance and ensure reliable financial records."
                 ),
             },
             {
@@ -497,10 +532,10 @@ def get_default_portfolio_dict() -> dict:
                 "topic": "Experience",
                 "question": "What is Arpit Jain's current role and prior work experience?",
                 "answer": (
-                    "Arpit Jain is presently working at Kogta Finance Company. Previously, he served as Senior Executive "
-                    "at AU Small Finance Bank Limited, Jaipur Headquarters (February 2022 – February 2026), and as Accounts "
-                    "Executive at Rishabh Constructions Pvt. Ltd., Jaipur (July 2016 – 14 February 2022) — totaling "
-                    "approximately 10 years of experience."
+                    "Arpit Jain is presently Senior Executive at Kogta Financial (India) Limited, Jaipur (March 2026 – Present). "
+                    "Previously, he worked at AU Small Finance Bank Ltd., Jaipur as Assistant Manager – Internal Control & Audit "
+                    "(Apr 2025 – Feb 2026) and Senior Executive – Internal Control (Feb 2022 – Apr 2025), and at Rishabh "
+                    "Constructions Pvt. Ltd., Jaipur as Accounts Executive / Senior Accountant (Jul 2016 – Feb 2022)."
                 ),
                 "sort_order": 1,
             },
@@ -508,19 +543,18 @@ def get_default_portfolio_dict() -> dict:
                 "topic": "Education",
                 "question": "What are Arpit Jain's educational qualifications?",
                 "answer": (
-                    "Master of Commerce (M.Com, Completed 2015) and Bachelor of Commerce (B.Com, Completed 2013) from "
-                    "MDS University, Ajmer, and Common Proficiency Test (CPT, Completed 2011)."
+                    "He is pursuing an MBA (Finance & Banking) at VG University, Jaipur, holds an M.Com (Finance & Accounts, 2015) "
+                    "and B.Com (2013) from MDS University, Ajmer, and qualified CPT (CA – Foundation) in 2011."
                 ),
                 "sort_order": 2,
             },
             {
                 "topic": "Skills",
-                "question": "Which banking, audit, and accounting skills does Arpit specialize in?",
+                "question": "What are Arpit Jain's top skills and tools?",
                 "answer": (
-                    "Banking Internal Control, Loan Documentation Verification, Audit Operations & Issue Reporting, "
-                    "General Ledger & Pool Account Monitoring, Loan Repayment Schedule Verification, NPA Examination, "
-                    "Financial Accounting, Statutory Books of Accounts, Bank Reconciliation, MIS Reporting, Financial "
-                    "Consolidation, Tally ERP 9, MS Office, and Networking."
+                    "Internal Audit & Risk Control, General Ledger & Pool Account Transaction Monitoring, Portfolio Analysis, "
+                    "Manual Process Automation & Process Improvements, Customer Communication Audits, Financial Data Analysis, "
+                    "MIS Reporting & Reconciliations, Statutory Books, MS Office, and Tally ERP 9."
                 ),
                 "sort_order": 3,
             },

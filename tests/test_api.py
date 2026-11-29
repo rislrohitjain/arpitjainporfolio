@@ -23,22 +23,22 @@ def test_health_and_portfolio_endpoints() -> None:
         assert p_data["profile"]["full_name"] == "Arpit Jain"
         assert p_data["profile"]["email"] == "infomailboxaj@gmail.com"
         assert any(
-            exp["organization"] == "Kogta Finance Company"
-            and exp["period"] == "Present"
+            exp["organization"] == "Kogta Financial (India) Limited"
+            and exp["period"] == "March 2026 – Present"
             for exp in p_data["experiences"]
         )
         assert any(
-            exp["organization"] == "AU Small Finance Bank Limited"
-            and exp["period"] == "February 2022 – February 2026"
+            exp["organization"] == "AU Small Finance Bank Ltd."
+            and exp["period"] == "April 2025 – February 2026"
             for exp in p_data["experiences"]
         )
         assert any(
             exp["organization"] == "Rishabh Constructions Pvt. Ltd."
-            and exp["period"] == "July 2016 – 14 February 2022"
+            and exp["period"] == "July 2016 – February 2022"
             for exp in p_data["experiences"]
         )
         assert any(
-            "MDS University, Ajmer" in ed["institution"] and "2015" in ed["timeline"]
+            "MDS" in ed["institution"] and "2015" in ed["timeline"]
             for ed in p_data["education"]
         )
         assert len(p_data["blog_posts"]) == 10

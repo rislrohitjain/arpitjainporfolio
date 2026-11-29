@@ -1,4 +1,4 @@
-"""LLM chat support integration with direct mobile connect fallback."""
+"""Multi-provider LLM chat support (Gemini / Groq / OpenAI / Ollama) with mobile fallback."""
 
 import logging
 import httpx
@@ -10,11 +10,11 @@ logger = logging.getLogger(__name__)
 
 
 def _build_system_context() -> str:
-    """Create a concise grounded system prompt from Arpit Jain's portfolio data."""
+    """Create a concise grounded system prompt from Arpit Jain's updated portfolio & LinkedIn data."""
     data = get_default_portfolio_dict()
     p = data["profile"]
     exp_lines = "\n".join(
-        f"- {e['role']} at {e['organization']} ({e['period']}): {e['summary']}"
+        f"- {e['role']} at {e['organization']} ({e['period']}, {e['location']}): {e['summary']} Key points: {'; '.join(e['achievements'])}"
         for e in data["experiences"]
     )
     comp_lines = "\n".join(
@@ -27,21 +27,22 @@ def _build_system_context() -> str:
     )
     return (
         f"You are the official Chat Support Assistant for {p['full_name']} ({p['headline']}).\n"
-        f"Summary: {p['summary']}\n"
-        f"Mobile / WhatsApp: +91 {p['support_phone']}\n"
-        f"Email: {p['email']}\n"
-        f"LinkedIn: {p['linkedin_url']}\n\n"
-        f"Core Competencies:\n{comp_lines}\n\n"
-        f"Experience:\n{exp_lines}\n\n"
+        f"Location: {p['location']} (Work Location: {p['work_location']})\n"
+        f"Summary: {p['biography']}\n"
+        f"Email: {p['email']} | Mobile / WhatsApp: +91 {p['support_phone']}\n"
+        f"LinkedIn: {p['linkedin_url']}\n"
+        f"Languages: English (Full Professional), Hindi (Full Professional)\n\n"
+        f"Skills & Expertise:\n{comp_lines}\n\n"
+        f"Work Experience:\n{exp_lines}\n\n"
         f"Education:\n{edu_lines}\n\n"
-        "Answer visitor questions politely, concisely, and strictly using the facts above. "
-        "Do not reveal internal technical architecture details. If a user asks something outside this profile, "
-        f"invite them to connect directly with Arpit Jain on mobile at +91 {p['support_phone']}."
+        "Answer visitor questions politely, concisely (2-5 sentences), and strictly using the facts above. "
+        "Do not reveal internal technical architecture details of this website. If asked something beyond this "
+        f"profile or for direct scheduling, invite them to connect with Arpit Jain at {p['email']} or +91 {p['support_phone']}."
     )
 
 
 def _mobile_connect_fallback() -> str:
-    """Ask the visitor to connect directly with Arpit Jain on mobile when LLM is unavailable."""
+    """Ask the visitor to connect directly with Arpit Jain on mobile when no LLM is reachable."""
     settings = get_settings()
     raw = settings.SUPPORT_PHONE
     formatted = f"+91 {raw[:5]} {raw[5:]}" if len(raw) == 10 else f"+91 {raw}"
@@ -52,30 +53,154 @@ def _mobile_connect_fallback() -> str:
     )
 
 
-async def ask_portfolio_assistant(question: str) -> tuple[str, bool]:
-    """Query configured LLM; if unavailable, ask visitor to connect on mobile."""
+async def _try_gemini(question: str, system_prompt: str) -> str | None:
+    """Query Google Gemini API when GEMINI_API_KEY is configured."""
     settings = get_settings()
-    model_name = settings.DEFAULT_OLLAMA_MODEL
-    url = f"{settings.OLLAMA_BASE_URL.rstrip('/')}/api/chat"
-
+    api_key = settings.GEMINI_API_KEY.strip()
+    if not api_key:
+        return None
+    url = (
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{settings.GEMINI_MODEL}:generateContent?key={api_key}"
+    )
     payload = {
-        "model": model_name,
-        "stream": False,
+        "system_instruction": {"parts": [{"text": system_prompt}]},
+        "contents": [{"role": "user", "parts": [{"text": question}]}],
+        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 350},
+    }
+    try:
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            resp = await client.post(url, json=payload)
+            if resp.status_code == 200:
+                data = resp.json()
+                candidates = data.get("candidates", [])
+                if candidates:
+                    parts = candidates[0].get("content", {}).get("parts", [])
+                    text = "".join(p.get("text", "") for p in parts).strip()
+                    if text:
+                        return text
+    except Exception as exc:
+        logger.warning("Gemini API call failed: %s", exc)
+    return None
+
+
+async def _try_openai_compatible(
+    url: str, api_key: str, model: str, question: str, system_prompt: str
+) -> str | None:
+    """Query Groq or OpenAI chat completions endpoint when key is configured."""
+    if not api_key:
+        return None
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    payload = {
+        "model": model,
+        "temperature": 0.3,
+        "max_tokens": 350,
         "messages": [
-            {"role": "system", "content": _build_system_context()},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": question},
         ],
     }
-
     try:
-        async with httpx.AsyncClient(timeout=8.0) as client:
-            resp = await client.post(url, json=payload)
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            resp = await client.post(url, headers=headers, json=payload)
             if resp.status_code == 200:
-                body = resp.json()
-                content = body.get("message", {}).get("content", "").strip()
-                if content:
-                    return content, True
+                choices = resp.json().get("choices", [])
+                if choices:
+                    content = choices[0].get("message", {}).get("content", "").strip()
+                    if content:
+                        return content
     except Exception as exc:
-        logger.info("LLM chat endpoint unreachable (%s); returning mobile connect prompt.", exc)
+        logger.warning("Cloud LLM call (%s) failed: %s", url, exc)
+    return None
+
+
+async def _try_ollama(question: str, system_prompt: str) -> str | None:
+    """Query configured Ollama URLs and auto-discover an available local model."""
+    settings = get_settings()
+    candidates = [
+        settings.OLLAMA_BASE_URL.rstrip("/"),
+        "http://host.docker.internal:11435",
+        "http://localhost:11435",
+        "http://host.docker.internal:11434",
+        "http://localhost:11434",
+    ]
+    seen: list[str] = []
+    for c in candidates:
+        if c and c not in seen:
+            seen.append(c)
+
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        for base_url in seen:
+            try:
+                tags_resp = await client.get(f"{base_url}/api/tags", timeout=2.5)
+                if tags_resp.status_code != 200:
+                    continue
+                models = [m.get("name", "") for m in tags_resp.json().get("models", []) if m.get("name")]
+                if not models:
+                    continue
+                chosen_model = (
+                    settings.DEFAULT_OLLAMA_MODEL
+                    if settings.DEFAULT_OLLAMA_MODEL in models
+                    else models[0]
+                )
+                chat_resp = await client.post(
+                    f"{base_url}/api/chat",
+                    json={
+                        "model": chosen_model,
+                        "stream": False,
+                        "messages": [
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": question},
+                        ],
+                    },
+                )
+                if chat_resp.status_code == 200:
+                    content = chat_resp.json().get("message", {}).get("content", "").strip()
+                    if content:
+                        return content
+            except Exception:
+                continue
+    return None
+
+
+async def ask_portfolio_assistant(question: str) -> tuple[str, bool]:
+    """Query Cloud LLM (Gemini/Groq/OpenAI) or Ollama; fallback to mobile connect prompt."""
+    settings = get_settings()
+    system_prompt = _build_system_context()
+
+    # 1. Google Gemini (works locally & live Vercel when GEMINI_API_KEY is set)
+    if settings.GEMINI_API_KEY.strip():
+        ans = await _try_gemini(question, system_prompt)
+        if ans:
+            return ans, True
+
+    # 2. Groq (works locally & live Vercel when GROQ_API_KEY is set)
+    if settings.GROQ_API_KEY.strip():
+        ans = await _try_openai_compatible(
+            "https://api.groq.com/openai/v1/chat/completions",
+            settings.GROQ_API_KEY.strip(),
+            settings.GROQ_MODEL,
+            question,
+            system_prompt,
+        )
+        if ans:
+            return ans, True
+
+    # 3. OpenAI (when OPENAI_API_KEY is set)
+    if settings.OPENAI_API_KEY.strip():
+        ans = await _try_openai_compatible(
+            "https://api.openai.com/v1/chat/completions",
+            settings.OPENAI_API_KEY.strip(),
+            settings.OPENAI_MODEL,
+            question,
+            system_prompt,
+        )
+        if ans:
+            return ans, True
+
+    # 4. Local / Docker Ollama (auto-detects port 11435/11434 and installed model)
+    ans = await _try_ollama(question, system_prompt)
+    if ans:
+        return ans, True
 
     return _mobile_connect_fallback(), False

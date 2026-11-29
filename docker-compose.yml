@@ -35,8 +35,11 @@ services:
       DB_NAME: ${DB_NAME:-arpitportfolio}
       ENABLE_POSTGRES: "true"
       SUPPORT_PHONE: ${SUPPORT_PHONE:-8385942824}
-      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
-      DEFAULT_OLLAMA_MODEL: ${DEFAULT_OLLAMA_MODEL:-llama3.2:3b}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11435}
+      DEFAULT_OLLAMA_MODEL: ${DEFAULT_OLLAMA_MODEL:-llama3.2:latest}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       BACKEND_PORT: 7006
       CORS_ORIGINS: "http://localhost:7008,http://127.0.0.1:7008,http://localhost:7005,http://127.0.0.1:7005"
     ports:

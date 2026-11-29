@@ -57,6 +57,7 @@ export class PortfolioPageComponent implements OnInit, OnDestroy {
   readonly selectedFaqTopic = signal<string>('All');
   readonly openFaqIndex = signal<number | null>(0);
   readonly selectedBlogSlug = signal<string | null>(null);
+  readonly chatWidgetOpen = signal<boolean>(false);
   readonly copiedChatGpt = signal<boolean>(false);
   readonly copiedArpitBio = signal<boolean>(false);
 
@@ -125,7 +126,7 @@ export class PortfolioPageComponent implements OnInit, OnDestroy {
   readonly chatHistory = signal<ChatBubble[]>([
     {
       role: 'assistant',
-      text: "Welcome to Arpit Jain's support desk. Ask any question about his ~10 years in banking operations, internal control, audit operations, current work at Kogta Finance Company, or prior roles at AU Small Finance Bank Limited (Feb 2022 – Feb 2026) and Rishabh Constructions Pvt. Ltd. (Jul 2016 – Feb 2022).",
+      text: "Welcome to Arpit Jain's AI Chat Support. Ask any question about his current role at Kogta Financial (India) Limited (Mar 2026 – Present), AU Small Finance Bank Ltd. (Feb 2022 – Feb 2026), Rishabh Constructions Pvt. Ltd. (Jul 2016 – Feb 2022), skills, or qualifications.",
     },
   ]);
 
@@ -213,11 +214,11 @@ export class PortfolioPageComponent implements OnInit, OnDestroy {
 
   readonly arpitBusinessSummary = computed(
     () =>
-      `Arpit Jain — Banking Operations | Internal Control | Audit | Accounting | Financial Operations (~10 years experience in India, July 2016 – Present). Presently working at Kogta Finance Company; previously Senior Executive at AU Small Finance Bank Limited, Jaipur (February 2022 – February 2026) and Accounts Executive at Rishabh Constructions Pvt. Ltd., Jaipur (July 2016 – 14 February 2022). Education: M.Com (2015) & B.Com (2013), MDS University, Ajmer; CPT (2011). Email: ${this.portfolio().profile.email} | Mobile: ${this.formattedPhone()} | LinkedIn: ${this.linkedInUrl()}`,
+      `Arpit Jain — Senior Executive at Kogta Financial (India) Limited, Jaipur (March 2026 – Present); previously Assistant Manager – Internal Control & Audit (Apr 2025 – Feb 2026) and Senior Executive – Internal Control (Feb 2022 – Apr 2025) at AU Small Finance Bank Ltd., Jaipur; previously Accounts Executive / Senior Accountant at Rishabh Constructions Pvt. Ltd., Jaipur (Jul 2016 – Feb 2022). Education: MBA Finance & Banking (VG University, Pursuing), M.Com (MDSU Ajmer, 2015), B.Com (2013), CPT (2011). Email: ${this.portfolio().profile.email} | Mobile: ${this.formattedPhone()} | LinkedIn: ${this.linkedInUrl()}`,
   );
 
   readonly arpitChatGptUrl = computed(() => {
-    const q = `Summarize the factual professional profile of Arpit Jain (presently at Kogta Finance Company, formerly Senior Executive at AU Small Finance Bank Limited Jaipur Feb 2022 – Feb 2026, and Accounts Executive at Rishabh Constructions Pvt. Ltd. Jul 2016 – 14 Feb 2022, M.Com 2015, B.Com 2013 MDS University Ajmer, CPT 2011) from https://arpitportfolio-swart.vercel.app/ and LinkedIn ${this.linkedInUrl()}`;
+    const q = `Summarize the professional profile of Arpit Jain (Senior Executive at Kogta Financial India Limited Mar 2026 – Present, ex-Assistant Manager at AU Small Finance Bank Ltd. Feb 2022 – Feb 2026, ex-Senior Accountant at Rishabh Constructions Pvt. Ltd. Jul 2016 – Feb 2022, MBA Finance & Banking, M.Com 2015, B.Com 2013, CPT 2011) from https://arpitportfolio-swart.vercel.app/ and LinkedIn ${this.linkedInUrl()}`;
     return `https://chatgpt.com/?q=${encodeURIComponent(q)}`;
   });
 

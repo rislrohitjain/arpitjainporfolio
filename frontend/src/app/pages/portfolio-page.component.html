@@ -61,7 +61,7 @@
           {{ portfolio().profile.positioning }}
         </div>
         <div class="small d-none d-sm-block" style="color: var(--text-dim); font-size: 0.78rem;">
-          Presently at Kogta Finance Company &bull; Ex-AU Small Finance Bank Limited &bull; M.Com (2015) &bull; B.Com (2013) &bull; CPT (2011)
+          Senior Executive, Kogta Financial (India) Limited &bull; Ex-AU Small Finance Bank &bull; MBA (Pursuing) &bull; M.Com (2015) &bull; B.Com (2013) &bull; CPT (2011)
         </div>
       </div>
     </a>
@@ -220,8 +220,8 @@
     <section class="gov-ticker mb-4" aria-label="Professional Highlight">
       <span class="ticker-tag">Career Profile</span>
       <div class="small fw-medium" style="color: var(--text-body);">
-        <strong>Current:</strong> Kogta Finance Company (Present) &bull;
-        <strong>Prior:</strong> AU Small Finance Bank Limited (Feb 2022 – Feb 2026) &bull; Rishabh Constructions Pvt. Ltd. (Jul 2016 – 14 Feb 2022) &bull;
+        <strong>Current:</strong> Kogta Financial (India) Limited (Mar 2026 – Present) &bull;
+        <strong>Prior:</strong> AU Small Finance Bank Ltd. (Feb 2022 – Feb 2026) &bull; Rishabh Constructions Pvt. Ltd. (Jul 2016 – Feb 2022) &bull;
         <strong>Email:</strong> <a [href]="'mailto:' + portfolio().profile.email" (click)="trackEmailClick()">{{ portfolio().profile.email }}</a>
       </div>
     </section>
@@ -289,18 +289,19 @@
                 </div>
               </div>
               <h2 class="h5 fw-bold mb-1" style="color: var(--text-heading);">{{ portfolio().profile.full_name }}</h2>
-              <div class="small fw-semibold" style="color: var(--secondary-blue);">Kogta Finance Company (Present)</div>
+              <div class="small fw-semibold" style="color: var(--secondary-blue);">Senior Executive &mdash; Kogta Financial (India) Limited</div>
               <div class="small mt-1" style="color: var(--text-dim);">
-                Ex-AU Small Finance Bank Limited, Jaipur
+                Jaipur, Rajasthan, India &bull; English &amp; Hindi
               </div>
             </div>
 
             <div class="callout-box mb-3">
               <div class="small fw-bold mb-1" style="color: var(--text-heading);">Education Summary</div>
               <ul class="list-unstyled small mb-0 d-grid gap-1" style="color: var(--text-body);">
-                <li><i class="bi bi-mortarboard-fill me-1 text-primary"></i>M.Com, MDS University, Ajmer (2015)</li>
+                <li><i class="bi bi-mortarboard-fill me-1 text-primary"></i>MBA (Finance &amp; Banking), VG University (Pursuing)</li>
+                <li><i class="bi bi-mortarboard me-1 text-primary"></i>M.Com (Finance &amp; Accounts), MDSU Ajmer (2015)</li>
                 <li><i class="bi bi-mortarboard me-1 text-primary"></i>B.Com, MDS University, Ajmer (2013)</li>
-                <li><i class="bi bi-check2-circle me-1 text-success"></i>Common Proficiency Test (CPT), 2011</li>
+                <li><i class="bi bi-check2-circle me-1 text-success"></i>CPT (CA – Foundation), Qualified (2011)</li>
               </ul>
             </div>
           </div>
@@ -435,7 +436,7 @@
           </h2>
         }
         <a routerLink="/experience" (click)="scrollTop()" class="ats-chip text-decoration-none">
-          Kogta Finance Company &bull; AU Small Finance Bank Limited &bull; Rishabh Constructions Pvt. Ltd.
+          Kogta Financial (India) Limited &bull; AU Small Finance Bank Ltd. &bull; Rishabh Constructions Pvt. Ltd.
         </a>
       </div>
 
@@ -525,7 +526,7 @@
 
       <div class="row g-3">
         @for (edu of portfolio().education; track edu.degree) {
-          <div class="col-12 col-md-4">
+          <div class="col-12 col-md-6 col-xl-3">
             <div class="modern-card p-4 h-100">
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <span class="verified-pill">{{ edu.status }}</span>
@@ -1222,16 +1223,78 @@
   </div>
 </footer>
 
-<!-- Floating Bottom-Right WhatsApp Pill -->
-<a
-  class="floating-wa-pill no-print"
-  [href]="whatsappUrl()"
-  target="_blank"
-  rel="noopener"
-  (click)="trackWhatsAppClick()"
-  aria-label="WhatsApp Arpit Jain"
->
-  <span class="online-dot"></span>
-  <i class="bi bi-whatsapp"></i>
-  <span class="wa-label">WhatsApp Arpit</span>
-</a>
+<!-- Floating Bottom-Right AI Chat Support & WhatsApp Controls -->
+<div class="no-print" style="position: fixed; right: 1.15rem; bottom: 1.15rem; z-index: 1055; display: flex; flex-direction: column; align-items: flex-end; gap: 0.65rem;">
+  @if (chatWidgetOpen()) {
+    <div class="modern-card p-3 shadow-lg" style="width: min(92vw, 370px);">
+      <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom">
+        <div class="fw-bold small" style="color: var(--text-heading);">
+          <i class="bi bi-chat-dots-fill me-1" style="color: var(--secondary-blue);"></i>
+          AI Chat Support &mdash; Arpit Jain
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" (click)="chatWidgetOpen.set(false)" aria-label="Close Chat">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="d-flex flex-wrap gap-1 mb-2">
+        <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" style="font-size: 0.72rem;" (click)="sendSampleQuestion('What is Arpit Jain current role at Kogta Financial?')">
+          Current role?
+        </button>
+        <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" style="font-size: 0.72rem;" (click)="sendSampleQuestion('What did Arpit do at AU Small Finance Bank?')">
+          AU Bank experience?
+        </button>
+        <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" style="font-size: 0.72rem;" (click)="sendSampleQuestion('What are his qualifications?')">
+          Education?
+        </button>
+      </div>
+      <div class="chat-window mb-2" style="max-height: 230px;">
+        @for (msg of chatHistory(); track $index) {
+          <div class="chat-bubble" [ngClass]="msg.role">
+            <div>{{ msg.text }}</div>
+            @if (msg.showMobileConnect) {
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <a class="btn btn-sm btn-navy" [href]="'tel:+91' + portfolio().profile.support_phone">
+                  <i class="bi bi-telephone-fill me-1"></i> Call {{ formattedPhone() }}
+                </a>
+                <a class="btn btn-sm btn-whatsapp" [href]="whatsappUrl()" target="_blank" rel="noopener" (click)="trackWhatsAppClick()">
+                  <i class="bi bi-whatsapp me-1"></i> WhatsApp
+                </a>
+              </div>
+            }
+          </div>
+        }
+        @if (chatLoading()) {
+          <div class="chat-bubble assistant">Thinking...</div>
+        }
+      </div>
+      <form class="d-flex gap-2" (ngSubmit)="sendChat()">
+        <input type="text" class="form-control form-control-sm" name="floatChatInput" [(ngModel)]="chatInput" placeholder="Ask about Arpit Jain..." required>
+        <button type="submit" class="btn btn-navy btn-sm px-3" [disabled]="chatLoading()">Send</button>
+      </form>
+    </div>
+  }
+
+  <div class="d-flex flex-wrap gap-2 justify-content-end">
+    <button
+      type="button"
+      class="btn btn-navy rounded-pill shadow-sm d-inline-flex align-items-center gap-2 px-3 py-2 fw-semibold"
+      (click)="chatWidgetOpen.set(!chatWidgetOpen())"
+    >
+      <i class="bi bi-chat-dots-fill"></i>
+      <span>AI Chat Support</span>
+    </button>
+    <a
+      class="floating-wa-pill"
+      style="position: static;"
+      [href]="whatsappUrl()"
+      target="_blank"
+      rel="noopener"
+      (click)="trackWhatsAppClick()"
+      aria-label="WhatsApp Arpit Jain"
+    >
+      <span class="online-dot"></span>
+      <i class="bi bi-whatsapp"></i>
+      <span class="wa-label">WhatsApp Arpit</span>
+    </a>
+  </div>
+</div>
