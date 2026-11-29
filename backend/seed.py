@@ -345,8 +345,8 @@ def get_default_portfolio_dict() -> dict:
                 "topic": "Contact",
                 "question": "How can recruiters or organizations contact Arpit Jain directly?",
                 "answer": (
-                    f"You can call or WhatsApp +91 {phone}, or submit the Inquiry / Quick Connect form right on "
-                    "this portal—every inquiry is persisted to the PostgreSQL database."
+                    f"You can call or WhatsApp +91 {phone}, or submit the Contact & Subscribe form "
+                    "directly on this website for a prompt response."
                 ),
                 "sort_order": 4,
             },
@@ -412,5 +412,9 @@ def seed_database(db: Session) -> None:
     if db.query(FAQItem).count() == 0:
         for item in data["faqs"]:
             db.add(FAQItem(**item))
+    else:
+        contact_faq = db.query(FAQItem).filter(FAQItem.topic == "Contact").first()
+        if contact_faq is not None:
+            contact_faq.answer = data["faqs"][3]["answer"]
 
     db.commit()

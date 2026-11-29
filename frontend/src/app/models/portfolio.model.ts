@@ -137,5 +137,6 @@ export interface InquiryPayload {
 export interface ChatResponse {
   question: string;
   answer: string;
-  model: string;
+  llm_available: boolean;
+  support_phone?: string;
 }

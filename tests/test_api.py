@@ -59,13 +59,19 @@ def test_subscriber_persistence() -> None:
 
 
 def test_chat_endpoint_fallback_or_ollama() -> None:
-    """Verify /api/chat answers questions about AU Small Finance Bank and MBA timeline."""
+    """Verify /api/chat answers via LLM or asks visitor to connect on mobile."""
     with TestClient(app) as client:
-        resp = client.post("/api/chat", json={"question": "When did Arpit finish at AU Small Finance Bank and when does his MBA finish?"})
+        resp = client.post(
+            "/api/chat",
+            json={"question": "When did Arpit finish at AU Small Finance Bank?"},
+        )
         assert resp.status_code == 200
         body = resp.json()
         assert "answer" in body
-        assert len(body["answer"]) > 20
+        assert "llm_available" in body
+        if not body["llm_available"]:
+            assert "83859" in body["answer"]
+            assert "Arpit Jain" in body["answer"]
 
 
 def test_inquiry_persistence() -> None:

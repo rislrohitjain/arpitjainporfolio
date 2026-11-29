@@ -7,10 +7,10 @@
     <div class="d-flex align-items-center gap-2 flex-wrap">
       <span class="gov-std-badge">
         <i class="bi bi-shield-lock-fill"></i>
-        GIGW / Governance Portal
+        Official Portfolio
       </span>
       <span class="d-none d-md-inline opacity-75">
-        Official Internal Control &amp; Audit Dossier of Arpit Jain
+        Internal Control &amp; Audit Dossier of Arpit Jain
       </span>
     </div>
 
@@ -45,19 +45,7 @@
       title="Go to Home (/)"
     >
       <div class="brand-logo-wrap">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="54" height="54" role="img" aria-label="Arpit Jain Logo">
-          <defs>
-            <linearGradient id="ajHeaderLogo" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0C2340"/>
-              <stop offset="100%" stop-color="#0056B3"/>
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="14" fill="url(#ajHeaderLogo)"/>
-          <rect x="4" y="4" width="56" height="4" rx="2" fill="#FF9933"/>
-          <rect x="4" y="56" width="56" height="4" rx="2" fill="#138808"/>
-          <path d="M32 13L50 20V33C50 43.5 42.2 50.8 32 54C21.8 50.8 14 43.5 14 33V20L32 13Z" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.92"/>
-          <text x="32" y="39" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">AJ</text>
-        </svg>
+        <img src="arpit-logo.png" alt="Arpit Jain" class="brand-logo-img">
         <span class="brand-status-dot" title="Available for Internal Control & Audit Roles"></span>
       </div>
 
@@ -140,10 +128,9 @@
   <aside class="mobile-drawer" role="dialog" aria-label="Mobile Navigation Menu">
     <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
       <a routerLink="/" (click)="goHome()" class="d-flex align-items-center gap-2 text-decoration-none text-reset">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36">
-          <rect width="64" height="64" rx="12" fill="#0C2340"/>
-          <text x="32" y="40" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">AJ</text>
-        </svg>
+        <div class="brand-logo-wrap" style="width: 40px; height: 40px;">
+          <img src="arpit-logo.png" alt="Arpit Jain" class="brand-logo-img">
+        </div>
         <div>
           <div class="fw-bold" style="color: var(--text-heading);">Arpit Jain</div>
           <div class="small" style="color: var(--text-dim); font-size: 0.75rem;">Internal Control &amp; Audit</div>
@@ -267,8 +254,8 @@
           <button type="button" class="btn btn-saffron" (click)="printCv()">
             <i class="bi bi-printer-fill me-1"></i> Print / Save CV
           </button>
-          <button type="button" class="btn btn-outline-secondary" (click)="selectTab('contact')">
-            <i class="bi bi-bell-fill me-1"></i> Subscribe &amp; Contact
+          <button type="button" class="btn btn-outline-secondary" (click)="selectTab('assistant')">
+            <i class="bi bi-chat-dots-fill me-1"></i> Chat Support
           </button>
         </div>
       </div>
@@ -279,7 +266,9 @@
         <div>
           <div class="text-center mb-3">
             <div class="profile-ring">
-              <div class="profile-ring-inner">AJ</div>
+              <div class="profile-ring-inner">
+                <img src="arpit-logo.png" alt="Arpit Jain" class="profile-avatar-img">
+              </div>
             </div>
             <h3 class="h5 fw-bold mb-1" style="color: var(--text-heading);">{{ portfolio().profile.full_name }}</h3>
             <div class="small fw-semibold" style="color: var(--secondary-blue);">{{ portfolio().profile.headline }}</div>
@@ -305,22 +294,22 @@
 
         <div class="pt-3 border-top d-grid gap-2">
           <div class="small d-flex align-items-center justify-content-between">
-            <span style="color: var(--text-dim);">Direct Phone</span>
+            <span style="color: var(--text-dim);">Direct Mobile</span>
             <a class="fw-semibold text-decoration-none font-mono" [href]="'tel:+91' + portfolio().profile.support_phone">
               {{ formattedPhone() }}
             </a>
           </div>
           <div class="small d-flex align-items-center justify-content-between">
-            <span style="color: var(--text-dim);">Address / Map</span>
+            <span style="color: var(--text-dim);">Location</span>
             <a class="fw-semibold text-decoration-none" [href]="googleMapsUrl()" target="_blank" rel="noopener">
-              <i class="bi bi-geo-alt-fill text-danger me-1"></i>Jaipur (Maps)
+              <i class="bi bi-geo-alt-fill text-danger me-1"></i>Jaipur, India
             </a>
           </div>
           <div class="small d-flex align-items-center justify-content-between">
-            <span style="color: var(--text-dim);">Saved in System</span>
+            <span style="color: var(--text-dim);">Availability</span>
             <span class="verified-pill">
-              <i class="bi bi-database-check"></i>
-              {{ subscriberCount() }} Subs &bull; {{ inquiryCount() }} Contacts
+              <i class="bi bi-check-circle-fill"></i>
+              Open to Opportunities
             </span>
           </div>
         </div>
@@ -362,7 +351,7 @@
         <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
           <h2 class="h4 fw-bold mb-0" style="color: var(--text-heading);">
             <i class="bi bi-shield-check me-2" style="color: var(--secondary-blue);"></i>
-            Core Competencies &amp; ATS Skills Matrix
+            Core Competencies &amp; Skills Matrix
           </h2>
           <span class="ats-chip">Audit &bull; Banking Analytics &bull; Statutory Accounting</span>
         </div>
@@ -523,7 +512,7 @@
             <div class="col-12 col-lg-5">
               <div class="callout-box mb-3">
                 <div class="small fw-bold text-uppercase mb-1" style="color: var(--secondary-blue);">Official Address</div>
-                <h3 class="h5 fw-bold mb-1" style="color: var(--text-heading);">Arpit Jain — Jaipur Office / Residence</h3>
+                <h3 class="h5 fw-bold mb-1" style="color: var(--text-heading);">Arpit Jain — Jaipur, Rajasthan</h3>
                 <p class="small mb-2" style="color: var(--text-body);">
                   {{ portfolio().profile.address || 'Jaipur, Rajasthan, India' }}
                 </p>
@@ -546,7 +535,7 @@
                   <i class="bi bi-sign-turn-right-fill me-1"></i> Get Directions
                 </a>
                 <a class="btn btn-whatsapp" [href]="whatsappUrl()" target="_blank" rel="noopener">
-                  <i class="bi bi-whatsapp me-1"></i> Call / Visit Inquiry
+                  <i class="bi bi-whatsapp me-1"></i> WhatsApp
                 </a>
               </div>
             </div>
@@ -568,21 +557,23 @@
       </div>
     }
 
-    <!-- AI PORTFOLIO ASSISTANT (Ollama llama3.2:3b) -->
+    <!-- CHAT SUPPORT SYSTEM (LLM with Mobile Connect Fallback) -->
     @if (activeTab() === 'overview' || activeTab() === 'assistant') {
       <div class="mb-4 no-print">
         <div class="modern-card p-4">
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
             <div>
               <h2 class="h4 fw-bold mb-1" style="color: var(--text-heading);">
-                <i class="bi bi-robot me-2" style="color: var(--secondary-blue);"></i>
-                AI Portfolio &amp; Recruiter Assistant
+                <i class="bi bi-chat-dots-fill me-2" style="color: var(--secondary-blue);"></i>
+                Chat Support
               </h2>
               <div class="small" style="color: var(--text-dim);">
-                Powered by Python FastAPI + Ollama (<code class="font-mono">{{ health()?.ollama_model || 'llama3.2:3b' }}</code>) with grounded PostgreSQL resume context
+                Ask questions about Arpit Jain's experience, audit governance, or connect directly on mobile at {{ formattedPhone() }}.
               </div>
             </div>
-            <span class="ats-chip">Interactive Q&amp;A</span>
+            <a class="btn btn-sm btn-whatsapp" [href]="'tel:+91' + portfolio().profile.support_phone">
+              <i class="bi bi-telephone-fill me-1"></i> Call {{ formattedPhone() }}
+            </a>
           </div>
 
           <div class="d-flex flex-wrap gap-2 mb-3">
@@ -601,14 +592,21 @@
             @for (msg of chatHistory(); track $index) {
               <div class="chat-bubble" [ngClass]="msg.role">
                 <div>{{ msg.text }}</div>
-                @if (msg.model) {
-                  <div class="small opacity-75 mt-1 font-mono" style="font-size: 0.72rem;">engine: {{ msg.model }}</div>
+                @if (msg.showMobileConnect) {
+                  <div class="d-flex flex-wrap gap-2 mt-2">
+                    <a class="btn btn-sm btn-navy" [href]="'tel:+91' + portfolio().profile.support_phone">
+                      <i class="bi bi-telephone-fill me-1"></i> Call {{ formattedPhone() }}
+                    </a>
+                    <a class="btn btn-sm btn-whatsapp" [href]="whatsappUrl()" target="_blank" rel="noopener">
+                      <i class="bi bi-whatsapp me-1"></i> WhatsApp Arpit Jain
+                    </a>
+                  </div>
                 }
               </div>
             }
             @if (chatLoading()) {
               <div class="chat-bubble assistant">
-                <span class="spinner-border spinner-border-sm me-2"></span>Analyzing portfolio data...
+                <span class="spinner-border spinner-border-sm me-2"></span>Connecting to support...
               </div>
             }
           </div>
@@ -619,28 +617,28 @@
               class="form-control"
               name="chatInput"
               [(ngModel)]="chatInput"
-              placeholder="Ask about Arpit Jain's audit experience, GL monitoring, or qualifications..."
+              placeholder="Ask a question or request support..."
               required
             >
             <button type="submit" class="btn btn-navy px-4" [disabled]="chatLoading()">
-              <i class="bi bi-send-fill me-1"></i> Ask
+              <i class="bi bi-send-fill me-1"></i> Send
             </button>
           </form>
         </div>
       </div>
     }
 
-    <!-- CONTACT ME, SUBSCRIBER & WHATSAPP LEAD GENERATOR -->
+    <!-- CONTACT ME, SUBSCRIBER & WHATSAPP CONNECT -->
     @if (activeTab() === 'overview' || activeTab() === 'contact') {
       <div class="mb-4 no-print">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
           <h2 class="h4 fw-bold mb-0" style="color: var(--text-heading);">
-            <i class="bi bi-database-check me-2" style="color: var(--secondary-blue);"></i>
-            Contact Me &amp; Subscribe (Saved in System)
+            <i class="bi bi-envelope-paper-fill me-2" style="color: var(--secondary-blue);"></i>
+            Contact Me &amp; Subscribe
           </h2>
           <div class="d-flex flex-wrap gap-2">
-            <span class="verified-pill"><i class="bi bi-bell-fill"></i> {{ subscriberCount() }} Subscribers Saved</span>
-            <span class="verified-pill"><i class="bi bi-envelope-check-fill"></i> {{ inquiryCount() }} Contacts Saved</span>
+            <span class="verified-pill"><i class="bi bi-bell-fill"></i> {{ subscriberCount() }} Subscribers</span>
+            <span class="verified-pill"><i class="bi bi-envelope-check-fill"></i> {{ inquiryCount() }} Inquiries</span>
           </div>
         </div>
 
@@ -649,11 +647,11 @@
           <div class="col-12 col-lg-6">
             <div class="modern-card p-4 h-100">
               <h3 class="h5 fw-bold mb-1" style="color: var(--text-heading);">
-                <i class="bi bi-envelope-paper-fill me-2" style="color: var(--secondary-blue);"></i>
+                <i class="bi bi-person-lines-fill me-2" style="color: var(--secondary-blue);"></i>
                 Contact Me (Direct Inquiry)
               </h3>
               <p class="small mb-3" style="color: var(--text-dim);">
-                Saved into PostgreSQL (<code class="font-mono">{{ portfolio().db_name || 'arpitportfolio' }}</code>) and local system log (<code class="font-mono">data/contacts.jsonl</code>).
+                Send your message or role details directly to Arpit Jain.
               </p>
 
               @if (inquirySuccess()) {
@@ -699,7 +697,7 @@
                     @if (inquirySubmitting()) {
                       <span class="spinner-border spinner-border-sm me-2"></span>
                     }
-                    Save Contact Inquiry
+                    Submit Contact Inquiry
                   </button>
                 </div>
               </form>
@@ -715,7 +713,7 @@
                 Subscribe for Updates
               </h3>
               <p class="small mb-3" style="color: var(--text-dim);">
-                Subscribe for Internal Control, Banking Compliance &amp; MIS updates—saved into PostgreSQL &amp; system log (<code class="font-mono">data/subscribers.jsonl</code>).
+                Subscribe to receive updates on Internal Control, Banking Compliance &amp; MIS.
               </p>
 
               @if (subscriberSuccess()) {
@@ -751,7 +749,7 @@
                     @if (subscriberSubmitting()) {
                       <span class="spinner-border spinner-border-sm me-2"></span>
                     }
-                    <i class="bi bi-check2-circle me-1"></i> Subscribe &amp; Save to System
+                    <i class="bi bi-check2-circle me-1"></i> Subscribe Now
                   </button>
                 </div>
               </form>
@@ -885,12 +883,12 @@
       </div>
 
       <div class="col-12 col-md-6 col-lg-3">
-        <h6 class="mb-2">Direct Support &amp; Stack</h6>
+        <h6 class="mb-2">Direct Connect &amp; Support</h6>
         <ul class="list-unstyled small d-grid gap-1">
+          <li><i class="bi bi-telephone-fill me-1"></i> <a [href]="'tel:+91' + portfolio().profile.support_phone">Call: {{ formattedPhone() }}</a></li>
           <li><i class="bi bi-whatsapp me-1"></i> <a [href]="whatsappUrl()" target="_blank" rel="noopener">WhatsApp: {{ formattedPhone() }}</a></li>
-          <li><i class="bi bi-geo-alt me-1"></i> <a [href]="googleMapsUrl()" target="_blank" rel="noopener">Google Maps Pin</a></li>
-          <li><i class="bi bi-database me-1"></i> PostgreSQL (<code class="text-warning">arpitportfolio</code>)</li>
-          <li><i class="bi bi-robot me-1"></i> Ollama (<code class="text-warning">llama3.2:3b</code>)</li>
+          <li><i class="bi bi-geo-alt-fill me-1"></i> <a [href]="googleMapsUrl()" target="_blank" rel="noopener">Google Maps Pin</a></li>
+          <li><i class="bi bi-chat-dots-fill me-1"></i> <a href="javascript:void(0)" (click)="selectTab('assistant')">Chat Support</a></li>
         </ul>
       </div>
     </div>

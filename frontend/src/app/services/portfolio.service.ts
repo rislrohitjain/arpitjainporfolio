@@ -282,7 +282,7 @@ export const FALLBACK_PORTFOLIO: PortfolioResponse = {
       topic: 'Contact',
       question: 'How can recruiters or organizations contact Arpit Jain directly?',
       answer:
-        'You can call or WhatsApp +91 8385942824, or submit the Inquiry form right on this portal—every inquiry is persisted to the PostgreSQL database.',
+        'You can call or WhatsApp +91 8385942824, or submit the Contact & Subscribe form directly on this website for a prompt response.',
     },
   ],
   developer_credit: {

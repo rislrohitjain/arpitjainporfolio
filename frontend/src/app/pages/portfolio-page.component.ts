@@ -5,7 +5,6 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
 import {
-  HealthResponse,
   InquiryPayload,
   PortfolioResponse,
   SubscriberPayload,
@@ -29,7 +28,7 @@ export type PortalTab =
 interface ChatBubble {
   role: 'user' | 'assistant';
   text: string;
-  model?: string;
+  showMobileConnect?: boolean;
 }
 
 @Component({
@@ -44,7 +43,6 @@ export class PortfolioPageComponent implements OnInit {
   private readonly sanitizer = inject(DomSanitizer);
 
   readonly portfolio = signal<PortfolioResponse>(FALLBACK_PORTFOLIO);
-  readonly health = signal<HealthResponse | null>(null);
   readonly activeTab = signal<PortalTab>('overview');
   readonly theme = signal<'light' | 'dark'>('light');
   readonly fontScale = signal<number>(100);
@@ -56,7 +54,7 @@ export class PortfolioPageComponent implements OnInit {
   readonly subscriberCount = signal<number>(0);
   readonly inquiryCount = signal<number>(0);
 
-  // Contact Me / Inquiry form state (persisted to PostgreSQL + system log via /api/inquiries)
+  // Contact Me / Inquiry form state
   inquiryForm: InquiryPayload = {
     name: '',
     organization: '',
@@ -69,7 +67,7 @@ export class PortfolioPageComponent implements OnInit {
   readonly inquirySuccess = signal<string>('');
   readonly inquiryError = signal<string>('');
 
-  // Subscriber form state (persisted to PostgreSQL + system log via /api/subscribers)
+  // Subscriber form state
   subscribeForm: SubscriberPayload = {
     name: '',
     email: '',
@@ -85,14 +83,13 @@ export class PortfolioPageComponent implements OnInit {
   waLeadNeed = 'Internal Control & Audit Role';
   waLeadBrief = '';
 
-  // AI Assistant (Ollama llama3.2:3b) state
+  // Chat Support state
   chatInput = '';
   readonly chatLoading = signal<boolean>(false);
   readonly chatHistory = signal<ChatBubble[]>([
     {
       role: 'assistant',
-      text: "Hello! I am Arpit Jain's AI Portfolio Assistant (powered by Ollama llama3.2:3b with grounded portfolio fallback). Ask me about his 10 years in Internal Control & Audit, AU Small Finance Bank tenure (Apr 2025 – Feb 2026), GL/Pool monitoring, or VG University MBA (completing Jan 2027).",
-      model: 'system-ready',
+      text: "Welcome to Arpit Jain's Chat Support. Ask any question about his 10 years in Internal Control & Audit, AU Small Finance Bank tenure (Apr 2025 – Feb 2026), GL/Pool monitoring, or qualifications.",
     },
   ]);
 
@@ -101,14 +98,14 @@ export class PortfolioPageComponent implements OnInit {
   );
 
   readonly navItems: { id: PortalTab; label: string; icon: string; badge: string }[] = [
-    { id: 'overview', label: 'Overview', icon: 'bi-grid-1x2-fill', badge: 'Portal' },
+    { id: 'overview', label: 'Overview', icon: 'bi-grid-1x2-fill', badge: 'Home' },
     { id: 'competencies', label: 'Core Competencies', icon: 'bi-shield-check', badge: '3 Pillars' },
     { id: 'experience', label: 'Experience', icon: 'bi-briefcase-fill', badge: '10+ Yrs' },
     { id: 'projects', label: 'Audit Frameworks', icon: 'bi-journal-check', badge: '4' },
     { id: 'education', label: 'Education', icon: 'bi-mortarboard-fill', badge: 'MBA Jan 2027' },
-    { id: 'assistant', label: 'AI Assistant', icon: 'bi-robot', badge: 'Llama 3.2' },
+    { id: 'assistant', label: 'Chat Support', icon: 'bi-chat-dots-fill', badge: 'Support' },
     { id: 'location', label: 'Location & Map', icon: 'bi-geo-alt-fill', badge: 'Jaipur' },
-    { id: 'contact', label: 'Contact & Subscribe', icon: 'bi-telephone-fill', badge: 'Save DB' },
+    { id: 'contact', label: 'Contact & Subscribe', icon: 'bi-telephone-fill', badge: 'Direct' },
     { id: 'faqs', label: 'Help & FAQs', icon: 'bi-question-circle-fill', badge: '4 FAQs' },
   ];
 
@@ -144,15 +141,15 @@ export class PortfolioPageComponent implements OnInit {
     {
       icon: 'bi-bell-fill',
       title: 'Subscribe & Contact Me',
-      summary: 'Subscribe for audit updates or send direct inquiries saved into PostgreSQL.',
+      summary: 'Subscribe for audit updates or send direct inquiries to connect with Arpit Jain.',
       cta: 'Connect Now',
       tab: 'contact' as PortalTab,
     },
     {
-      icon: 'bi-robot',
-      title: 'AI Portfolio Assistant',
-      summary: 'Ask questions backed by Ollama (llama3.2:3b) & PostgreSQL portfolio store.',
-      cta: 'Ask AI Now',
+      icon: 'bi-chat-dots-fill',
+      title: 'Live Chat Support',
+      summary: 'Get quick answers via automated support or connect directly with Arpit Jain on mobile.',
+      cta: 'Start Chat',
       tab: 'assistant' as PortalTab,
     },
   ];
@@ -198,7 +195,6 @@ export class PortfolioPageComponent implements OnInit {
       }
     });
     this.portfolioService.getHealth().subscribe((h) => {
-      this.health.set(h);
       if (typeof h.subscriber_count === 'number') {
         this.subscriberCount.set(h.subscriber_count);
       }
@@ -255,14 +251,13 @@ export class PortfolioPageComponent implements OnInit {
     this.portfolioService.submitInquiry(this.inquiryForm).subscribe({
       next: (res) => {
         this.inquirySubmitting.set(false);
-        const mode = res['persisted_to'] === 'postgresql' ? 'PostgreSQL & system log' : 'portal store';
         if (typeof res['total'] === 'number') {
           this.inquiryCount.set(res['total']);
         } else {
           this.inquiryCount.update((c) => c + 1);
         }
         this.inquirySuccess.set(
-          `Contact saved into the ${mode}! Total contacts saved: ${this.inquiryCount()}.`,
+          'Thank you! Your inquiry has been received. Arpit Jain will get back to you shortly.',
         );
         this.inquiryForm = {
           name: '',
@@ -275,7 +270,7 @@ export class PortfolioPageComponent implements OnInit {
       },
       error: () => {
         this.inquirySubmitting.set(false);
-        this.inquiryError.set('Unable to submit right now. Please reach out directly via WhatsApp or phone.');
+        this.inquiryError.set('Unable to submit right now. Please connect directly via Call or WhatsApp.');
       },
     });
   }
@@ -292,16 +287,13 @@ export class PortfolioPageComponent implements OnInit {
     this.portfolioService.subscribe(this.subscribeForm).subscribe({
       next: (res) => {
         this.subscriberSubmitting.set(false);
-        const mode = res['persisted_to'] === 'postgresql' ? 'PostgreSQL & system log' : 'portal store';
         if (typeof res['total'] === 'number') {
           this.subscriberCount.set(res['total']);
         } else {
           this.subscriberCount.update((c) => c + 1);
         }
-        const actionLabel = res['status'] === 'updated' ? 'Subscription updated' : 'Subscribed & saved';
-        this.subscriberSuccess.set(
-          `${actionLabel} into ${mode}! Total subscribers: ${this.subscriberCount()}.`,
-        );
+        const actionLabel = res['status'] === 'updated' ? 'Subscription preferences updated' : 'Subscribed successfully';
+        this.subscriberSuccess.set(`${actionLabel}! Thank you for connecting.`);
         this.subscribeForm = {
           name: '',
           email: '',
@@ -340,7 +332,11 @@ export class PortfolioPageComponent implements OnInit {
       next: (res) => {
         this.chatHistory.update((items) => [
           ...items,
-          { role: 'assistant', text: res.answer, model: res.model },
+          {
+            role: 'assistant',
+            text: res.answer,
+            showMobileConnect: !res.llm_available,
+          },
         ]);
         this.chatLoading.set(false);
       },
@@ -349,8 +345,8 @@ export class PortfolioPageComponent implements OnInit {
           ...items,
           {
             role: 'assistant',
-            text: `Arpit Jain has 10 years of experience in Internal Control & Audit, banking compliance, GL/Pool Account monitoring, and statutory accounting (AU Small Finance Bank: Apr 2025 – Feb 2026; MBA completing Jan 2027). Call +91 ${this.portfolio().profile.support_phone}.`,
-            model: 'client-fallback',
+            text: `Live AI chat support is currently unavailable. Please connect directly with Arpit Jain on mobile at ${this.formattedPhone()} (Call or WhatsApp).`,
+            showMobileConnect: true,
           },
         ]);
         this.chatLoading.set(false);

@@ -455,22 +455,33 @@ def create_inquiry(
 async def chat_with_assistant(
     payload: ChatRequest,
     db: Session | None = Depends(get_db),
-) -> dict[str, str]:
-    """Answer visitor questions via Ollama (llama3.2:3b) with grounded fallback."""
+) -> dict[str, Any]:
+    """Answer visitor questions via LLM or prompt to connect with Arpit Jain on mobile."""
     question = payload.question.strip()
     if not question:
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
 
-    answer, model_used = await ask_portfolio_assistant(question)
+    answer, llm_available = await ask_portfolio_assistant(question)
 
     if db is not None:
         try:
-            db.add(ChatLog(question=question, answer=answer, model_used=model_used))
+            db.add(
+                ChatLog(
+                    question=question,
+                    answer=answer,
+                    model_used="llm" if llm_available else "mobile-connect",
+                )
+            )
             db.commit()
         except Exception:
             db.rollback()
 
-    return {"question": question, "answer": answer, "model": model_used}
+    return {
+        "question": question,
+        "answer": answer,
+        "llm_available": llm_available,
+        "support_phone": settings.SUPPORT_PHONE,
+    }
 
 
 # Serve built Angular SPA when frontend/dist/frontend/browser exists
