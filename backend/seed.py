@@ -25,25 +25,26 @@ def get_default_portfolio_dict() -> dict:
             "headline": "Banking & Finance Professional | Internal Control | Audit | Accounting",
             "positioning": "Senior Executive | Banking Operations | Internal Control | Audit | Accounting | Financial Operations",
             "tagline": (
-                "Senior Executive at AU Small Finance Bank Limited, Jaipur (Feb 2022 – Present) • "
+                "Presently at Kogta Finance Company • Ex-AU Small Finance Bank Limited (Feb 2022 – Feb 2026) • "
                 "Approximately 10 Years Experience (July 2016 – Present) • M.Com (2015) • B.Com (2013) • CPT (2011)"
             ),
             "summary": (
-                "Experienced banking and finance professional specializing in internal control, loan documentation "
-                "verification, audit operations, transaction monitoring, financial accounting, bank reconciliation "
-                "and MIS reporting."
+                "Experienced banking and finance professional presently working at Kogta Finance Company, "
+                "specializing in internal control, loan documentation verification, audit operations, transaction "
+                "monitoring, financial accounting, bank reconciliation and MIS reporting."
             ),
             "biography": (
                 "I am Arpit Jain, a banking and finance professional with approximately 10 years of experience "
                 "(July 2016 – Present) in internal control, audit operations, accounting, financial reporting and "
-                "banking processes across India. Currently working as a Senior Executive at AU Small Finance Bank "
-                "Limited (Jaipur Headquarters), I contribute to internal control activities covering loan documentation "
-                "verification, repayment schedule checks, examination of reported non-performing assets, quality checks, "
-                "General Ledger and Pool Account daily transaction monitoring, and participation in the Pan-India internal "
-                "control team for error publishing and resolution. Previously, as Accounts Executive at Rishabh "
-                "Constructions Pvt. Ltd. (July 2016 – 14 February 2022) in Jaipur, I managed statutory books of accounts, "
-                "bank reconciliation, consolidated financial reporting, monthly MIS reporting, fund management coordination, "
-                "site consolidation data preparation, and daily financial reconciliation."
+                "banking processes across India. Presently, I am working at Kogta Finance Company. Previously, I "
+                "worked as a Senior Executive at AU Small Finance Bank Limited (Jaipur Headquarters, February 2022 – "
+                "February 2026), contributing to internal control activities covering loan documentation verification, "
+                "repayment schedule checks, examination of reported non-performing assets, quality checks, General Ledger "
+                "and Pool Account daily transaction monitoring, and participation in the Pan-India internal control team "
+                "for error publishing and resolution. Earlier, as Accounts Executive at Rishabh Constructions Pvt. Ltd. "
+                "(July 2016 – 14 February 2022) in Jaipur, I managed statutory books of accounts, bank reconciliation, "
+                "consolidated financial reporting, monthly MIS reporting, fund management coordination, site consolidation "
+                "data preparation, and daily financial reconciliation."
             ),
             "experience_years": "~10 Years (July 2016 – Present)",
             "location": "Kishangarh, Ajmer, Rajasthan, India",
@@ -65,21 +66,20 @@ def get_default_portfolio_dict() -> dict:
             ),
             "highlights": [
                 {
-                    "title": "AU Small Finance Bank Limited",
-                    "subtitle": "Senior Executive — February 2022 – Present (Jaipur HQ)",
+                    "title": "Kogta Finance Company",
+                    "subtitle": "Presently Working — Current Employment",
                     "detail": (
-                        "Assets internal control for customer loans, documentation & approval verification, repayment "
-                        "schedule & NPA examination, audit issue reporting, GL/Pool daily transaction monitoring, and Pan-India error resolution."
+                        "Presently working at Kogta Finance Company in banking, finance, and internal control operations."
                     ),
                     "badge": "Current Employment",
                     "target_tab": "experience",
                 },
                 {
-                    "title": "Rishabh Constructions Pvt. Ltd.",
-                    "subtitle": "Accounts Executive — July 2016 – 14 February 2022 (Jaipur)",
+                    "title": "AU Small Finance Bank Limited",
+                    "subtitle": "Senior Executive — February 2022 – February 2026 (Jaipur HQ)",
                     "detail": (
-                        "Preparation of statutory books of accounts, bank reconciliation, consolidated financial reporting, "
-                        "monthly MIS reporting, fund management coordination, and daily financial reconciliation."
+                        "Assets internal control for customer loans, documentation & approval verification, repayment "
+                        "schedule & NPA examination, audit issue reporting, GL/Pool daily transaction monitoring, and Pan-India error resolution."
                     ),
                     "badge": "Previous Employment",
                     "target_tab": "experience",
@@ -87,8 +87,8 @@ def get_default_portfolio_dict() -> dict:
             ],
             "stats": [
                 {"value": "~10 Yrs", "label": "July 2016 – Present"},
-                {"value": "Feb 2022+", "label": "AU Small Finance Bank"},
-                {"value": "GL & Pool", "label": "Daily Txn Monitoring"},
+                {"value": "Present", "label": "Kogta Finance Company"},
+                {"value": "2022–2026", "label": "AU Small Finance Bank"},
                 {"value": "M.Com 2015", "label": "MDS University, Ajmer"},
                 {"value": "CPT 2011", "label": "Completed"},
             ],
@@ -164,13 +164,33 @@ def get_default_portfolio_dict() -> dict:
         ],
         "experiences": [
             {
-                "role": "Senior Executive",
-                "organization": "AU Small Finance Bank Limited",
-                "period": "February 2022 – Present",
-                "location": "Jaipur, Rajasthan (Headquarters)",
+                "role": "Banking, Finance & Internal Control",
+                "organization": "Kogta Finance Company",
+                "period": "Present",
+                "location": "Rajasthan, India",
                 "employment_type": "Current Employment",
                 "summary": (
-                    "Working in internal control and audit operations at Jaipur Headquarters covering customer loan assets, "
+                    "Presently working at Kogta Finance Company, applying ~10 years of banking, finance, "
+                    "internal control, and accounting experience."
+                ),
+                "achievements": [
+                    "Presently working at Kogta Finance Company.",
+                ],
+                "tags": [
+                    "Kogta Finance Company",
+                    "Banking & Finance",
+                    "Internal Control",
+                ],
+                "sort_order": 1,
+            },
+            {
+                "role": "Senior Executive",
+                "organization": "AU Small Finance Bank Limited",
+                "period": "February 2022 – February 2026",
+                "location": "Jaipur, Rajasthan (Headquarters)",
+                "employment_type": "Previous Employment",
+                "summary": (
+                    "Worked in internal control and audit operations at Jaipur Headquarters covering customer loan assets, "
                     "quality assurance, and daily transaction monitoring."
                 ),
                 "achievements": [
@@ -190,7 +210,7 @@ def get_default_portfolio_dict() -> dict:
                     "General Ledger Monitoring",
                     "Pool Account Monitoring",
                 ],
-                "sort_order": 1,
+                "sort_order": 2,
             },
             {
                 "role": "Accounts Executive",
@@ -219,7 +239,7 @@ def get_default_portfolio_dict() -> dict:
                     "Financial Consolidation",
                     "Tally ERP 9",
                 ],
-                "sort_order": 2,
+                "sort_order": 3,
             },
         ],
         "projects": [
@@ -477,9 +497,10 @@ def get_default_portfolio_dict() -> dict:
                 "topic": "Experience",
                 "question": "What is Arpit Jain's current role and prior work experience?",
                 "answer": (
-                    "Arpit Jain is currently a Senior Executive at AU Small Finance Bank Limited, Jaipur Headquarters "
-                    "(February 2022 – Present), with prior experience as Accounts Executive at Rishabh Constructions Pvt. Ltd., "
-                    "Jaipur (July 2016 – 14 February 2022) — totaling approximately 10 years of experience."
+                    "Arpit Jain is presently working at Kogta Finance Company. Previously, he served as Senior Executive "
+                    "at AU Small Finance Bank Limited, Jaipur Headquarters (February 2022 – February 2026), and as Accounts "
+                    "Executive at Rishabh Constructions Pvt. Ltd., Jaipur (July 2016 – 14 February 2022) — totaling "
+                    "approximately 10 years of experience."
                 ),
                 "sort_order": 1,
             },

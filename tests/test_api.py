@@ -23,8 +23,13 @@ def test_health_and_portfolio_endpoints() -> None:
         assert p_data["profile"]["full_name"] == "Arpit Jain"
         assert p_data["profile"]["email"] == "infomailboxaj@gmail.com"
         assert any(
+            exp["organization"] == "Kogta Finance Company"
+            and exp["period"] == "Present"
+            for exp in p_data["experiences"]
+        )
+        assert any(
             exp["organization"] == "AU Small Finance Bank Limited"
-            and exp["period"] == "February 2022 – Present"
+            and exp["period"] == "February 2022 – February 2026"
             for exp in p_data["experiences"]
         )
         assert any(

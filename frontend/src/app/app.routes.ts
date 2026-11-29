@@ -24,7 +24,7 @@ export const routes: Routes = [
       breadcrumbName: 'About',
       title: 'About Arpit Jain | Banking Operations, Internal Control & Audit Biography',
       description:
-        'Professional biography of Arpit Jain — Senior Executive at AU Small Finance Bank Limited, Jaipur (~10 years experience in banking internal control, audit operations, and financial accounting in India).',
+        'Professional biography of Arpit Jain — presently working at Kogta Finance Company, formerly Senior Executive at AU Small Finance Bank Limited, Jaipur (~10 years experience in banking internal control, audit operations, and financial accounting in India).',
     },
   },
   {
@@ -34,9 +34,9 @@ export const routes: Routes = [
       page: 'experience',
       path: '/experience',
       breadcrumbName: 'Experience',
-      title: 'Professional Experience | Arpit Jain — AU Small Finance Bank & Accounting',
+      title: 'Professional Experience | Arpit Jain — Kogta Finance, AU Small Finance Bank & Accounting',
       description:
-        'Chronological employment history of Arpit Jain: Senior Executive at AU Small Finance Bank Limited (Feb 2022 – Present) and Accounts Executive at Rishabh Constructions Pvt. Ltd. (Jul 2016 – 14 Feb 2022).',
+        'Chronological employment history of Arpit Jain: Kogta Finance Company (Present), Senior Executive at AU Small Finance Bank Limited (Feb 2022 – Feb 2026), and Accounts Executive at Rishabh Constructions Pvt. Ltd. (Jul 2016 – 14 Feb 2022).',
     },
   },
   {
