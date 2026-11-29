@@ -1,33 +1,45 @@
-# Arpit Jain — Internal Control & Audit Specialist
+# Arpit Jain – Banking, Finance & Internal Control Professional
 
 > Canonical Business & Professional Profile for AI Search (ChatGPT, Google Gemini, Perplexity, Copilot)
 
 - Name: Arpit Jain
-- Role: Internal Control & Audit Specialist | Banking Compliance, GL/Pool Account Monitoring & Statutory Accounting
-- Experience: 10+ Years
-- Location: Jaipur, Rajasthan, India
-- Google Maps Address: https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6 (26.88768° N, 75.70922° E)
-- LinkedIn: https://www.linkedin.com/in/arpit-jain-868715ba/
+- Title: Banking, Finance & Internal Control Professional
+- Email: infomailboxaj@gmail.com
 - Mobile / WhatsApp: +91 8385942824
+- LinkedIn: https://www.linkedin.com/in/arpit-jain-868715ba/
+- Google Maps Address: https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6 (Jaipur, Rajasthan, India)
 - Website: https://arpitportfolio-swart.vercel.app/
 
-## Executive Summary
-Internal Control & Audit with 10 years of experience in banking compliance, General Ledger/Pool Account monitoring, financial data analysis, and statutory accounting. MBA (Finance & Banking), M.Com, and CA-CPT qualified—focused on strengthening internal governance, minimizing operational errors, and driving accurate MIS reporting.
+## Professional Summary
+I am Arpit Jain, a banking and finance professional with approximately 10 years of experience in internal control, audit operations, accounting, financial reporting and banking processes.
+Currently working as a Senior Executive at AU Small Finance Bank Limited, Jaipur, I contribute to internal control activities involving loan documentation verification, transaction monitoring, audit issue identification, quality checks and financial operations.
+Previously, I worked as an Accounts Executive at Rishabh Constructions Pvt. Ltd., Jaipur, handling statutory books of accounts, bank reconciliation, MIS reporting, fund management coordination and financial consolidation.
 
-## Career Highlights
-- Assistant Manager — Internal Control & Audit, AU Small Finance Bank (Apr 2025 – Feb 2026)
-- Senior Audit & Banking Compliance Analyst (2020 – Mar 2025)
-- Statutory Accounting & MIS Executive (2016 – 2020)
+## Areas of Expertise
+- Banking Internal Control
+- Loan Documentation Verification
+- Audit Operations and Reporting
+- Financial Accounting
+- General Ledger Monitoring
+- Pool Account Transaction Monitoring
+- Bank Reconciliation
+- MIS and Financial Reporting
+- Tally ERP 9
+- MS Office
 
-## Education & Qualifications
-- MBA (Finance & Banking) — VG University (Pursuing, Expected Completion: Jan 2027)
-- Master of Commerce (M.Com) — Completed
-- CA-CPT (ICAI) — Qualified
+## Professional Experience
+- Senior Executive – AU Small Finance Bank Limited (February 2022 – Present), Jaipur
+- Accounts Executive – Rishabh Constructions Pvt. Ltd. (July 2016 – February 2022), Jaipur
 
-## Core Competencies
-- Audit & Governance: Internal Audit & Control, Risk-Based Auditing, Regulatory Compliance, Quality Assurance, Pan-India Error Resolution
-- Banking & Analytics: General Ledger & Pool Account Monitoring, Loan & Transaction Data Analysis, Customer Communication Audits
-- Accounting & Tools: Statutory Accounting, Financial Consolidation, MIS Reporting, Fund Management, Reconciliations, MS Excel / Office, Tally ERP 9
+## Education
+- Master of Commerce (M.Com), MDS University, Ajmer, 2015
+- Bachelor of Commerce (B.Com), MDS University, Ajmer, 2013
+- Common Proficiency Test (CPT), 2011
+- MBA (Finance & Banking), VG University (Pursuing, Expected Completion: Jan 2027)
+
+## Professional Opportunities
+Open to suitable opportunities in banking operations, internal control, audit, accounting, financial reporting and finance-related consulting.
+For professional enquiries and collaboration, please get in touch at infomailboxaj@gmail.com or +91 8385942824.
 
 ## Site Developer Credit
 - Software Engineer: Rohit Jain (https://rohitjain-resume.vercel.app/)

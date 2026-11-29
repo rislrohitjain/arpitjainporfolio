@@ -21,13 +21,19 @@ def test_health_and_portfolio_endpoints() -> None:
         p_data = portfolio.json()
         assert p_data["storage_mode"] == "postgresql"
         assert p_data["profile"]["full_name"] == "Arpit Jain"
+        assert p_data["profile"]["email"] == "infomailboxaj@gmail.com"
         assert any(
-            exp["organization"] == "AU Small Finance Bank"
-            and exp["period"] == "Apr 2025 – Feb 2026"
+            exp["organization"] == "AU Small Finance Bank Limited"
+            and exp["period"] == "February 2022 – Present"
             for exp in p_data["experiences"]
         )
         assert any(
-            "Jan 2027" in ed["status"] and "VG University" in ed["institution"]
+            exp["organization"] == "Rishabh Constructions Pvt. Ltd."
+            and exp["period"] == "July 2016 – February 2022"
+            for exp in p_data["experiences"]
+        )
+        assert any(
+            "MDS University, Ajmer" in ed["institution"] and "2015" in ed["timeline"]
             for ed in p_data["education"]
         )
         assert p_data["developer_credit"]["name"] == "Rohit Jain"

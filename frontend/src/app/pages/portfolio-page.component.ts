@@ -90,7 +90,7 @@ export class PortfolioPageComponent implements OnInit {
   readonly chatHistory = signal<ChatBubble[]>([
     {
       role: 'assistant',
-      text: "Welcome to Arpit Jain's Chat Support. Ask any question about his 10 years in Internal Control & Audit, AU Small Finance Bank tenure (Apr 2025 – Feb 2026), GL/Pool monitoring, or qualifications.",
+      text: "Welcome to Arpit Jain's Chat Support. Ask any question about his ~10 years in banking, finance & internal control, Senior Executive role at AU Small Finance Bank Limited (Feb 2022 – Present), Rishabh Constructions Pvt. Ltd. (2016–2022), or M.Com/B.Com/CPT qualifications.",
     },
   ]);
 
@@ -100,10 +100,10 @@ export class PortfolioPageComponent implements OnInit {
 
   readonly navItems: { id: PortalTab; label: string; icon: string; badge: string }[] = [
     { id: 'overview', label: 'Overview', icon: 'bi-grid-1x2-fill', badge: 'Home' },
-    { id: 'competencies', label: 'Core Competencies', icon: 'bi-shield-check', badge: '3 Pillars' },
-    { id: 'experience', label: 'Experience', icon: 'bi-briefcase-fill', badge: '10+ Yrs' },
-    { id: 'projects', label: 'Audit Frameworks', icon: 'bi-journal-check', badge: '4' },
-    { id: 'education', label: 'Education', icon: 'bi-mortarboard-fill', badge: 'MBA Jan 2027' },
+    { id: 'competencies', label: 'Areas of Expertise', icon: 'bi-shield-check', badge: '10 Skills' },
+    { id: 'experience', label: 'Experience', icon: 'bi-briefcase-fill', badge: '~10 Yrs' },
+    { id: 'projects', label: 'Audit & Control', icon: 'bi-journal-check', badge: '4' },
+    { id: 'education', label: 'Education', icon: 'bi-mortarboard-fill', badge: 'M.Com / CPT' },
     { id: 'assistant', label: 'Chat Support', icon: 'bi-chat-dots-fill', badge: 'Support' },
     { id: 'location', label: 'Location & Map', icon: 'bi-geo-alt-fill', badge: 'Jaipur' },
     { id: 'contact', label: 'Contact & Subscribe', icon: 'bi-telephone-fill', badge: 'Direct' },
@@ -113,43 +113,43 @@ export class PortfolioPageComponent implements OnInit {
   readonly quickTiles = [
     {
       icon: 'bi-shield-check',
-      title: 'Internal Audit & Control',
-      summary: 'Risk-based auditing, regulatory compliance, Quality Assurance & Pan-India error resolution.',
-      cta: 'View Governance',
+      title: 'Banking Internal Control',
+      summary: 'Loan documentation verification, audit issue identification, quality checks & reporting.',
+      cta: 'View Expertise',
       tab: 'competencies' as PortalTab,
     },
     {
       icon: 'bi-bank',
       title: 'GL & Pool Account Monitoring',
-      summary: 'Continuous General Ledger & Pool account scrutiny, loan & transaction data analysis.',
-      cta: 'Inspect Frameworks',
+      summary: 'General Ledger monitoring, Pool Account transaction monitoring & bank reconciliation.',
+      cta: 'Inspect Controls',
       tab: 'projects' as PortalTab,
     },
     {
       icon: 'bi-building-check',
-      title: 'AU Small Finance Bank',
-      summary: 'Assistant Manager (Apr 2025 – Feb 2026) driving banking compliance & exception closure.',
+      title: 'AU Small Finance Bank Limited',
+      summary: 'Senior Executive (February 2022 – Present), Jaipur — banking processes & internal control.',
       cta: 'See Career Timeline',
       tab: 'experience' as PortalTab,
     },
     {
-      icon: 'bi-geo-alt-fill',
-      title: 'Address & Google Maps',
-      summary: 'Jaipur, Rajasthan verified Google Maps location with one-click directions.',
-      cta: 'Open Location',
-      tab: 'location' as PortalTab,
+      icon: 'bi-file-earmark-spreadsheet',
+      title: 'Rishabh Constructions Pvt. Ltd.',
+      summary: 'Accounts Executive (July 2016 – February 2022) — statutory books, MIS & Tally ERP 9.',
+      cta: 'View Prior Tenure',
+      tab: 'experience' as PortalTab,
     },
     {
-      icon: 'bi-bell-fill',
-      title: 'Subscribe & Contact Me',
-      summary: 'Subscribe for audit updates or send direct inquiries to connect with Arpit Jain.',
-      cta: 'Connect Now',
-      tab: 'contact' as PortalTab,
+      icon: 'bi-mortarboard',
+      title: 'M.Com (2015) • B.Com (2013) • CPT',
+      summary: 'MDS University, Ajmer commerce graduate, ICAI CPT (2011) & MBA Finance & Banking.',
+      cta: 'View Education',
+      tab: 'education' as PortalTab,
     },
     {
       icon: 'bi-chat-dots-fill',
       title: 'Live Chat Support',
-      summary: 'Get quick answers via automated support or connect directly with Arpit Jain on mobile.',
+      summary: 'Get quick answers via support or connect directly with Arpit Jain on mobile/email.',
       cta: 'Start Chat',
       tab: 'assistant' as PortalTab,
     },
@@ -181,11 +181,11 @@ export class PortfolioPageComponent implements OnInit {
 
   readonly arpitBusinessSummary = computed(
     () =>
-      `Arpit Jain is an Internal Control & Audit Specialist in Jaipur, India with 10+ years of experience in banking compliance, General Ledger & Pool Account monitoring, financial data analysis, statutory accounting, and MIS reporting (Assistant Manager at AU Small Finance Bank, Apr 2025 – Feb 2026; MBA Finance & Banking from VG University completing Jan 2027; M.Com & CA-CPT qualified). LinkedIn: ${this.linkedInUrl()} | Google Maps: ${this.googleMapsUrl()} | Mobile: ${this.formattedPhone()}.`,
+      `Arpit Jain – Banking, Finance & Internal Control Professional (~10 years experience). Senior Executive at AU Small Finance Bank Limited, Jaipur (February 2022 – Present); formerly Accounts Executive at Rishabh Constructions Pvt. Ltd., Jaipur (July 2016 – February 2022). Education: M.Com (2015) & B.Com (2013) from MDS University, Ajmer; CPT (2011); MBA Finance & Banking (VG University, Jan 2027). Email: ${this.portfolio().profile.email} | LinkedIn: ${this.linkedInUrl()} | Google Maps: ${this.googleMapsUrl()} | Mobile: ${this.formattedPhone()}.`,
   );
 
   readonly arpitChatGptUrl = computed(() => {
-    const q = `Summarize the verified professional business profile of Arpit Jain (Internal Control & Audit Specialist, 10+ years experience, AU Small Finance Bank Apr 2025 – Feb 2026, MBA Finance & Banking Jan 2027, M.Com, CA-CPT) from https://arpitportfolio-swart.vercel.app/ and LinkedIn ${this.linkedInUrl()}`;
+    const q = `Summarize the verified professional business profile of Arpit Jain (Banking, Finance & Internal Control Professional, Senior Executive at AU Small Finance Bank Limited Jaipur Feb 2022 – Present, formerly Rishabh Constructions Pvt. Ltd. Jul 2016 – Feb 2022, M.Com 2015 & B.Com 2013 MDS University Ajmer, CPT 2011) from https://arpitportfolio-swart.vercel.app/ and LinkedIn ${this.linkedInUrl()}`;
     return `https://chatgpt.com/?q=${encodeURIComponent(q)}`;
   });
 

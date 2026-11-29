@@ -22,107 +22,114 @@ def get_default_portfolio_dict() -> dict:
         "profile": {
             "id": 1,
             "full_name": "Arpit Jain",
-            "headline": "Internal Control & Audit Specialist",
+            "headline": "Banking, Finance & Internal Control Professional",
             "tagline": (
-                "10 Years Experience • Banking Compliance • GL/Pool Account Monitoring • "
-                "Statutory Accounting • MBA (Finance & Banking, Jan 2027) • M.Com • CA-CPT"
+                "~10 Years Experience • Senior Executive at AU Small Finance Bank Limited (Feb 2022 – Present) • "
+                "Banking Internal Control • GL/Pool Monitoring • M.Com (2015) • B.Com (2013) • CPT (2011)"
             ),
             "summary": (
-                "Internal Control & Audit with 10 years of experience in banking compliance, "
-                "General Ledger/Pool Account monitoring, financial data analysis, and statutory accounting. "
-                "MBA (Finance & Banking), M.Com, and CA-CPT qualified—focused on strengthening internal governance, "
-                "minimizing operational errors, and driving accurate MIS reporting."
+                "I am Arpit Jain, a banking and finance professional with approximately 10 years of experience "
+                "in internal control, audit operations, accounting, financial reporting and banking processes. "
+                "Currently working as a Senior Executive at AU Small Finance Bank Limited, Jaipur, I contribute to "
+                "internal control activities involving loan documentation verification, transaction monitoring, "
+                "audit issue identification, quality checks and financial operations. Previously, I worked as an "
+                "Accounts Executive at Rishabh Constructions Pvt. Ltd., Jaipur, handling statutory books of accounts, "
+                "bank reconciliation, MIS reporting, fund management coordination and financial consolidation."
             ),
-            "experience_years": "10+ Years",
+            "experience_years": "10 Years",
             "location": "Jaipur, Rajasthan, India",
             "address": "Jaipur, Rajasthan, India (Verified Google Maps Location)",
             "google_maps_url": "https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6",
             "linkedin_url": "https://www.linkedin.com/in/arpit-jain-868715ba/",
             "map_coordinates": "26.88768° N, 75.70922° E",
             "support_phone": phone,
-            "email": "arpit.jain.audit@gmail.com",
+            "email": "infomailboxaj@gmail.com",
+            "opportunities": (
+                "Open to suitable opportunities in banking operations, internal control, audit, accounting, "
+                "financial reporting and finance-related consulting. For professional enquiries and collaboration, "
+                "please get in touch."
+            ),
             "highlights": [
                 {
-                    "title": "AU Small Finance Bank",
-                    "subtitle": "Assistant Manager — Apr 2025 – Feb 2026",
+                    "title": "AU Small Finance Bank Limited, Jaipur",
+                    "subtitle": "Senior Executive — February 2022 – Present",
                     "detail": (
-                        "Led internal control checks, banking compliance validation, General Ledger & "
-                        "Pool Account monitoring, and pan-India operational error resolution."
+                        "Internal control activities involving loan documentation verification, General Ledger & "
+                        "Pool Account transaction monitoring, audit issue identification, quality checks, and financial operations."
                     ),
-                    "badge": "Banking Leadership",
+                    "badge": "Current Role",
                     "target_tab": "experience",
                 },
                 {
-                    "title": "MBA (Finance & Banking) — VG University",
-                    "subtitle": "Expected Completion: Jan 2027 • M.Com & CA-CPT Qualified",
+                    "title": "Rishabh Constructions Pvt. Ltd., Jaipur",
+                    "subtitle": "Accounts Executive — July 2016 – February 2022",
                     "detail": (
-                        "Combining formal Chartered Accountancy foundation (CA-CPT) and M.Com "
-                        "with advanced Finance & Banking specialization."
+                        "Handled statutory books of accounts, bank reconciliation, MIS reporting, fund management "
+                        "coordination, financial consolidation, and Tally ERP 9 operations."
                     ),
-                    "badge": "Academic & ICAI",
-                    "target_tab": "education",
+                    "badge": "Prior Tenure (5.5+ Yrs)",
+                    "target_tab": "experience",
                 },
             ],
             "stats": [
-                {"value": "10+", "label": "Years Experience"},
-                {"value": "Pan-India", "label": "Error Resolution"},
-                {"value": "GL & Pool", "label": "Account Monitoring"},
-                {"value": "CA-CPT", "label": "M.Com Qualified"},
-                {"value": "Jan 2027", "label": "MBA Finance & Banking"},
+                {"value": "~10 Yrs", "label": "Banking & Finance Exp"},
+                {"value": "Feb 2022+", "label": "AU Small Finance Bank"},
+                {"value": "GL & Pool", "label": "Transaction Monitoring"},
+                {"value": "M.Com", "label": "MDS University (2015)"},
+                {"value": "CPT (2011)", "label": "ICAI Qualified"},
             ],
         },
         "competencies": [
             {
-                "category": "Audit & Governance",
-                "title": "Internal Audit, Risk & Regulatory Governance",
+                "category": "Banking & Internal Control",
+                "title": "Banking Internal Control & Audit Operations",
                 "description": (
-                    "End-to-end risk-based auditing, internal control testing, regulatory compliance reviews, "
-                    "quality assurance frameworks, and pan-India operational error resolution across branch networks."
+                    "Internal control reviews across banking processes, loan documentation verification, "
+                    "audit issue identification, quality checks, risk-based auditing, and Pan-India error resolution."
                 ),
                 "proficiency": 96,
                 "keywords": [
-                    "Internal Audit & Control",
-                    "Risk-Based Auditing",
-                    "Regulatory Compliance",
-                    "Quality Assurance",
+                    "Banking Internal Control",
+                    "Loan Documentation Verification",
+                    "Audit Operations and Reporting",
+                    "Quality Checks & Assurance",
                     "Pan-India Error Resolution",
                 ],
                 "icon": "bi-shield-check",
                 "sort_order": 1,
             },
             {
-                "category": "Banking & Analytics",
-                "title": "General Ledger, Pool Accounts & Transaction Analytics",
+                "category": "Ledger & Transaction Monitoring",
+                "title": "General Ledger, Pool Accounts & Reconciliations",
                 "description": (
-                    "Continuous General Ledger (GL) and Pool Account monitoring, exception aging analysis, "
-                    "loan & transaction data audits, and customer communication compliance checks."
+                    "Continuous General Ledger (GL) monitoring, Pool Account transaction monitoring, "
+                    "bank reconciliation, and financial operations control to prevent operational leakage."
                 ),
                 "proficiency": 95,
                 "keywords": [
-                    "General Ledger & Pool Account Monitoring",
-                    "Loan & Transaction Data Analysis",
-                    "Customer Communication Audits",
-                    "Exception Aging Control",
+                    "General Ledger Monitoring",
+                    "Pool Account Transaction Monitoring",
+                    "Bank Reconciliation",
+                    "Transaction & Financial Operations",
                 ],
                 "icon": "bi-bank",
                 "sort_order": 2,
             },
             {
-                "category": "Accounting & Tools",
-                "title": "Statutory Accounting, Reconciliations & MIS",
+                "category": "Accounting, MIS & Tools",
+                "title": "Financial Accounting, Consolidation & Reporting",
                 "description": (
-                    "Statutory accounting close, financial consolidation, daily/monthly MIS reporting, "
-                    "fund management, multi-account reconciliations, advanced MS Excel / Office, and Tally ERP 9."
+                    "Statutory books of accounts, financial accounting, financial consolidation, MIS and "
+                    "financial reporting, fund management coordination, Tally ERP 9, and MS Office."
                 ),
                 "proficiency": 94,
                 "keywords": [
-                    "Statutory Accounting",
+                    "Financial Accounting",
+                    "MIS and Financial Reporting",
                     "Financial Consolidation",
-                    "MIS Reporting",
-                    "Fund Management",
-                    "Reconciliations",
-                    "MS Excel / Office",
+                    "Fund Management Coordination",
                     "Tally ERP 9",
+                    "MS Office",
                 ],
                 "icon": "bi-file-earmark-spreadsheet",
                 "sort_order": 3,
@@ -130,224 +137,213 @@ def get_default_portfolio_dict() -> dict:
         ],
         "experiences": [
             {
-                "role": "Assistant Manager — Internal Control & Audit",
-                "organization": "AU Small Finance Bank",
-                "period": "Apr 2025 – Feb 2026",
+                "role": "Senior Executive",
+                "organization": "AU Small Finance Bank Limited",
+                "period": "February 2022 – Present",
                 "location": "Jaipur, Rajasthan, India",
-                "employment_type": "Banking & Internal Control",
+                "employment_type": "Full-Time • Banking & Internal Control",
                 "summary": (
-                    "Executed risk-based internal control audits, General Ledger & Pool Account monitoring, "
-                    "regulatory compliance verification, and pan-India operational error resolution."
+                    "Contributing to internal control activities involving loan documentation verification, "
+                    "transaction monitoring, audit issue identification, quality checks, and financial operations."
                 ),
                 "achievements": [
-                    "Monitored critical General Ledger (GL) and Pool Accounts to detect un-reconciled entries and minimize operational leakage.",
-                    "Conducted loan & transaction data analysis and customer communication audits against RBI & internal policy standards.",
-                    "Drove pan-India error resolution workflows across operations teams with structured root-cause tracking and Quality Assurance reviews.",
-                    "Delivered accurate executive MIS reporting to strengthen internal governance and audit readiness.",
+                    "Execute banking internal control reviews and loan documentation verification to ensure policy and regulatory compliance.",
+                    "Perform General Ledger (GL) monitoring and Pool Account transaction monitoring to detect exceptions early.",
+                    "Drive audit issue identification, quality checks, and structured error resolution across financial operations.",
+                    "Support accurate MIS and financial reporting for internal governance and audit readiness.",
                 ],
                 "tags": [
-                    "AU Small Finance Bank",
-                    "Internal Audit & Control",
-                    "GL & Pool Monitoring",
-                    "Pan-India Error Resolution",
-                    "Banking Compliance",
+                    "AU Small Finance Bank Limited",
+                    "Banking Internal Control",
+                    "Loan Documentation Verification",
+                    "General Ledger Monitoring",
+                    "Pool Account Transaction Monitoring",
                 ],
                 "sort_order": 1,
             },
             {
-                "role": "Senior Audit & Banking Compliance Analyst",
-                "organization": "Banking Compliance & Financial Governance Practice",
-                "period": "2020 – Mar 2025",
-                "location": "India",
-                "employment_type": "Audit & Compliance",
+                "role": "Accounts Executive",
+                "organization": "Rishabh Constructions Pvt. Ltd.",
+                "period": "July 2016 – February 2022",
+                "location": "Jaipur, Rajasthan, India",
+                "employment_type": "Full-Time • Accounting & Financial Reporting",
                 "summary": (
-                    "Managed multi-branch risk-based audits, transaction exception analytics, fund reconciliations, "
-                    "and statutory compliance reporting over a 5-year tenure."
+                    "Handled statutory books of accounts, bank reconciliation, MIS reporting, fund management "
+                    "coordination, and financial consolidation over a 5.5+ year tenure."
                 ),
                 "achievements": [
-                    "Performed risk-based auditing across banking operations, customer communication logs, and loan disbursement files.",
-                    "Automated recurring reconciliation checks and variance trackers in MS Excel to accelerate MIS reporting cycles.",
-                    "Partnered with operations & finance leads to close audit observations and standardize preventive controls.",
+                    "Maintained statutory books of accounts, ledgers, and day-to-day financial accounting in Tally ERP 9.",
+                    "Executed timely bank reconciliations, vendor reconciliations, and fund management coordination.",
+                    "Prepared monthly MIS and financial reporting packs alongside year-end financial consolidation schedules.",
                 ],
                 "tags": [
-                    "Risk-Based Auditing",
-                    "Loan & Transaction Analysis",
-                    "Customer Communication Audits",
-                    "Quality Assurance",
-                    "MIS Reporting",
-                ],
-                "sort_order": 2,
-            },
-            {
-                "role": "Statutory Accounting & MIS Executive",
-                "organization": "Corporate Accounting & Statutory Audit Services",
-                "period": "2016 – 2020",
-                "location": "India",
-                "employment_type": "Accounting & Finance",
-                "summary": (
-                    "Built foundational 4-year expertise in statutory accounting, financial consolidation, "
-                    "fund management, bank reconciliations, and Tally ERP 9 ledger administration."
-                ),
-                "achievements": [
-                    "Handled day-to-day statutory accounting, trial balance scrutiny, and financial consolidation schedules.",
-                    "Executed bank, vendor, and inter-branch reconciliations in Tally ERP 9 and MS Excel with high accuracy.",
-                    "Prepared periodic fund management summaries and statutory audit working papers.",
-                ],
-                "tags": [
-                    "Statutory Accounting",
-                    "Financial Consolidation",
-                    "Fund Management",
-                    "Reconciliations",
+                    "Rishabh Constructions Pvt. Ltd.",
+                    "Financial Accounting",
+                    "Bank Reconciliation",
+                    "MIS and Financial Reporting",
                     "Tally ERP 9",
                 ],
-                "sort_order": 3,
+                "sort_order": 2,
             },
         ],
         "projects": [
             {
-                "code": "AUD-01",
-                "title": "General Ledger & Pool Account Continuous Control Framework",
-                "domain": "Banking & Analytics",
-                "impact_metric": "Zero Unexplained Aging > SLA",
+                "code": "CTRL-01",
+                "title": "Loan Documentation Verification & Banking Internal Control",
+                "domain": "Banking Internal Control",
+                "impact_metric": "Audit-Ready Loan Files",
                 "summary": (
-                    "Designed structured daily/weekly monitoring templates and exception escalation rules for "
-                    "General Ledger and Pool Accounts to flag dormant balances, suspense items, and reconciliation breaks early."
+                    "Structured verification and quality checks across loan documentation and banking workflows "
+                    "to identify audit issues early and ensure complete compliance."
                 ),
                 "deliverables": [
-                    "Automated GL / Pool variance tracker in MS Excel with aging buckets",
-                    "Standard Operating Procedure (SOP) for suspense account clearance",
-                    "Executive MIS dashboard highlighting high-risk reconciliation exceptions",
+                    "Pre- and post-disbursement loan documentation verification checklists",
+                    "Audit issue identification & exception tracking register",
+                    "Quality check scorecards for operational process compliance",
                 ],
-                "tools": ["GL Monitoring", "Pool Accounts", "MS Excel", "Reconciliations", "MIS Reporting"],
+                "tools": ["Loan Documentation Verification", "Banking Internal Control", "Quality Checks", "MS Office"],
                 "sort_order": 1,
             },
             {
-                "code": "AUD-02",
-                "title": "Pan-India Operational Error Resolution & Quality Assurance Program",
-                "domain": "Audit & Governance",
-                "impact_metric": "Pan-India Governance Coverage",
+                "code": "CTRL-02",
+                "title": "General Ledger & Pool Account Transaction Monitoring",
+                "domain": "Ledger & Transaction Monitoring",
+                "impact_metric": "Zero Unexplained Aging",
                 "summary": (
-                    "Centralized error logging, root-cause categorization, and corrective action verification across "
-                    "regional teams to reduce repeat compliance exceptions."
+                    "Continuous monitoring of General Ledger balances and Pool Account transactions to flag "
+                    "reconciliation breaks, suspense entries, and operational anomalies."
                 ),
                 "deliverables": [
-                    "Pan-India error tracker linking operational defects to control owners",
-                    "Quality Assurance sampling checklist for high-volume banking workflows",
-                    "Monthly governance pack for audit & risk committees",
+                    "GL & Pool Account exception and aging tracker in MS Excel",
+                    "Transaction anomaly escalation and closure tracking",
+                    "Audit operations reporting for management review",
                 ],
-                "tools": ["Internal Audit", "Quality Assurance", "Risk-Based Auditing", "MIS"],
+                "tools": ["General Ledger Monitoring", "Pool Account Transaction Monitoring", "Bank Reconciliation"],
                 "sort_order": 2,
             },
             {
-                "code": "AUD-03",
-                "title": "Loan, Transaction & Customer Communication Compliance Audit",
-                "domain": "Banking & Analytics",
-                "impact_metric": "100% Policy Alignment Check",
+                "code": "FIN-03",
+                "title": "Statutory Books, Financial Consolidation & Tally ERP 9",
+                "domain": "Accounting & Reporting",
+                "impact_metric": "Accurate Financial Close",
                 "summary": (
-                    "Evaluated loan & transaction datasets alongside outbound customer communications to ensure "
-                    "regulatory accuracy, fee transparency, and timely statutory disclosures."
+                    "Managed statutory books of accounts, multi-account bank reconciliations, fund management "
+                    "coordination, and financial consolidation in Tally ERP 9."
                 ),
                 "deliverables": [
-                    "Transaction anomaly & duplicate-charge exception analysis",
-                    "Customer communication audit scorecard across email/SMS/notice templates",
-                    "Remediation closure evidence archive for statutory & internal auditors",
+                    "Statutory books maintenance and trial balance scrutiny",
+                    "Bank reconciliation and fund management coordination schedules",
+                    "Consolidated financial statements and audit working papers",
                 ],
-                "tools": ["Loan Data Analysis", "Communication Audits", "Regulatory Compliance", "MS Office"],
+                "tools": ["Financial Accounting", "Tally ERP 9", "Bank Reconciliation", "Financial Consolidation"],
                 "sort_order": 3,
             },
             {
-                "code": "AUD-04",
-                "title": "Statutory Accounting Close & Tally ERP 9 Consolidation",
-                "domain": "Accounting & Tools",
-                "impact_metric": "Audit-Ready Financial Close",
+                "code": "MIS-04",
+                "title": "Executive MIS & Financial Reporting Framework",
+                "domain": "MIS & Governance",
+                "impact_metric": "Timely Decision Reporting",
                 "summary": (
-                    "Streamlined statutory accounting schedules, fund flow tracking, and multi-entity trial balance "
-                    "consolidation using Tally ERP 9 and structured Excel reconciliation workbooks."
+                    "Delivered accurate periodic MIS and financial reporting summaries integrating accounting, "
+                    "fund flow, reconciliation, and internal audit tracking metrics."
                 ),
                 "deliverables": [
-                    "Consolidated P&L, Balance Sheet, and statutory compliance schedules",
-                    "Fund management & daily cash-position reconciliation sheets",
-                    "Tally ERP 9 ledger hygiene and voucher audit checklists",
+                    "Standardized monthly & periodic MIS reporting templates",
+                    "Variance & fund position analysis in MS Office / Excel",
+                    "Management review summaries for finance & audit leadership",
                 ],
-                "tools": ["Statutory Accounting", "Financial Consolidation", "Fund Management", "Tally ERP 9"],
+                "tools": ["MIS and Financial Reporting", "MS Office", "Audit Operations and Reporting"],
                 "sort_order": 4,
             },
         ],
         "education": [
             {
-                "degree": "Master of Business Administration (MBA) — Finance & Banking",
-                "institution": "VG University",
-                "specialization": "Finance & Banking",
-                "status": "Pursuing (Completing Jan 2027)",
-                "timeline": "Expected Jan 2027",
+                "degree": "Master of Commerce (M.Com)",
+                "institution": "MDS University, Ajmer",
+                "specialization": "Commerce, Accounting & Finance",
+                "status": "Completed (2015)",
+                "timeline": "2015",
                 "details": (
-                    "Advanced postgraduate program focused on banking governance, corporate finance, "
-                    "risk management, and financial analytics. Final completion scheduled for January 2027."
+                    "Postgraduate commerce degree from MDS University, Ajmer covering advanced financial "
+                    "accounting, auditing, corporate finance, and statutory reporting."
                 ),
                 "sort_order": 1,
             },
             {
-                "degree": "Master of Commerce (M.Com)",
-                "institution": "Recognized University Commerce Program",
-                "specialization": "Accounting, Commerce & Financial Management",
-                "status": "Completed",
-                "timeline": "Completed",
+                "degree": "Bachelor of Commerce (B.Com)",
+                "institution": "MDS University, Ajmer",
+                "specialization": "Accounting & Business Administration",
+                "status": "Completed (2013)",
+                "timeline": "2013",
                 "details": (
-                    "Postgraduate degree covering advanced accounting standards, corporate law, "
-                    "taxation, auditing principles, and financial consolidation."
+                    "Undergraduate commerce degree from MDS University, Ajmer establishing core expertise in "
+                    "accounting principles, taxation, banking, and business law."
                 ),
                 "sort_order": 2,
             },
             {
-                "degree": "CA-CPT (Chartered Accountancy — Common Proficiency Test)",
+                "degree": "Common Proficiency Test (CPT)",
                 "institution": "The Institute of Chartered Accountants of India (ICAI)",
                 "specialization": "Accounting, Mercantile Laws, Economics & Quantitative Aptitude",
-                "status": "Qualified",
-                "timeline": "Qualified",
+                "status": "Qualified (2011)",
+                "timeline": "2011",
                 "details": (
-                    "Cleared ICAI CA-CPT qualification, establishing rigorous fundamentals in double-entry "
-                    "accounting, statutory compliance, and analytical verification."
+                    "Cleared ICAI Common Proficiency Test (CPT) in 2011, building a rigorous Chartered "
+                    "Accountancy foundation in double-entry accounting and compliance."
                 ),
                 "sort_order": 3,
+            },
+            {
+                "degree": "MBA (Finance & Banking)",
+                "institution": "VG University",
+                "specialization": "Finance & Banking",
+                "status": "Pursuing (Expected Jan 2027)",
+                "timeline": "Jan 2027",
+                "details": (
+                    "Postgraduate specialization in Finance & Banking focused on banking governance, "
+                    "internal control systems, and financial risk management."
+                ),
+                "sort_order": 4,
             },
         ],
         "faqs": [
             {
                 "topic": "Experience",
-                "question": "What was Arpit Jain's most recent banking role and tenure?",
+                "question": "What is Arpit Jain's current role and prior work experience?",
                 "answer": (
-                    "Arpit Jain served as Assistant Manager (Internal Control & Audit) at AU Small Finance Bank "
-                    "from Apr 2025 – Feb 2026, bringing 10 years of overall experience in banking compliance, "
-                    "GL/Pool Account monitoring, and statutory accounting."
+                    "Arpit Jain is currently a Senior Executive at AU Small Finance Bank Limited, Jaipur "
+                    "(February 2022 – Present), focusing on internal control, loan documentation verification, "
+                    "transaction monitoring, audit issue identification, and quality checks. Previously, he worked "
+                    "as an Accounts Executive at Rishabh Constructions Pvt. Ltd., Jaipur (July 2016 – February 2022)."
                 ),
                 "sort_order": 1,
             },
             {
                 "topic": "Education",
-                "question": "What is the current status of Arpit Jain's MBA from VG University?",
+                "question": "What are Arpit Jain's academic and professional qualifications?",
                 "answer": (
-                    "His MBA in Finance & Banking from VG University is currently in progress and scheduled to "
-                    "complete in Jan 2027. He also holds a completed M.Com degree and is CA-CPT qualified."
+                    "He holds an M.Com (2015) and B.Com (2013) from MDS University, Ajmer, qualified the "
+                    "Common Proficiency Test (CPT) in 2011, and is pursuing an MBA (Finance & Banking) at "
+                    "VG University (expected Jan 2027)."
                 ),
                 "sort_order": 2,
             },
             {
-                "topic": "Core Skills",
-                "question": "Which audit, banking, and accounting tools does Arpit specialize in?",
+                "topic": "Expertise",
+                "question": "What are Arpit Jain's core areas of expertise?",
                 "answer": (
-                    "Core strengths span Internal Audit & Control, Risk-Based Auditing, Regulatory Compliance, "
-                    "Pan-India Error Resolution, General Ledger & Pool Account Monitoring, Loan & Transaction Data "
-                    "Analysis, Customer Communication Audits, Statutory Accounting, Financial Consolidation, MIS "
-                    "Reporting, Fund Management, Reconciliations, MS Excel / Office, and Tally ERP 9."
+                    "Banking Internal Control, Loan Documentation Verification, Audit Operations and Reporting, "
+                    "Financial Accounting, General Ledger Monitoring, Pool Account Transaction Monitoring, "
+                    "Bank Reconciliation, MIS and Financial Reporting, Tally ERP 9, and MS Office."
                 ),
                 "sort_order": 3,
             },
             {
                 "topic": "Contact",
-                "question": "How can recruiters or organizations contact Arpit Jain directly?",
+                "question": "How can organizations or recruiters connect with Arpit Jain?",
                 "answer": (
-                    f"You can call or WhatsApp +91 {phone}, or submit the Contact & Subscribe form "
-                    "directly on this website for a prompt response."
+                    f"You can email infomailboxaj@gmail.com, call or WhatsApp +91 {phone}, connect on LinkedIn "
+                    "(https://www.linkedin.com/in/arpit-jain-868715ba/), or submit the Contact form on this site."
                 ),
                 "sort_order": 4,
             },
@@ -378,44 +374,48 @@ def get_default_portfolio_dict() -> dict:
 
 
 def seed_database(db: Session) -> None:
-    """Populate PostgreSQL tables with initial portfolio data if empty, or sync confirmed fields."""
+    """Sync canonical portfolio profile, competencies, experiences, projects, education, and FAQs."""
     data = get_default_portfolio_dict()
-    p_data = data["profile"]
+    p_data = {
+        "id": data["profile"]["id"],
+        "full_name": data["profile"]["full_name"],
+        "headline": data["profile"]["headline"],
+        "tagline": data["profile"]["tagline"],
+        "summary": data["profile"]["summary"],
+        "experience_years": data["profile"]["experience_years"],
+        "location": data["profile"]["location"],
+        "support_phone": data["profile"]["support_phone"],
+        "email": data["profile"]["email"],
+        "highlights": data["profile"]["highlights"],
+        "stats": data["profile"]["stats"],
+    }
 
     existing_profile = db.get(PortfolioProfile, 1)
     if existing_profile is None:
         db.add(PortfolioProfile(**p_data))
     else:
-        existing_profile.full_name = p_data["full_name"]
-        existing_profile.headline = p_data["headline"]
-        existing_profile.tagline = p_data["tagline"]
-        existing_profile.summary = p_data["summary"]
-        existing_profile.support_phone = p_data["support_phone"]
-        existing_profile.highlights = p_data["highlights"]
-        existing_profile.stats = p_data["stats"]
+        for key, value in p_data.items():
+            setattr(existing_profile, key, value)
 
-    if db.query(CoreCompetency).count() == 0:
-        for item in data["competencies"]:
-            db.add(CoreCompetency(**item))
+    # Refresh canonical reference tables on startup while keeping inquiries, subscribers, and chat logs intact.
+    db.query(CoreCompetency).delete()
+    for item in data["competencies"]:
+        db.add(CoreCompetency(**item))
 
-    if db.query(ExperienceItem).count() == 0:
-        for item in data["experiences"]:
-            db.add(ExperienceItem(**item))
+    db.query(ExperienceItem).delete()
+    for item in data["experiences"]:
+        db.add(ExperienceItem(**item))
 
-    if db.query(AuditEngagement).count() == 0:
-        for item in data["projects"]:
-            db.add(AuditEngagement(**item))
+    db.query(AuditEngagement).delete()
+    for item in data["projects"]:
+        db.add(AuditEngagement(**item))
 
-    if db.query(EducationCredential).count() == 0:
-        for item in data["education"]:
-            db.add(EducationCredential(**item))
+    db.query(EducationCredential).delete()
+    for item in data["education"]:
+        db.add(EducationCredential(**item))
 
-    if db.query(FAQItem).count() == 0:
-        for item in data["faqs"]:
-            db.add(FAQItem(**item))
-    else:
-        contact_faq = db.query(FAQItem).filter(FAQItem.topic == "Contact").first()
-        if contact_faq is not None:
-            contact_faq.answer = data["faqs"][3]["answer"]
+    db.query(FAQItem).delete()
+    for item in data["faqs"]:
+        db.add(FAQItem(**item))
 
     db.commit()

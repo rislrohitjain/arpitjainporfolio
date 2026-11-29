@@ -25,6 +25,7 @@ export interface PortfolioProfile {
   map_coordinates?: string;
   support_phone: string;
   email: string;
+  opportunities?: string;
   highlights: ProfileHighlight[];
   stats: ProfileStat[];
 }
