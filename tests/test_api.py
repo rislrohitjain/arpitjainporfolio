@@ -1,0 +1,64 @@
+"""API and PostgreSQL integration tests for Arpit Jain's portfolio backend."""
+
+from fastapi.testclient import TestClient
+
+from backend.main import app
+
+
+def test_health_and_portfolio_endpoints() -> None:
+    """Verify /api/health and /api/portfolio return confirmed Arpit Jain & developer data."""
+    with TestClient(app) as client:
+        health = client.get("/api/health")
+        assert health.status_code == 200
+        h_data = health.json()
+        assert h_data["status"] == "ok"
+        assert h_data["db_name"] == "arpitportfolio"
+        assert h_data["postgres_connected"] is True
+        assert h_data["support_phone"] == "8385942824"
+
+        portfolio = client.get("/api/portfolio")
+        assert portfolio.status_code == 200
+        p_data = portfolio.json()
+        assert p_data["storage_mode"] == "postgresql"
+        assert p_data["profile"]["full_name"] == "Arpit Jain"
+        assert any(
+            exp["organization"] == "AU Small Finance Bank"
+            and exp["period"] == "Apr 2025 – Feb 2026"
+            for exp in p_data["experiences"]
+        )
+        assert any(
+            "Jan 2027" in ed["status"] and "VG University" in ed["institution"]
+            for ed in p_data["education"]
+        )
+        assert p_data["developer_credit"]["name"] == "Rohit Jain"
+        assert p_data["developer_credit"]["portfolio_url"] == "https://rohitjain-resume.vercel.app/"
+
+
+def test_chat_endpoint_fallback_or_ollama() -> None:
+    """Verify /api/chat answers questions about AU Small Finance Bank and MBA timeline."""
+    with TestClient(app) as client:
+        resp = client.post("/api/chat", json={"question": "When did Arpit finish at AU Small Finance Bank and when does his MBA finish?"})
+        assert resp.status_code == 200
+        body = resp.json()
+        assert "answer" in body
+        assert len(body["answer"]) > 20
+
+
+def test_inquiry_persistence() -> None:
+    """Verify /api/inquiries persists an inquiry to PostgreSQL."""
+    with TestClient(app) as client:
+        resp = client.post(
+            "/api/inquiries",
+            json={
+                "name": "Test Recruiter",
+                "organization": "Audit Corp",
+                "phone": "9999999999",
+                "email": "recruiter@example.com",
+                "service_topic": "Internal Audit & Control",
+                "message": "Interested in discussing an Internal Control Manager opportunity.",
+            },
+        )
+        assert resp.status_code == 201
+        created = resp.json()
+        assert created["persisted_to"] == "postgresql"
+        assert created["name"] == "Test Recruiter"

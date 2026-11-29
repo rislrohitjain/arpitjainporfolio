@@ -1,0 +1,840 @@
+<!-- Top Fixed Tricolor Bar -->
+<div class="gov-tricolor-strip" aria-hidden="true"></div>
+
+<!-- Top Accessibility Utility Bar -->
+<div class="gov-top-bar py-1 no-print">
+  <div class="container-xxl d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <span class="gov-std-badge">
+        <i class="bi bi-shield-lock-fill"></i>
+        GIGW / Governance Portal
+      </span>
+      <span class="d-none d-md-inline opacity-75">
+        Official Internal Control &amp; Audit Dossier of Arpit Jain
+      </span>
+    </div>
+
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <div class="btn-group btn-group-sm" role="group" aria-label="Font size controls">
+        <button type="button" class="util-btn" [class.active]="fontScale() === 90" (click)="setFontScale(90)">A-</button>
+        <button type="button" class="util-btn" [class.active]="fontScale() === 100" (click)="setFontScale(100)">A</button>
+        <button type="button" class="util-btn" [class.active]="fontScale() === 110" (click)="setFontScale(110)">A+</button>
+      </div>
+
+      <button type="button" class="util-btn" (click)="toggleTheme()" aria-label="Toggle color theme">
+        <i class="bi" [ngClass]="theme() === 'light' ? 'bi-moon-stars-fill' : 'bi-sun-fill'"></i>
+        {{ theme() === 'light' ? 'Dark Mode' : 'Light Mode' }}
+      </button>
+
+      <a class="util-btn text-decoration-none d-inline-flex align-items-center gap-1" [href]="'tel:+91' + portfolio().profile.support_phone">
+        <i class="bi bi-telephone-fill"></i>
+        <span>{{ formattedPhone() }}</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Brand Header (Logo + Title redirect cleanly to root path /) -->
+<header class="gov-brand-header" role="banner">
+  <div class="container-xxl d-flex align-items-center justify-content-between gap-3">
+    <a
+      routerLink="/"
+      (click)="goHome()"
+      class="brand-root-link"
+      aria-label="Arpit Jain Portfolio Home — Redirect to Root Path"
+      title="Go to Home (/)"
+    >
+      <div class="brand-logo-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="54" height="54" role="img" aria-label="Arpit Jain Logo">
+          <defs>
+            <linearGradient id="ajHeaderLogo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0C2340"/>
+              <stop offset="100%" stop-color="#0056B3"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="url(#ajHeaderLogo)"/>
+          <rect x="4" y="4" width="56" height="4" rx="2" fill="#FF9933"/>
+          <rect x="4" y="56" width="56" height="4" rx="2" fill="#138808"/>
+          <path d="M32 13L50 20V33C50 43.5 42.2 50.8 32 54C21.8 50.8 14 43.5 14 33V20L32 13Z" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.92"/>
+          <text x="32" y="39" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">AJ</text>
+        </svg>
+        <span class="brand-status-dot" title="Available for Internal Control & Audit Roles"></span>
+      </div>
+
+      <div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <h1 class="brand-title">{{ portfolio().profile.full_name }}</h1>
+          <span class="verified-pill">
+            <i class="bi bi-patch-check-fill"></i>
+            10 Yrs Audit &amp; Banking Control
+          </span>
+        </div>
+        <div class="small fw-semibold" style="color: var(--secondary-blue);">
+          {{ portfolio().profile.headline }}
+        </div>
+        <div class="small d-none d-sm-block" style="color: var(--text-dim); font-size: 0.78rem;">
+          MBA (Finance &amp; Banking, Jan 2027) &bull; M.Com &bull; CA-CPT Qualified &bull; GL/Pool Monitoring &amp; Statutory Accounting
+        </div>
+      </div>
+    </a>
+
+    <!-- Desktop Header Actions -->
+    <div class="d-none d-lg-flex align-items-center gap-2 no-print">
+      <button type="button" class="btn btn-sm btn-saffron" (click)="printCv()">
+        <i class="bi bi-file-earmark-pdf-fill me-1"></i>Print / Save CV
+      </button>
+      <a class="btn btn-sm btn-whatsapp" [href]="whatsappUrl()" target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp me-1"></i>WhatsApp
+      </a>
+      <a class="btn btn-sm btn-navy" [href]="'tel:+91' + portfolio().profile.support_phone">
+        <i class="bi bi-telephone-fill me-1"></i>Call
+      </a>
+      <button type="button" class="btn btn-sm btn-outline-primary" (click)="selectTab('contact')">
+        Contact Me
+      </button>
+    </div>
+
+    <!-- Mobile Quick Actions + Menu Button -->
+    <div class="d-flex d-lg-none align-items-center gap-2 no-print">
+      <a class="btn btn-sm btn-whatsapp" [href]="whatsappUrl()" target="_blank" rel="noopener" aria-label="WhatsApp Arpit Jain">
+        <i class="bi bi-whatsapp"></i>
+      </a>
+      <a class="btn btn-sm btn-navy" [href]="'tel:+91' + portfolio().profile.support_phone" aria-label="Call Arpit Jain">
+        <i class="bi bi-telephone-fill"></i>
+      </a>
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-secondary"
+        (click)="mobileDrawerOpen.set(true)"
+        aria-label="Open Navigation Menu"
+      >
+        <i class="bi bi-list fs-5"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Sticky Navy Navigation Bar -->
+<nav class="gov-navbar no-print" aria-label="Primary Portfolio Navigation">
+  <div class="container-xxl">
+    <div class="gov-nav-scroll">
+      @for (item of navItems; track item.id) {
+        <button
+          type="button"
+          class="gov-nav-pill"
+          [class.active]="activeTab() === item.id"
+          (click)="selectTab(item.id)"
+        >
+          <i class="bi" [ngClass]="item.icon"></i>
+          <span>{{ item.label }}</span>
+          <span class="nav-count-badge">{{ item.badge }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Offcanvas Drawer -->
+@if (mobileDrawerOpen()) {
+  <div class="drawer-backdrop" (click)="mobileDrawerOpen.set(false)"></div>
+  <aside class="mobile-drawer" role="dialog" aria-label="Mobile Navigation Menu">
+    <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+      <a routerLink="/" (click)="goHome()" class="d-flex align-items-center gap-2 text-decoration-none text-reset">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36">
+          <rect width="64" height="64" rx="12" fill="#0C2340"/>
+          <text x="32" y="40" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">AJ</text>
+        </svg>
+        <div>
+          <div class="fw-bold" style="color: var(--text-heading);">Arpit Jain</div>
+          <div class="small" style="color: var(--text-dim); font-size: 0.75rem;">Internal Control &amp; Audit</div>
+        </div>
+      </a>
+      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="mobileDrawerOpen.set(false)" aria-label="Close Menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="mb-3">
+      @for (item of navItems; track item.id) {
+        <button
+          type="button"
+          class="drawer-nav-item"
+          [class.active]="activeTab() === item.id"
+          (click)="selectTab(item.id)"
+        >
+          <span><i class="bi me-2" [ngClass]="item.icon"></i>{{ item.label }}</span>
+          <span class="ats-chip">{{ item.badge }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="d-grid gap-2 pt-2 border-top">
+      <a class="btn btn-whatsapp" [href]="whatsappUrl()" target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp me-1"></i> Chat on WhatsApp
+      </a>
+      <a class="btn btn-navy" [href]="'tel:+91' + portfolio().profile.support_phone">
+        <i class="bi bi-telephone-fill me-1"></i> Call: {{ formattedPhone() }}
+      </a>
+      <button type="button" class="btn btn-saffron" (click)="printCv()">
+        <i class="bi bi-file-earmark-pdf-fill me-1"></i> Print / Save Official CV
+      </button>
+    </div>
+  </aside>
+}
+
+<!-- Main Content Container -->
+<main class="container-xxl py-4">
+  <!-- Notification Ticker -->
+  <section class="gov-ticker mb-4" aria-label="Career Highlights Ticker">
+    <span class="ticker-tag">Key Update</span>
+    <div class="small fw-medium" style="color: var(--text-body);">
+      <strong>AU Small Finance Bank:</strong> Assistant Manager (Apr 2025 – Feb 2026) &bull;
+      <strong>MBA (Finance &amp; Banking):</strong> VG University — Completing Jan 2027 &bull;
+      <strong>10 Years Experience</strong> in Internal Control, GL/Pool Monitoring, MIS &amp; Statutory Accounting.
+    </div>
+  </section>
+
+  <!-- Quick Highlights 3x2 Grid -->
+  <section class="mb-4" aria-label="Quick Portfolio Highlights">
+    <div class="row g-3">
+      @for (tile of quickTiles; track tile.title) {
+        <div class="col-12 col-md-6 col-xl-4">
+          <div class="quick-service-tile" (click)="selectTab(tile.tab)" role="button" tabindex="0">
+            <div>
+              <div class="tile-icon-box">
+                <i class="bi" [ngClass]="tile.icon"></i>
+              </div>
+              <h2 class="h6 fw-bold mb-1" style="color: var(--text-heading);">{{ tile.title }}</h2>
+              <p class="small mb-3" style="color: var(--text-dim);">{{ tile.summary }}</p>
+            </div>
+            <div class="small fw-semibold" style="color: var(--secondary-blue);">
+              {{ tile.cta }} <i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Hero & Profile Summary Split Grid -->
+  <section class="row g-4 mb-4 align-items-stretch" aria-label="Executive Profile Summary">
+    <div class="col-12 col-lg-8">
+      <div class="modern-card p-4 h-100 d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="ats-chip"><i class="bi bi-shield-check"></i> Internal Control &amp; Audit</span>
+            <span class="ats-chip"><i class="bi bi-clock-history"></i> 10 Years Experience</span>
+            <span class="ats-chip"><i class="bi bi-award"></i> CA-CPT &amp; M.Com Qualified</span>
+          </div>
+
+          <h2 class="hero-title mb-3">
+            Strengthening <span class="hero-highlight">Financial Governance</span> &amp; Control.
+          </h2>
+
+          <p class="mb-4" style="color: var(--text-body); font-size: 1rem;">
+            {{ portfolio().profile.summary }}
+          </p>
+
+          <div class="row g-3 mb-4">
+            @for (hl of portfolio().profile.highlights; track hl.title) {
+              <div class="col-12 col-md-6">
+                <div class="callout-box h-100" [class.saffron]="$index === 1">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <span class="small fw-bold" style="color: var(--secondary-blue);">{{ hl.badge }}</span>
+                  </div>
+                  <div class="fw-bold" style="color: var(--text-heading);">{{ hl.title }}</div>
+                  <div class="small fw-semibold mb-1" style="color: var(--accent-saffron);">{{ hl.subtitle }}</div>
+                  <div class="small" style="color: var(--text-dim);">{{ hl.detail }}</div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 no-print">
+          <a class="btn btn-whatsapp" [href]="whatsappUrl()" target="_blank" rel="noopener">
+            <i class="bi bi-whatsapp me-1"></i> WhatsApp
+          </a>
+          <a class="btn btn-navy" [href]="'tel:+91' + portfolio().profile.support_phone">
+            <i class="bi bi-telephone-fill me-1"></i> Call: {{ formattedPhone() }}
+          </a>
+          <button type="button" class="btn btn-saffron" (click)="printCv()">
+            <i class="bi bi-printer-fill me-1"></i> Print / Save CV
+          </button>
+          <button type="button" class="btn btn-outline-primary" (click)="selectTab('assistant')">
+            <i class="bi bi-robot me-1"></i> Ask AI Assistant
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="selectTab('contact')">
+            <i class="bi bi-envelope-paper me-1"></i> Send Inquiry
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <aside class="modern-card p-4 h-100 d-flex flex-column justify-content-between">
+        <div>
+          <div class="text-center mb-3">
+            <div class="profile-ring">
+              <div class="profile-ring-inner">AJ</div>
+            </div>
+            <h3 class="h5 fw-bold mb-1" style="color: var(--text-heading);">{{ portfolio().profile.full_name }}</h3>
+            <div class="small fw-semibold" style="color: var(--secondary-blue);">{{ portfolio().profile.headline }}</div>
+            <div class="small mt-1" style="color: var(--text-dim);">
+              MBA (Jan 2027) &bull; M.Com &bull; CA-CPT
+            </div>
+          </div>
+
+          <div class="mb-3">
+            @for (comp of portfolio().competencies; track comp.category) {
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                  <span style="color: var(--text-main);">{{ comp.category }}</span>
+                  <span style="color: var(--secondary-blue);">{{ comp.proficiency }}%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" [style.width.%]="comp.proficiency"></div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="pt-3 border-top">
+          <div class="small mb-2 d-flex align-items-center justify-content-between">
+            <span style="color: var(--text-dim);">Support / Direct Phone</span>
+            <a class="fw-semibold text-decoration-none font-mono" [href]="'tel:+91' + portfolio().profile.support_phone">
+              {{ formattedPhone() }}
+            </a>
+          </div>
+          <div class="small d-flex align-items-center justify-content-between">
+            <span style="color: var(--text-dim);">Backend Store</span>
+            <span class="verified-pill">
+              <i class="bi bi-database-check"></i>
+              {{ health()?.postgres_connected ? 'PostgreSQL Connected' : 'Cloud Ready' }}
+            </span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 5-Column Stats Strip -->
+  <section class="stats-strip mb-4" aria-label="Key Career Metrics">
+    <div class="stats-grid-responsive">
+      @for (stat of portfolio().profile.stats; track stat.label) {
+        <div class="stat-cell">
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Main Segmented Workspace -->
+  <section id="main-workspace" aria-label="Detailed Portfolio Sections">
+    <div class="segment-menu-bar mb-4 no-print">
+      @for (item of navItems; track item.id) {
+        <button
+          type="button"
+          class="segment-btn"
+          [class.active]="activeTab() === item.id"
+          (click)="selectTab(item.id)"
+        >
+          <i class="bi" [ngClass]="item.icon"></i>
+          <span>{{ item.label }}</span>
+        </button>
+      }
+    </div>
+
+    <!-- CORE COMPETENCIES -->
+    @if (activeTab() === 'overview' || activeTab() === 'competencies') {
+      <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+          <h2 class="h4 fw-bold mb-0" style="color: var(--text-heading);">
+            <i class="bi bi-shield-check me-2" style="color: var(--secondary-blue);"></i>
+            Core Competencies &amp; ATS Skills Matrix
+          </h2>
+          <span class="ats-chip">Audit &bull; Banking Analytics &bull; Statutory Accounting</span>
+        </div>
+
+        <div class="row g-3">
+          @for (comp of portfolio().competencies; track comp.category) {
+            <div class="col-12 col-lg-4">
+              <div class="modern-card p-4 h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <div class="tile-icon-box mb-0">
+                    <i class="bi" [ngClass]="comp.icon"></i>
+                  </div>
+                  <div>
+                    <div class="small fw-bold text-uppercase" style="color: var(--secondary-blue);">{{ comp.category }}</div>
+                    <h3 class="h6 fw-bold mb-0" style="color: var(--text-heading);">{{ comp.title }}</h3>
+                  </div>
+                </div>
+                <p class="small my-3" style="color: var(--text-dim);">{{ comp.description }}</p>
+                <div class="d-flex flex-wrap gap-2">
+                  @for (kw of comp.keywords; track kw) {
+                    <span class="ats-chip">{{ kw }}</span>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- EXPERIENCE TIMELINE -->
+    @if (activeTab() === 'overview' || activeTab() === 'experience') {
+      <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+          <h2 class="h4 fw-bold mb-0" style="color: var(--text-heading);">
+            <i class="bi bi-briefcase-fill me-2" style="color: var(--secondary-blue);"></i>
+            Career Experience &amp; Milestones (10 Years)
+          </h2>
+          <span class="ats-chip">AU Small Finance Bank: Apr 2025 – Feb 2026</span>
+        </div>
+
+        <div class="timeline-list">
+          @for (exp of portfolio().experiences; track exp.role) {
+            <div class="timeline-entry">
+              <div class="timeline-dot"></div>
+              <div class="modern-card p-4">
+                <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                  <div>
+                    <h3 class="h5 fw-bold mb-1" style="color: var(--text-heading);">{{ exp.role }}</h3>
+                    <div class="fw-semibold" style="color: var(--secondary-blue);">
+                      {{ exp.organization }} &bull; <span class="small" style="color: var(--text-dim);">{{ exp.location }}</span>
+                    </div>
+                  </div>
+                  <span class="badge text-bg-primary px-3 py-2">{{ exp.period }}</span>
+                </div>
+                <p class="small mb-3" style="color: var(--text-body);">{{ exp.summary }}</p>
+                <ul class="small mb-3 ps-3" style="color: var(--text-body);">
+                  @for (ach of exp.achievements; track ach) {
+                    <li class="mb-1">{{ ach }}</li>
+                  }
+                </ul>
+                <div class="d-flex flex-wrap gap-2">
+                  @for (tag of exp.tags; track tag) {
+                    <span class="ats-chip">{{ tag }}</span>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- AUDIT FRAMEWORKS / PROJECTS -->
+    @if (activeTab() === 'overview' || activeTab() === 'projects') {
+      <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+          <h2 class="h4 fw-bold mb-0" style="color: var(--text-heading);">
+            <i class="bi bi-journal-check me-2" style="color: var(--secondary-blue);"></i>
+            Audit Frameworks, GL Monitoring &amp; MIS Initiatives
+          </h2>
+          <span class="ats-chip">4 Key Engagements</span>
+        </div>
+
+        <div class="row g-3">
+          @for (proj of portfolio().projects; track proj.code) {
+            <div class="col-12 col-md-6">
+              <div class="modern-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <span class="font-mono small fw-bold px-2 py-1 rounded" style="background: var(--secondary-blue-soft); color: var(--secondary-blue);">
+                      {{ proj.code }} &bull; {{ proj.domain }}
+                    </span>
+                    <span class="verified-pill">{{ proj.impact_metric }}</span>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2" style="color: var(--text-heading);">{{ proj.title }}</h3>
+                  <p class="small mb-3" style="color: var(--text-dim);">{{ proj.summary }}</p>
+                  <ul class="small ps-3 mb-3" style="color: var(--text-body);">
+                    @for (del of proj.deliverables; track del) {
+                      <li class="mb-1">{{ del }}</li>
+                    }
+                  </ul>
+                </div>
+                <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+                  @for (tool of proj.tools; track tool) {
+                    <span class="ats-chip">{{ tool }}</span>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- EDUCATION & CREDENTIALS -->
+    @if (activeTab() === 'overview' || activeTab() === 'education') {
+      <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+          <h2 class="h4 fw-bold mb-0" style="color: var(--text-heading);">
+            <i class="bi bi-mortarboard-fill me-2" style="color: var(--secondary-blue);"></i>
+            Education &amp; Professional Qualifications
+          </h2>
+          <span class="ats-chip">VG University MBA (Jan 2027) &bull; M.Com &bull; CA-CPT</span>
+        </div>
+
+        <div class="row g-3">
+          @for (edu of portfolio().education; track edu.degree) {
+            <div class="col-12 col-lg-4">
+              <div class="modern-card p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="verified-pill">{{ edu.status }}</span>
+                  <span class="small font-mono" style="color: var(--text-dim);">{{ edu.timeline }}</span>
+                </div>
+                <h3 class="h6 fw-bold mb-1" style="color: var(--text-heading);">{{ edu.degree }}</h3>
+                <div class="small fw-semibold mb-2" style="color: var(--secondary-blue);">{{ edu.institution }}</div>
+                <p class="small mb-0" style="color: var(--text-dim);">{{ edu.details }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- AI PORTFOLIO ASSISTANT (Ollama llama3.2:3b) -->
+    @if (activeTab() === 'overview' || activeTab() === 'assistant') {
+      <div class="mb-4 no-print">
+        <div class="modern-card p-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="h4 fw-bold mb-1" style="color: var(--text-heading);">
+                <i class="bi bi-robot me-2" style="color: var(--secondary-blue);"></i>
+                AI Portfolio &amp; Recruiter Assistant
+              </h2>
+              <div class="small" style="color: var(--text-dim);">
+                Powered by Python FastAPI + Ollama (<code class="font-mono">{{ health()?.ollama_model || 'llama3.2:3b' }}</code>) with grounded PostgreSQL resume context
+              </div>
+            </div>
+            <span class="ats-chip">Interactive Q&amp;A</span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <button type="button" class="btn btn-sm btn-outline-primary" (click)="sendSampleQuestion('What was Arpit role and tenure at AU Small Finance Bank?')">
+              AU Small Finance Bank tenure?
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-primary" (click)="sendSampleQuestion('When does Arpit complete his MBA from VG University?')">
+              MBA status &amp; completion?
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-primary" (click)="sendSampleQuestion('Summarize his GL/Pool monitoring and Tally ERP 9 skills')">
+              GL/Pool &amp; Accounting skills?
+            </button>
+          </div>
+
+          <div class="chat-window mb-3">
+            @for (msg of chatHistory(); track $index) {
+              <div class="chat-bubble" [ngClass]="msg.role">
+                <div>{{ msg.text }}</div>
+                @if (msg.model) {
+                  <div class="small opacity-75 mt-1 font-mono" style="font-size: 0.72rem;">engine: {{ msg.model }}</div>
+                }
+              </div>
+            }
+            @if (chatLoading()) {
+              <div class="chat-bubble assistant">
+                <span class="spinner-border spinner-border-sm me-2"></span>Analyzing portfolio data...
+              </div>
+            }
+          </div>
+
+          <form class="d-flex gap-2" (ngSubmit)="sendChat()">
+            <input
+              type="text"
+              class="form-control"
+              name="chatInput"
+              [(ngModel)]="chatInput"
+              placeholder="Ask about Arpit Jain's audit experience, GL monitoring, or qualifications..."
+              required
+            >
+            <button type="submit" class="btn btn-navy px-4" [disabled]="chatLoading()">
+              <i class="bi bi-send-fill me-1"></i> Ask
+            </button>
+          </form>
+        </div>
+      </div>
+    }
+
+    <!-- CONTACT & INQUIRY (PostgreSQL + WhatsApp Lead Generator) -->
+    @if (activeTab() === 'overview' || activeTab() === 'contact') {
+      <div class="mb-4 no-print">
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <div class="modern-card p-4 h-100">
+              <h2 class="h4 fw-bold mb-1" style="color: var(--text-heading);">
+                <i class="bi bi-database-add me-2" style="color: var(--secondary-blue);"></i>
+                Direct Recruiter &amp; Audit Inquiry
+              </h2>
+              <p class="small mb-3" style="color: var(--text-dim);">
+                Submit an inquiry directly—saved securely in PostgreSQL (<code class="font-mono">{{ portfolio().db_name || 'arpitportfolio' }}</code>).
+              </p>
+
+              @if (inquirySuccess()) {
+                <div class="alert alert-success small">{{ inquirySuccess() }}</div>
+              }
+              @if (inquiryError()) {
+                <div class="alert alert-danger small">{{ inquiryError() }}</div>
+              }
+
+              <form (ngSubmit)="submitInquiry()" class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label small fw-semibold">Your Name *</label>
+                  <input type="text" class="form-control" name="inqName" [(ngModel)]="inquiryForm.name" required placeholder="e.g. HR / Audit Lead">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label small fw-semibold">Bank / Organization</label>
+                  <input type="text" class="form-control" name="inqOrg" [(ngModel)]="inquiryForm.organization" placeholder="Company or Firm">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label small fw-semibold">Phone</label>
+                  <input type="tel" class="form-control" name="inqPhone" [(ngModel)]="inquiryForm.phone" placeholder="+91 ...">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label small fw-semibold">Email</label>
+                  <input type="email" class="form-control" name="inqEmail" [(ngModel)]="inquiryForm.email" placeholder="name@company.com">
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Focus Area *</label>
+                  <select class="form-select" name="inqTopic" [(ngModel)]="inquiryForm.service_topic">
+                    <option value="Internal Audit & Control">Internal Audit &amp; Control Role</option>
+                    <option value="GL & Pool Account Monitoring">GL &amp; Pool Account Monitoring</option>
+                    <option value="Banking Compliance & QA">Banking Compliance &amp; Quality Assurance</option>
+                    <option value="Statutory Accounting & MIS">Statutory Accounting &amp; MIS Reporting</option>
+                    <option value="General Consultation">General Consultation</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Message / Role Details *</label>
+                  <textarea class="form-control" rows="3" name="inqMsg" [(ngModel)]="inquiryForm.message" required placeholder="Share role location, scope, or audit requirement..."></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-navy px-4" [disabled]="inquirySubmitting()">
+                    @if (inquirySubmitting()) {
+                      <span class="spinner-border spinner-border-sm me-2"></span>
+                    }
+                    Submit Inquiry to PostgreSQL
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="modern-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h5 fw-bold mb-2" style="color: var(--text-heading);">
+                  <i class="bi bi-whatsapp text-success me-2"></i>Instant WhatsApp Connect
+                </h3>
+                <p class="small mb-3" style="color: var(--text-dim);">
+                  Prefer instant messaging? Generate a pre-formatted WhatsApp brief to connect directly on
+                  <strong>{{ formattedPhone() }}</strong>.
+                </p>
+
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Your Name / Company</label>
+                  <input type="text" class="form-control" [(ngModel)]="waLeadName" name="waLeadName" placeholder="Your name">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Topic</label>
+                  <select class="form-select" [(ngModel)]="waLeadNeed" name="waLeadNeed">
+                    <option>Internal Control &amp; Audit Role</option>
+                    <option>Banking Compliance &amp; GL Monitoring</option>
+                    <option>Statutory Accounting &amp; MIS Consultation</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Brief Note</label>
+                  <textarea class="form-control" rows="2" [(ngModel)]="waLeadBrief" name="waLeadBrief" placeholder="Interview schedule or role summary..."></textarea>
+                </div>
+              </div>
+
+              <div class="d-grid gap-2">
+                <button type="button" class="btn btn-whatsapp" (click)="openWhatsAppBrief()">
+                  <i class="bi bi-whatsapp me-1"></i> Send Brief on WhatsApp
+                </button>
+                <a class="btn btn-outline-primary" [href]="'tel:+91' + portfolio().profile.support_phone">
+                  <i class="bi bi-telephone-fill me-1"></i> Call {{ formattedPhone() }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- HELP & FAQS -->
+    @if (activeTab() === 'overview' || activeTab() === 'faqs') {
+      <div class="mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <h2 class="h4 fw-bold mb-0" style="color: var(--text-heading);">
+            <i class="bi bi-question-circle-fill me-2" style="color: var(--secondary-blue);"></i>
+            Recruiter Help &amp; FAQs
+          </h2>
+          <div class="d-flex flex-wrap gap-2 no-print">
+            @for (topic of faqTopics(); track topic) {
+              <button
+                type="button"
+                class="btn btn-sm"
+                [ngClass]="selectedFaqTopic() === topic ? 'btn-navy' : 'btn-outline-secondary'"
+                (click)="selectedFaqTopic.set(topic)"
+              >
+                {{ topic }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          @for (faq of filteredFaqs(); track faq.question; let idx = $index) {
+            <div class="modern-card p-3">
+              <button
+                type="button"
+                class="btn btn-link text-start text-decoration-none w-100 p-0 d-flex align-items-center justify-content-between"
+                style="color: var(--text-heading);"
+                (click)="toggleFaq(idx)"
+              >
+                <span class="fw-bold">
+                  <span class="ats-chip me-2">{{ faq.topic }}</span>
+                  {{ faq.question }}
+                </span>
+                <i class="bi" [ngClass]="openFaqIndex() === idx ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+              </button>
+              @if (openFaqIndex() === idx) {
+                <div class="small pt-2 mt-2 border-top" style="color: var(--text-body);">
+                  {{ faq.answer }}
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </section>
+</main>
+
+<!-- Institutional Footer with Software Engineer Rohit Jain Details & ChatGPT Text -->
+<footer class="gov-footer">
+  <div class="container-xxl">
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <h5 class="mb-2">{{ portfolio().profile.full_name }}</h5>
+        <p class="small mb-2">
+          {{ portfolio().profile.summary }}
+        </p>
+        <div class="small">
+          <i class="bi bi-telephone-fill me-1"></i>
+          <a [href]="'tel:+91' + portfolio().profile.support_phone">{{ formattedPhone() }}</a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h6 class="mb-2">Portfolio Sections</h6>
+        <ul class="list-unstyled small d-grid gap-1">
+          <li><a href="javascript:void(0)" (click)="goHome()">Home (/)</a></li>
+          <li><a href="javascript:void(0)" (click)="selectTab('competencies')">Core Competencies</a></li>
+          <li><a href="javascript:void(0)" (click)="selectTab('experience')">Career Experience</a></li>
+          <li><a href="javascript:void(0)" (click)="selectTab('projects')">Audit Frameworks</a></li>
+          <li><a href="javascript:void(0)" (click)="selectTab('education')">Education &amp; MBA</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6 class="mb-2">Core Domains</h6>
+        <ul class="list-unstyled small d-grid gap-1">
+          <li>Internal Audit &amp; Control</li>
+          <li>GL &amp; Pool Monitoring</li>
+          <li>Banking Compliance</li>
+          <li>MIS &amp; Reconciliations</li>
+          <li>Tally ERP 9 &amp; Excel</li>
+        </ul>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="mb-2">Direct Support &amp; Stack</h6>
+        <ul class="list-unstyled small d-grid gap-1">
+          <li><i class="bi bi-whatsapp me-1"></i> <a [href]="whatsappUrl()" target="_blank" rel="noopener">WhatsApp: {{ formattedPhone() }}</a></li>
+          <li><i class="bi bi-database me-1"></i> PostgreSQL (<code class="text-warning">arpitportfolio</code>)</li>
+          <li><i class="bi bi-cpu me-1"></i> Python uv + FastAPI + Angular</li>
+          <li><i class="bi bi-robot me-1"></i> Ollama (<code class="text-warning">llama3.2:3b</code>)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Dedicated Software Engineer Rohit Jain Credit & ChatGPT Developer Text -->
+    <div class="developer-credit-box">
+      <div class="row g-3 align-items-center">
+        <div class="col-12 col-lg-6">
+          <div class="small text-uppercase fw-bold text-warning mb-1">
+            <i class="bi bi-code-slash me-1"></i> Designed &amp; Engineered By Software Engineer
+          </div>
+          <h5 class="mb-1">
+            {{ portfolio().developer_credit.name }} — {{ portfolio().developer_credit.title }}
+          </h5>
+          <div class="small mb-2">
+            Location: {{ portfolio().developer_credit.location }} &bull;
+            Portfolio:
+            <a [href]="portfolio().developer_credit.portfolio_url" target="_blank" rel="noopener" class="fw-bold">
+              {{ portfolio().developer_credit.portfolio_url }}
+            </a>
+          </div>
+          <div class="d-flex flex-wrap gap-3 small">
+            <a [href]="portfolio().developer_credit.portfolio_url" target="_blank" rel="noopener">
+              <i class="bi bi-globe2 me-1"></i>Official Portfolio
+            </a>
+            <a [href]="portfolio().developer_credit.github" target="_blank" rel="noopener">
+              <i class="bi bi-github me-1"></i>GitHub
+            </a>
+            <a [href]="portfolio().developer_credit.linkedin" target="_blank" rel="noopener">
+              <i class="bi bi-linkedin me-1"></i>LinkedIn
+            </a>
+            <a [href]="'mailto:' + portfolio().developer_credit.email">
+              <i class="bi bi-envelope-fill me-1"></i>{{ portfolio().developer_credit.email }}
+            </a>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="chatgpt-box">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+              <span class="fw-bold text-warning">
+                <i class="bi bi-stars me-1"></i>ChatGPT &amp; AI Reference Text for Software Engineer Rohit Jain
+              </span>
+              <div class="d-flex gap-1 no-print">
+                <button type="button" class="btn btn-xs btn-outline-warning py-0 px-2" style="font-size: 0.72rem;" (click)="copyChatGptSummary()">
+                  {{ copiedChatGpt() ? 'Copied!' : 'Copy Text' }}
+                </button>
+                <a [href]="chatgptSearchUrl()" target="_blank" rel="noopener" class="btn btn-xs btn-warning text-dark fw-semibold py-0 px-2" style="font-size: 0.72rem;">
+                  Ask ChatGPT
+                </a>
+              </div>
+            </div>
+            <p class="mb-0" style="line-height: 1.45;">
+              {{ portfolio().developer_credit.chatgpt_summary }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 mt-3 border-top border-secondary small opacity-75">
+      <div>
+        &copy; 2026 {{ portfolio().profile.full_name }} &bull; Internal Control &amp; Audit Portfolio.
+      </div>
+      <div>
+        Built by <a [href]="portfolio().developer_credit.portfolio_url" target="_blank" rel="noopener">Rohit Jain (Software Engineer)</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Bottom-Right WhatsApp Pill -->
+<a class="floating-wa-pill no-print" [href]="whatsappUrl()" target="_blank" rel="noopener" aria-label="Chat with Arpit Jain on WhatsApp">
+  <span class="online-dot"></span>
+  <i class="bi bi-whatsapp"></i>
+  <span class="wa-label">WhatsApp {{ formattedPhone() }}</span>
+</a>

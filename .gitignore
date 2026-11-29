@@ -1,0 +1,28 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Node & Angular
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+npm-debug.log*
+
+# Vercel & IDE
+.vercel/
+.vscode/
+.idea/
+*.log
+
+.vercel
