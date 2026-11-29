@@ -19,6 +19,9 @@ export interface PortfolioProfile {
   summary: string;
   experience_years: string;
   location: string;
+  address?: string;
+  google_maps_url?: string;
+  map_coordinates?: string;
   support_phone: string;
   email: string;
   highlights: ProfileHighlight[];
@@ -91,6 +94,10 @@ export interface DeveloperCredit {
 export interface PortfolioResponse {
   storage_mode: string;
   db_name?: string;
+  counts?: {
+    subscribers: number;
+    inquiries: number;
+  };
   profile: PortfolioProfile;
   competencies: CoreCompetency[];
   experiences: ExperienceItem[];
@@ -107,6 +114,15 @@ export interface HealthResponse {
   postgres_connected: boolean;
   ollama_model: string;
   support_phone: string;
+  subscriber_count?: number;
+  inquiry_count?: number;
+}
+
+export interface SubscriberPayload {
+  name: string;
+  email: string;
+  phone: string;
+  topic: string;
 }
 
 export interface InquiryPayload {

@@ -1,12 +1,14 @@
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
 import {
   HealthResponse,
   InquiryPayload,
   PortfolioResponse,
+  SubscriberPayload,
 } from '../models/portfolio.model';
 import {
   FALLBACK_PORTFOLIO,
@@ -21,6 +23,7 @@ export type PortalTab =
   | 'education'
   | 'assistant'
   | 'contact'
+  | 'location'
   | 'faqs';
 
 interface ChatBubble {
@@ -38,6 +41,7 @@ interface ChatBubble {
 export class PortfolioPageComponent implements OnInit {
   private readonly portfolioService = inject(PortfolioService);
   private readonly document = inject(DOCUMENT);
+  private readonly sanitizer = inject(DomSanitizer);
 
   readonly portfolio = signal<PortfolioResponse>(FALLBACK_PORTFOLIO);
   readonly health = signal<HealthResponse | null>(null);
@@ -49,7 +53,10 @@ export class PortfolioPageComponent implements OnInit {
   readonly openFaqIndex = signal<number | null>(0);
   readonly copiedChatGpt = signal<boolean>(false);
 
-  // Inquiry form state (persisted to PostgreSQL via /api/inquiries)
+  readonly subscriberCount = signal<number>(0);
+  readonly inquiryCount = signal<number>(0);
+
+  // Contact Me / Inquiry form state (persisted to PostgreSQL + system log via /api/inquiries)
   inquiryForm: InquiryPayload = {
     name: '',
     organization: '',
@@ -61,6 +68,17 @@ export class PortfolioPageComponent implements OnInit {
   readonly inquirySubmitting = signal<boolean>(false);
   readonly inquirySuccess = signal<string>('');
   readonly inquiryError = signal<string>('');
+
+  // Subscriber form state (persisted to PostgreSQL + system log via /api/subscribers)
+  subscribeForm: SubscriberPayload = {
+    name: '',
+    email: '',
+    phone: '',
+    topic: 'Audit & Compliance Updates',
+  };
+  readonly subscriberSubmitting = signal<boolean>(false);
+  readonly subscriberSuccess = signal<string>('');
+  readonly subscriberError = signal<string>('');
 
   // WhatsApp lead generator fields
   waLeadName = '';
@@ -78,6 +96,10 @@ export class PortfolioPageComponent implements OnInit {
     },
   ]);
 
+  readonly mapEmbedUrl: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+    'https://maps.google.com/maps?q=26.8876761,75.7092192&z=16&output=embed',
+  );
+
   readonly navItems: { id: PortalTab; label: string; icon: string; badge: string }[] = [
     { id: 'overview', label: 'Overview', icon: 'bi-grid-1x2-fill', badge: 'Portal' },
     { id: 'competencies', label: 'Core Competencies', icon: 'bi-shield-check', badge: '3 Pillars' },
@@ -85,7 +107,8 @@ export class PortfolioPageComponent implements OnInit {
     { id: 'projects', label: 'Audit Frameworks', icon: 'bi-journal-check', badge: '4' },
     { id: 'education', label: 'Education', icon: 'bi-mortarboard-fill', badge: 'MBA Jan 2027' },
     { id: 'assistant', label: 'AI Assistant', icon: 'bi-robot', badge: 'Llama 3.2' },
-    { id: 'contact', label: 'Contact & Inquiry', icon: 'bi-telephone-fill', badge: 'Direct' },
+    { id: 'location', label: 'Location & Map', icon: 'bi-geo-alt-fill', badge: 'Jaipur' },
+    { id: 'contact', label: 'Contact & Subscribe', icon: 'bi-telephone-fill', badge: 'Save DB' },
     { id: 'faqs', label: 'Help & FAQs', icon: 'bi-question-circle-fill', badge: '4 FAQs' },
   ];
 
@@ -112,18 +135,18 @@ export class PortfolioPageComponent implements OnInit {
       tab: 'experience' as PortalTab,
     },
     {
-      icon: 'bi-file-earmark-spreadsheet',
-      title: 'Statutory Accounting & Tally ERP 9',
-      summary: 'Financial consolidation, fund management, reconciliations, MIS reporting & MS Excel.',
-      cta: 'Explore Accounting',
-      tab: 'competencies' as PortalTab,
+      icon: 'bi-geo-alt-fill',
+      title: 'Address & Google Maps',
+      summary: 'Jaipur, Rajasthan verified Google Maps location with one-click directions.',
+      cta: 'Open Location',
+      tab: 'location' as PortalTab,
     },
     {
-      icon: 'bi-mortarboard',
-      title: 'MBA (Jan 2027) • M.Com • CA-CPT',
-      summary: 'Pursuing MBA (Finance & Banking) at VG University alongside completed M.Com & CA-CPT.',
-      cta: 'View Credentials',
-      tab: 'education' as PortalTab,
+      icon: 'bi-bell-fill',
+      title: 'Subscribe & Contact Me',
+      summary: 'Subscribe for audit updates or send direct inquiries saved into PostgreSQL.',
+      cta: 'Connect Now',
+      tab: 'contact' as PortalTab,
     },
     {
       icon: 'bi-robot',
@@ -150,6 +173,10 @@ export class PortfolioPageComponent implements OnInit {
     return `+91 ${raw.slice(0, 5)} ${raw.slice(5)}`;
   });
 
+  readonly googleMapsUrl = computed(
+    () => this.portfolio().profile.google_maps_url || 'https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6',
+  );
+
   readonly whatsappUrl = computed(() => {
     const raw = this.portfolio().profile.support_phone || '8385942824';
     return `https://wa.me/91${raw}?text=${encodeURIComponent(
@@ -165,9 +192,19 @@ export class PortfolioPageComponent implements OnInit {
   ngOnInit(): void {
     this.portfolioService.getPortfolio().subscribe((data) => {
       this.portfolio.set(data);
+      if (data.counts) {
+        this.subscriberCount.set(data.counts.subscribers);
+        this.inquiryCount.set(data.counts.inquiries);
+      }
     });
     this.portfolioService.getHealth().subscribe((h) => {
       this.health.set(h);
+      if (typeof h.subscriber_count === 'number') {
+        this.subscriberCount.set(h.subscriber_count);
+      }
+      if (typeof h.inquiry_count === 'number') {
+        this.inquiryCount.set(h.inquiry_count);
+      }
     });
   }
 
@@ -218,9 +255,14 @@ export class PortfolioPageComponent implements OnInit {
     this.portfolioService.submitInquiry(this.inquiryForm).subscribe({
       next: (res) => {
         this.inquirySubmitting.set(false);
-        const mode = res['persisted_to'] === 'postgresql' ? 'PostgreSQL database' : 'portal store';
+        const mode = res['persisted_to'] === 'postgresql' ? 'PostgreSQL & system log' : 'portal store';
+        if (typeof res['total'] === 'number') {
+          this.inquiryCount.set(res['total']);
+        } else {
+          this.inquiryCount.update((c) => c + 1);
+        }
         this.inquirySuccess.set(
-          `Thank you! Your inquiry has been saved to the ${mode}. Arpit Jain will respond shortly.`,
+          `Contact saved into the ${mode}! Total contacts saved: ${this.inquiryCount()}.`,
         );
         this.inquiryForm = {
           name: '',
@@ -234,6 +276,42 @@ export class PortfolioPageComponent implements OnInit {
       error: () => {
         this.inquirySubmitting.set(false);
         this.inquiryError.set('Unable to submit right now. Please reach out directly via WhatsApp or phone.');
+      },
+    });
+  }
+
+  submitSubscriber(): void {
+    this.subscriberSuccess.set('');
+    this.subscriberError.set('');
+    if (!this.subscribeForm.email.trim() || !this.subscribeForm.email.includes('@')) {
+      this.subscriberError.set('Please enter a valid email address to subscribe.');
+      return;
+    }
+
+    this.subscriberSubmitting.set(true);
+    this.portfolioService.subscribe(this.subscribeForm).subscribe({
+      next: (res) => {
+        this.subscriberSubmitting.set(false);
+        const mode = res['persisted_to'] === 'postgresql' ? 'PostgreSQL & system log' : 'portal store';
+        if (typeof res['total'] === 'number') {
+          this.subscriberCount.set(res['total']);
+        } else {
+          this.subscriberCount.update((c) => c + 1);
+        }
+        const actionLabel = res['status'] === 'updated' ? 'Subscription updated' : 'Subscribed & saved';
+        this.subscriberSuccess.set(
+          `${actionLabel} into ${mode}! Total subscribers: ${this.subscriberCount()}.`,
+        );
+        this.subscribeForm = {
+          name: '',
+          email: '',
+          phone: '',
+          topic: 'Audit & Compliance Updates',
+        };
+      },
+      error: () => {
+        this.subscriberSubmitting.set(false);
+        this.subscriberError.set('Unable to save subscription right now. Please verify your email and retry.');
       },
     });
   }

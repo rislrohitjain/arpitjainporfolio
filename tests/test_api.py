@@ -32,6 +32,30 @@ def test_health_and_portfolio_endpoints() -> None:
         )
         assert p_data["developer_credit"]["name"] == "Rohit Jain"
         assert p_data["developer_credit"]["portfolio_url"] == "https://rohitjain-resume.vercel.app/"
+        assert p_data["profile"]["google_maps_url"] == "https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6"
+
+
+def test_subscriber_persistence() -> None:
+    """Verify /api/subscribers persists subscribers to PostgreSQL and local system."""
+    with TestClient(app) as client:
+        resp = client.post(
+            "/api/subscribers",
+            json={
+                "name": "Audit Subscriber",
+                "email": "audit.subscriber@example.com",
+                "phone": "9876543210",
+                "topic": "Banking Compliance Updates",
+            },
+        )
+        assert resp.status_code == 201
+        data = resp.json()
+        assert data["persisted_to"] == "postgresql"
+        assert data["saved_to_disk"] is True
+        assert data["total"] >= 1
+
+        listing = client.get("/api/subscribers")
+        assert listing.status_code == 200
+        assert listing.json()["total"] >= 1
 
 
 def test_chat_endpoint_fallback_or_ollama() -> None:

@@ -7,11 +7,16 @@ import {
   HealthResponse,
   InquiryPayload,
   PortfolioResponse,
+  SubscriberPayload,
 } from '../models/portfolio.model';
 
 export const FALLBACK_PORTFOLIO: PortfolioResponse = {
   storage_mode: 'local-snapshot',
   db_name: 'arpitportfolio',
+  counts: {
+    subscribers: 0,
+    inquiries: 0,
+  },
   profile: {
     id: 1,
     full_name: 'Arpit Jain',
@@ -22,6 +27,9 @@ export const FALLBACK_PORTFOLIO: PortfolioResponse = {
       'Internal Control & Audit with 10 years of experience in banking compliance, General Ledger/Pool Account monitoring, financial data analysis, and statutory accounting. MBA (Finance & Banking), M.Com, and CA-CPT qualified—focused on strengthening internal governance, minimizing operational errors, and driving accurate MIS reporting.',
     experience_years: '10+ Years',
     location: 'Jaipur, Rajasthan, India',
+    address: 'Jaipur, Rajasthan, India (Verified Google Maps Location)',
+    google_maps_url: 'https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6',
+    map_coordinates: '26.88768° N, 75.70922° E',
     support_phone: '8385942824',
     email: 'arpit.jain.audit@gmail.com',
     highlights: [
@@ -320,6 +328,18 @@ export class PortfolioService {
 
   submitInquiry(payload: InquiryPayload): Observable<Record<string, unknown>> {
     return this.http.post<Record<string, unknown>>('/api/inquiries', payload);
+  }
+
+  subscribe(payload: SubscriberPayload): Observable<Record<string, unknown>> {
+    return this.http.post<Record<string, unknown>>('/api/subscribers', payload);
+  }
+
+  getSubscribers(): Observable<{ total: number; items: Record<string, unknown>[] }> {
+    return this.http.get<{ total: number; items: Record<string, unknown>[] }>('/api/subscribers');
+  }
+
+  getInquiries(): Observable<Record<string, unknown>[]> {
+    return this.http.get<Record<string, unknown>[]>('/api/inquiries');
   }
 
   askAssistant(question: string): Observable<ChatResponse> {

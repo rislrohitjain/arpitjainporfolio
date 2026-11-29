@@ -24,5 +24,6 @@ npm-debug.log*
 .vscode/
 .idea/
 *.log
+data/
 
 .vercel

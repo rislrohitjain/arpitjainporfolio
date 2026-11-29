@@ -123,6 +123,22 @@ class ContactInquiry(Base):
     )
 
 
+class Subscriber(Base):
+    """Newsletter and portfolio update subscribers saved to PostgreSQL."""
+
+    __tablename__ = "subscribers"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(140), default="")
+    email: Mapped[str] = mapped_column(String(160), nullable=False, unique=True)
+    phone: Mapped[str] = mapped_column(String(40), default="")
+    topic: Mapped[str] = mapped_column(String(120), default="Audit & Compliance Updates")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+    )
+
+
 class ChatLog(Base):
     """AI assistant conversation logs persisted to PostgreSQL."""
 
