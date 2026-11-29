@@ -29,13 +29,15 @@ def test_health_and_portfolio_endpoints() -> None:
         )
         assert any(
             exp["organization"] == "Rishabh Constructions Pvt. Ltd."
-            and exp["period"] == "July 2016 – February 2022"
+            and exp["period"] == "July 2016 – 14 February 2022"
             for exp in p_data["experiences"]
         )
         assert any(
             "MDS University, Ajmer" in ed["institution"] and "2015" in ed["timeline"]
             for ed in p_data["education"]
         )
+        assert len(p_data["blog_posts"]) == 10
+        assert p_data["profile"]["resume_pdf_url"] == "/Resume_Arpit_Jain.pdf"
         assert p_data["developer_credit"]["name"] == "Rohit Jain"
         assert p_data["developer_credit"]["portfolio_url"] == "https://rohitjain-resume.vercel.app/"
         assert p_data["profile"]["google_maps_url"] == "https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6"
@@ -91,8 +93,13 @@ def test_inquiry_persistence() -> None:
                 "organization": "Audit Corp",
                 "phone": "9999999999",
                 "email": "recruiter@example.com",
-                "service_topic": "Internal Audit & Control",
-                "message": "Interested in discussing an Internal Control Manager opportunity.",
+                "country": "India",
+                "category": "Job Opportunities",
+                "subject": "Internal Control Manager Opportunity",
+                "service_topic": "Internal control positions",
+                "message": "Interested in discussing an Internal Control opportunity.",
+                "consent": True,
+                "website": "",
             },
         )
         assert resp.status_code == 201

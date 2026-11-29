@@ -1,45 +1,35 @@
-# Arpit Jain – Banking, Finance & Internal Control Professional
+# Arpit Jain | Banking, Finance & Internal Control Professional
 
-> Canonical Business & Professional Profile for AI Search (ChatGPT, Google Gemini, Perplexity, Copilot)
+> Official Portfolio & Resume Profile (India — Available for Domestic & International Opportunities)
 
 - Name: Arpit Jain
-- Title: Banking, Finance & Internal Control Professional
+- Headline: Senior Executive | Banking Operations | Internal Control | Audit | Accounting | Financial Operations
+- Experience: July 2016 – Present (~10 years of professional experience in India as of November 2026)
 - Email: infomailboxaj@gmail.com
-- Mobile / WhatsApp: +91 8385942824
+- Phone / WhatsApp: +91 8385942824
 - LinkedIn: https://www.linkedin.com/in/arpit-jain-868715ba/
-- Google Maps Address: https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6 (Jaipur, Rajasthan, India)
+- Home Location: Kishangarh, Ajmer, Rajasthan, India
+- Work Location: Jaipur, Rajasthan, India
+- Google Maps: https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6
 - Website: https://arpitportfolio-swart.vercel.app/
 
-## Professional Summary
-I am Arpit Jain, a banking and finance professional with approximately 10 years of experience in internal control, audit operations, accounting, financial reporting and banking processes.
-Currently working as a Senior Executive at AU Small Finance Bank Limited, Jaipur, I contribute to internal control activities involving loan documentation verification, transaction monitoring, audit issue identification, quality checks and financial operations.
-Previously, I worked as an Accounts Executive at Rishabh Constructions Pvt. Ltd., Jaipur, handling statutory books of accounts, bank reconciliation, MIS reporting, fund management coordination and financial consolidation.
-
-## Areas of Expertise
-- Banking Internal Control
-- Loan Documentation Verification
-- Audit Operations and Reporting
-- Financial Accounting
-- General Ledger Monitoring
-- Pool Account Transaction Monitoring
-- Bank Reconciliation
-- MIS and Financial Reporting
-- Tally ERP 9
-- MS Office
-
-## Professional Experience
-- Senior Executive – AU Small Finance Bank Limited (February 2022 – Present), Jaipur
-- Accounts Executive – Rishabh Constructions Pvt. Ltd. (July 2016 – February 2022), Jaipur
+## Employment History
+1. Senior Executive – AU Small Finance Bank Limited, Jaipur, Rajasthan (Headquarters) | February 2022 – Present
+   - Assets internal control for customer loans, verification of loan documentation and approvals, checking loan repayment schedules, examination of reported NPAs, audit issue identification & reporting, quality checks, daily GL & Pool Account transaction monitoring, Pan-India internal control error publishing & resolution.
+2. Accounts Executive – Rishabh Constructions Pvt. Ltd., Jaipur, Rajasthan | July 2016 – 14 February 2022
+   - Preparation of statutory books of accounts, bank reconciliation, consolidated financial reporting, monthly MIS reporting, fund management coordination, site consolidation data preparation, daily financial reconciliation.
 
 ## Education
-- Master of Commerce (M.Com), MDS University, Ajmer, 2015
-- Bachelor of Commerce (B.Com), MDS University, Ajmer, 2013
-- Common Proficiency Test (CPT), 2011
-- MBA (Finance & Banking), VG University (Pursuing, Expected Completion: Jan 2027)
+- Master of Commerce (M.Com), MDS University, Ajmer — Completed: 2015
+- Bachelor of Commerce (B.Com), MDS University, Ajmer — Completed: 2013
+- Common Proficiency Test (CPT) — Completed: 2011
 
-## Professional Opportunities
-Open to suitable opportunities in banking operations, internal control, audit, accounting, financial reporting and finance-related consulting.
-For professional enquiries and collaboration, please get in touch at infomailboxaj@gmail.com or +91 8385942824.
-
-## Site Developer Credit
-- Software Engineer: Rohit Jain (https://rohitjain-resume.vercel.app/)
+## Key Routes
+- / (Home)
+- /about (Biography)
+- /experience (Employment Timeline)
+- /skills (Technical & Professional Skills)
+- /services (Accounting & Financial Support Services)
+- /projects (Illustrative Sample Case Studies)
+- /blog (10 Educational Banking, Audit & Accounting Articles)
+- /contact (Enquiry Categories, Contact Form, Resume PDF Download)

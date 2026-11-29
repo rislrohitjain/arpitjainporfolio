@@ -50,6 +50,11 @@ def init_database() -> bool:
 
         from backend import models  # noqa: F401
         Base.metadata.create_all(bind=_engine)
+        with _engine.begin() as conn:
+            conn.execute(text("ALTER TABLE contact_inquiries ADD COLUMN IF NOT EXISTS country VARCHAR(100) DEFAULT 'India'"))
+            conn.execute(text("ALTER TABLE contact_inquiries ADD COLUMN IF NOT EXISTS category VARCHAR(120) DEFAULT 'Job Opportunities'"))
+            conn.execute(text("ALTER TABLE contact_inquiries ADD COLUMN IF NOT EXISTS subject VARCHAR(220) DEFAULT ''"))
+            conn.execute(text("ALTER TABLE contact_inquiries ADD COLUMN IF NOT EXISTS consent_given BOOLEAN DEFAULT TRUE"))
         _SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=_engine)
         _db_available = True
         logger.info("Connected to PostgreSQL database '%s' at %s:%s", settings.DB_NAME, settings.DB_HOST, settings.DB_PORT)

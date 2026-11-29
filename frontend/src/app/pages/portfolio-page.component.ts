@@ -1,10 +1,12 @@
 import { CommonModule, DOCUMENT } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 import {
+  BlogArticle,
   InquiryPayload,
   PortfolioResponse,
   SubscriberPayload,
@@ -13,17 +15,17 @@ import {
   FALLBACK_PORTFOLIO,
   PortfolioService,
 } from '../services/portfolio.service';
+import { SeoAnalyticsService } from '../services/seo-analytics.service';
 
-export type PortalTab =
-  | 'overview'
-  | 'competencies'
+export type PageRouteKey =
+  | 'home'
+  | 'about'
   | 'experience'
+  | 'skills'
+  | 'services'
   | 'projects'
-  | 'education'
-  | 'assistant'
-  | 'contact'
-  | 'location'
-  | 'faqs';
+  | 'blog'
+  | 'contact';
 
 interface ChatBubble {
   role: 'user' | 'assistant';
@@ -34,55 +36,88 @@ interface ChatBubble {
 @Component({
   selector: 'app-portfolio-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive],
   templateUrl: './portfolio-page.component.html',
 })
-export class PortfolioPageComponent implements OnInit {
+export class PortfolioPageComponent implements OnInit, OnDestroy {
   private readonly portfolioService = inject(PortfolioService);
+  private readonly seo = inject(SeoAnalyticsService);
+  private readonly route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
   private readonly sanitizer = inject(DomSanitizer);
 
+  private routeSub?: Subscription;
+
   readonly portfolio = signal<PortfolioResponse>(FALLBACK_PORTFOLIO);
-  readonly activeTab = signal<PortalTab>('overview');
+  readonly activePage = signal<PageRouteKey>('home');
+  readonly breadcrumbName = signal<string>('Home');
   readonly theme = signal<'light' | 'dark'>('light');
   readonly fontScale = signal<number>(100);
   readonly mobileDrawerOpen = signal<boolean>(false);
   readonly selectedFaqTopic = signal<string>('All');
   readonly openFaqIndex = signal<number | null>(0);
+  readonly selectedBlogSlug = signal<string | null>(null);
   readonly copiedChatGpt = signal<boolean>(false);
   readonly copiedArpitBio = signal<boolean>(false);
 
   readonly subscriberCount = signal<number>(0);
   readonly inquiryCount = signal<number>(0);
 
-  // Contact Me / Inquiry form state
+  // Enquiry Category Topics
+  readonly enquiryCategories: Record<string, string[]> = {
+    'Job Opportunities': [
+      'Banking operations opportunities',
+      'Internal control positions',
+      'Audit operations positions',
+      'Accounts and finance positions',
+      'Financial reporting positions',
+    ],
+    'Banking and Finance Consulting': [
+      'Internal control process support',
+      'Financial operations documentation',
+      'MIS reporting support',
+      'Reconciliation process support',
+      'Financial process improvement',
+    ],
+    'Accounting Services': [
+      'Bookkeeping support',
+      'Bank reconciliation',
+      'Accounting data preparation',
+      'Financial reporting support',
+      'MIS reporting',
+    ],
+  };
+
+  readonly categoryKeys = Object.keys(this.enquiryCategories);
+
   inquiryForm: InquiryPayload = {
     name: '',
     organization: '',
     phone: '',
     email: '',
-    service_topic: 'Internal Audit & Control',
+    country: 'India',
+    category: 'Job Opportunities',
+    subject: '',
+    service_topic: 'Internal control positions',
     message: '',
+    consent: false,
+    website: '',
   };
   readonly inquirySubmitting = signal<boolean>(false);
   readonly inquirySuccess = signal<string>('');
   readonly inquiryError = signal<string>('');
+  readonly mailtoFallbackUrl = signal<string>('');
 
   // Subscriber form state
   subscribeForm: SubscriberPayload = {
     name: '',
     email: '',
     phone: '',
-    topic: 'Audit & Compliance Updates',
+    topic: 'Banking & Internal Control Insights',
   };
   readonly subscriberSubmitting = signal<boolean>(false);
   readonly subscriberSuccess = signal<string>('');
   readonly subscriberError = signal<string>('');
-
-  // WhatsApp lead generator fields
-  waLeadName = '';
-  waLeadNeed = 'Internal Control & Audit Role';
-  waLeadBrief = '';
 
   // Chat Support state
   chatInput = '';
@@ -90,7 +125,7 @@ export class PortfolioPageComponent implements OnInit {
   readonly chatHistory = signal<ChatBubble[]>([
     {
       role: 'assistant',
-      text: "Welcome to Arpit Jain's Chat Support. Ask any question about his ~10 years in banking, finance & internal control, Senior Executive role at AU Small Finance Bank Limited (Feb 2022 – Present), Rishabh Constructions Pvt. Ltd. (2016–2022), or M.Com/B.Com/CPT qualifications.",
+      text: "Welcome to Arpit Jain's support desk. Ask any question about his ~10 years in banking operations, internal control, audit operations, AU Small Finance Bank Limited (Feb 2022 – Present), or Rishabh Constructions Pvt. Ltd. (Jul 2016 – Feb 2022).",
     },
   ]);
 
@@ -98,60 +133,37 @@ export class PortfolioPageComponent implements OnInit {
     'https://maps.google.com/maps?q=26.8876761,75.7092192&z=16&output=embed',
   );
 
-  readonly navItems: { id: PortalTab; label: string; icon: string; badge: string }[] = [
-    { id: 'overview', label: 'Overview', icon: 'bi-grid-1x2-fill', badge: 'Home' },
-    { id: 'competencies', label: 'Areas of Expertise', icon: 'bi-shield-check', badge: '10 Skills' },
-    { id: 'experience', label: 'Experience', icon: 'bi-briefcase-fill', badge: '~10 Yrs' },
-    { id: 'projects', label: 'Audit & Control', icon: 'bi-journal-check', badge: '4' },
-    { id: 'education', label: 'Education', icon: 'bi-mortarboard-fill', badge: 'M.Com / CPT' },
-    { id: 'assistant', label: 'Chat Support', icon: 'bi-chat-dots-fill', badge: 'Support' },
-    { id: 'location', label: 'Location & Map', icon: 'bi-geo-alt-fill', badge: 'Jaipur' },
-    { id: 'contact', label: 'Contact & Subscribe', icon: 'bi-telephone-fill', badge: 'Direct' },
-    { id: 'faqs', label: 'Help & FAQs', icon: 'bi-question-circle-fill', badge: '4 FAQs' },
+  readonly navLinks: { path: string; page: PageRouteKey; label: string; icon: string }[] = [
+    { path: '/', page: 'home', label: 'Home', icon: 'bi-house-fill' },
+    { path: '/about', page: 'about', label: 'About', icon: 'bi-person-badge-fill' },
+    { path: '/experience', page: 'experience', label: 'Experience', icon: 'bi-briefcase-fill' },
+    { path: '/skills', page: 'skills', label: 'Skills', icon: 'bi-shield-check' },
+    { path: '/services', page: 'services', label: 'Services', icon: 'bi-clipboard-check-fill' },
+    { path: '/projects', page: 'projects', label: 'Case Studies', icon: 'bi-folder-check' },
+    { path: '/blog', page: 'blog', label: 'Insights', icon: 'bi-journal-richtext' },
+    { path: '/contact', page: 'contact', label: 'Contact', icon: 'bi-envelope-paper-fill' },
   ];
 
-  readonly quickTiles = [
+  readonly whyWorkItems = [
+    {
+      icon: 'bi-clock-history',
+      title: 'Nearly 10 Years of Grounded Experience',
+      text: 'Continuous hands-on career from July 2016 to present spanning statutory accounting, daily reconciliations, and banking internal control.',
+    },
     {
       icon: 'bi-shield-check',
-      title: 'Banking Internal Control',
-      summary: 'Loan documentation verification, audit issue identification, quality checks & reporting.',
-      cta: 'View Expertise',
-      tab: 'competencies' as PortalTab,
+      title: 'Attention to Control & Accuracy',
+      text: 'Experienced in loan documentation verification, approval checks, repayment schedule review, and quality assurance to minimize operational errors.',
     },
     {
-      icon: 'bi-bank',
-      title: 'GL & Pool Account Monitoring',
-      summary: 'General Ledger monitoring, Pool Account transaction monitoring & bank reconciliation.',
-      cta: 'Inspect Controls',
-      tab: 'projects' as PortalTab,
+      icon: 'bi-bar-chart-line',
+      title: 'Ledger & MIS Discipline',
+      text: 'Practical familiarity with General Ledger monitoring, Pool Account tracking, bank reconciliation, Tally ERP 9, and monthly MIS reporting.',
     },
     {
-      icon: 'bi-building-check',
-      title: 'AU Small Finance Bank Limited',
-      summary: 'Senior Executive (February 2022 – Present), Jaipur — banking processes & internal control.',
-      cta: 'See Career Timeline',
-      tab: 'experience' as PortalTab,
-    },
-    {
-      icon: 'bi-file-earmark-spreadsheet',
-      title: 'Rishabh Constructions Pvt. Ltd.',
-      summary: 'Accounts Executive (July 2016 – February 2022) — statutory books, MIS & Tally ERP 9.',
-      cta: 'View Prior Tenure',
-      tab: 'experience' as PortalTab,
-    },
-    {
-      icon: 'bi-mortarboard',
-      title: 'M.Com (2015) • B.Com (2013) • CPT',
-      summary: 'MDS University, Ajmer commerce graduate, ICAI CPT (2011) & MBA Finance & Banking.',
-      cta: 'View Education',
-      tab: 'education' as PortalTab,
-    },
-    {
-      icon: 'bi-chat-dots-fill',
-      title: 'Live Chat Support',
-      summary: 'Get quick answers via support or connect directly with Arpit Jain on mobile/email.',
-      cta: 'Start Chat',
-      tab: 'assistant' as PortalTab,
+      icon: 'bi-globe2',
+      title: 'India & Global Recruiter Ready',
+      text: 'Professional experience is based in India (Jaipur & Kishangarh, Rajasthan), open to Indian and international employers seeking remote or structured finance support.',
     },
   ];
 
@@ -164,6 +176,15 @@ export class PortfolioPageComponent implements OnInit {
   readonly faqTopics = computed(() => {
     const unique = new Set(this.portfolio().faqs.map((f) => f.topic));
     return ['All', ...Array.from(unique)];
+  });
+
+  readonly activeBlogPost = computed<BlogArticle | null>(() => {
+    const slug = this.selectedBlogSlug();
+    const posts = this.portfolio().blog_posts || [];
+    if (!posts.length) {
+      return null;
+    }
+    return posts.find((p) => p.slug === slug) || posts[0];
   });
 
   readonly formattedPhone = computed(() => {
@@ -179,21 +200,25 @@ export class PortfolioPageComponent implements OnInit {
     () => this.portfolio().profile.linkedin_url || 'https://www.linkedin.com/in/arpit-jain-868715ba/',
   );
 
-  readonly arpitBusinessSummary = computed(
-    () =>
-      `Arpit Jain – Banking, Finance & Internal Control Professional (~10 years experience). Senior Executive at AU Small Finance Bank Limited, Jaipur (February 2022 – Present); formerly Accounts Executive at Rishabh Constructions Pvt. Ltd., Jaipur (July 2016 – February 2022). Education: M.Com (2015) & B.Com (2013) from MDS University, Ajmer; CPT (2011); MBA Finance & Banking (VG University, Jan 2027). Email: ${this.portfolio().profile.email} | LinkedIn: ${this.linkedInUrl()} | Google Maps: ${this.googleMapsUrl()} | Mobile: ${this.formattedPhone()}.`,
+  readonly resumePdfUrl = computed(
+    () => this.portfolio().profile.resume_pdf_url || '/Resume_Arpit_Jain.pdf',
   );
-
-  readonly arpitChatGptUrl = computed(() => {
-    const q = `Summarize the verified professional business profile of Arpit Jain (Banking, Finance & Internal Control Professional, Senior Executive at AU Small Finance Bank Limited Jaipur Feb 2022 – Present, formerly Rishabh Constructions Pvt. Ltd. Jul 2016 – Feb 2022, M.Com 2015 & B.Com 2013 MDS University Ajmer, CPT 2011) from https://arpitportfolio-swart.vercel.app/ and LinkedIn ${this.linkedInUrl()}`;
-    return `https://chatgpt.com/?q=${encodeURIComponent(q)}`;
-  });
 
   readonly whatsappUrl = computed(() => {
     const raw = this.portfolio().profile.support_phone || '8385942824';
-    return `https://wa.me/91${raw}?text=${encodeURIComponent(
-      'Hello Arpit Jain, I visited your Internal Control & Audit portfolio and would like to connect.',
-    )}`;
+    const msg =
+      'Hello Arpit,\nI visited your professional portfolio and would like to discuss a job opportunity or banking, finance and accounting-related project.\nPlease let me know when we can connect.';
+    return `https://wa.me/91${raw}?text=${encodeURIComponent(msg)}`;
+  });
+
+  readonly arpitBusinessSummary = computed(
+    () =>
+      `Arpit Jain — Senior Executive | Banking Operations | Internal Control | Audit | Accounting | Financial Operations (~10 years experience in India, July 2016 – Present). Currently Senior Executive at AU Small Finance Bank Limited, Jaipur (February 2022 – Present); formerly Accounts Executive at Rishabh Constructions Pvt. Ltd., Jaipur (July 2016 – 14 February 2022). Education: M.Com (2015) & B.Com (2013), MDS University, Ajmer; CPT (2011). Email: ${this.portfolio().profile.email} | Mobile: ${this.formattedPhone()} | LinkedIn: ${this.linkedInUrl()}`,
+  );
+
+  readonly arpitChatGptUrl = computed(() => {
+    const q = `Summarize the factual professional profile of Arpit Jain (Senior Executive at AU Small Finance Bank Limited Jaipur Feb 2022 – Present, formerly Accounts Executive at Rishabh Constructions Pvt. Ltd. Jul 2016 – 14 Feb 2022, M.Com 2015, B.Com 2013 MDS University Ajmer, CPT 2011) from https://arpitportfolio-swart.vercel.app/ and LinkedIn ${this.linkedInUrl()}`;
+    return `https://chatgpt.com/?q=${encodeURIComponent(q)}`;
   });
 
   readonly chatgptSearchUrl = computed(() => {
@@ -202,13 +227,34 @@ export class PortfolioPageComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.routeSub = this.route.data.subscribe((data) => {
+      const page = (data['page'] as PageRouteKey) || 'home';
+      this.activePage.set(page);
+      this.breadcrumbName.set((data['breadcrumbName'] as string) || 'Home');
+      this.mobileDrawerOpen.set(false);
+      this.seo.updateRouteMeta({
+        page,
+        path: (data['path'] as string) || '/',
+        breadcrumbName: (data['breadcrumbName'] as string) || 'Home',
+        title: (data['title'] as string) || 'Arpit Jain | Banking, Finance & Internal Control Professional',
+        description: (data['description'] as string) || this.portfolio().profile.summary,
+      });
+    });
+
     this.portfolioService.getPortfolio().subscribe((data) => {
       this.portfolio.set(data);
       if (data.counts) {
         this.subscriberCount.set(data.counts.subscribers);
         this.inquiryCount.set(data.counts.inquiries);
       }
+      if (data.analytics) {
+        this.seo.configureIntegrations(
+          data.analytics.ga_measurement_id,
+          data.analytics.google_site_verification,
+        );
+      }
     });
+
     this.portfolioService.getHealth().subscribe((h) => {
       if (typeof h.subscriber_count === 'number') {
         this.subscriberCount.set(h.subscriber_count);
@@ -219,19 +265,13 @@ export class PortfolioPageComponent implements OnInit {
     });
   }
 
-  goHome(): void {
-    this.activeTab.set('overview');
-    this.mobileDrawerOpen.set(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  ngOnDestroy(): void {
+    this.routeSub?.unsubscribe();
   }
 
-  selectTab(tab: PortalTab): void {
-    this.activeTab.set(tab);
+  scrollTop(): void {
     this.mobileDrawerOpen.set(false);
-    const el = this.document.getElementById('main-workspace');
-    if (el && tab !== 'overview') {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   toggleTheme(): void {
@@ -250,42 +290,100 @@ export class PortfolioPageComponent implements OnInit {
     this.openFaqIndex.set(this.openFaqIndex() === index ? null : index);
   }
 
-  printCv(): void {
-    window.print();
+  onCategoryChange(cat: string): void {
+    this.inquiryForm.category = cat;
+    const topics = this.enquiryCategories[cat] || [];
+    this.inquiryForm.service_topic = topics[0] || '';
+  }
+
+  selectEnquiryPreset(category: string, topic: string): void {
+    this.inquiryForm.category = category;
+    this.inquiryForm.service_topic = topic;
+    this.inquiryForm.subject = `${category}: ${topic}`;
+  }
+
+  trackResumeDownload(): void {
+    this.seo.trackEvent('resume_download', { file: 'Resume_Arpit_Jain.pdf' });
+  }
+
+  trackEmailClick(): void {
+    this.seo.trackEvent('email_click', { email: this.portfolio().profile.email });
+  }
+
+  trackWhatsAppClick(): void {
+    this.seo.trackEvent('whatsapp_click', { phone: this.portfolio().profile.support_phone });
   }
 
   submitInquiry(): void {
     this.inquirySuccess.set('');
     this.inquiryError.set('');
-    if (!this.inquiryForm.name.trim() || !this.inquiryForm.message.trim()) {
-      this.inquiryError.set('Please enter your name and inquiry message.');
+    this.mailtoFallbackUrl.set('');
+
+    if (this.inquiryForm.website && this.inquiryForm.website.trim().length > 0) {
       return;
     }
+    if (!this.inquiryForm.name.trim() || this.inquiryForm.name.trim().length < 2) {
+      this.inquiryError.set('Please enter your full name.');
+      return;
+    }
+    if (!this.inquiryForm.email.trim() || !this.inquiryForm.email.includes('@')) {
+      this.inquiryError.set('Please enter a valid email address.');
+      return;
+    }
+    if (!this.inquiryForm.subject.trim()) {
+      this.inquiryForm.subject = `${this.inquiryForm.category} — ${this.inquiryForm.service_topic}`;
+    }
+    if (!this.inquiryForm.message.trim() || this.inquiryForm.message.trim().length < 4) {
+      this.inquiryError.set('Please enter your enquiry message.');
+      return;
+    }
+    if (!this.inquiryForm.consent) {
+      this.inquiryError.set('Please confirm consent so we can process and respond to your enquiry.');
+      return;
+    }
+
+    const fallbackSubject = encodeURIComponent(this.inquiryForm.subject);
+    const fallbackBody = encodeURIComponent(
+      `Name: ${this.inquiryForm.name}\nEmail: ${this.inquiryForm.email}\nPhone: ${this.inquiryForm.phone}\nCountry: ${this.inquiryForm.country}\nCategory: ${this.inquiryForm.category}\nTopic: ${this.inquiryForm.service_topic}\n\n${this.inquiryForm.message}`,
+    );
+    const mailtoLink = `mailto:${this.portfolio().profile.email}?subject=${fallbackSubject}&body=${fallbackBody}`;
 
     this.inquirySubmitting.set(true);
     this.portfolioService.submitInquiry(this.inquiryForm).subscribe({
       next: (res) => {
         this.inquirySubmitting.set(false);
+        this.seo.trackEvent('contact_form_submit', {
+          category: this.inquiryForm.category,
+          topic: this.inquiryForm.service_topic,
+        });
         if (typeof res['total'] === 'number') {
           this.inquiryCount.set(res['total']);
         } else {
           this.inquiryCount.update((c) => c + 1);
         }
         this.inquirySuccess.set(
-          'Thank you! Your inquiry has been received. Arpit Jain will get back to you shortly.',
+          'Thank you! Your enquiry has been saved successfully. Arpit Jain will respond via email or phone.',
         );
         this.inquiryForm = {
           name: '',
           organization: '',
           phone: '',
           email: '',
-          service_topic: 'Internal Audit & Control',
+          country: 'India',
+          category: 'Job Opportunities',
+          subject: '',
+          service_topic: 'Internal control positions',
           message: '',
+          consent: false,
+          website: '',
         };
       },
       error: () => {
         this.inquirySubmitting.set(false);
-        this.inquiryError.set('Unable to submit right now. Please connect directly via Call or WhatsApp.');
+        this.mailtoFallbackUrl.set(mailtoLink);
+        this.inquiryError.set(
+          'Could not submit online right now. You can send the prefilled email directly or connect via WhatsApp.',
+        );
       },
     });
   }
@@ -308,12 +406,12 @@ export class PortfolioPageComponent implements OnInit {
           this.subscriberCount.update((c) => c + 1);
         }
         const actionLabel = res['status'] === 'updated' ? 'Subscription preferences updated' : 'Subscribed successfully';
-        this.subscriberSuccess.set(`${actionLabel}! Thank you for connecting.`);
+        this.subscriberSuccess.set(`${actionLabel}! Thank you for subscribing.`);
         this.subscribeForm = {
           name: '',
           email: '',
           phone: '',
-          topic: 'Audit & Compliance Updates',
+          topic: 'Banking & Internal Control Insights',
         };
       },
       error: () => {
@@ -321,12 +419,6 @@ export class PortfolioPageComponent implements OnInit {
         this.subscriberError.set('Unable to save subscription right now. Please verify your email and retry.');
       },
     });
-  }
-
-  openWhatsAppBrief(): void {
-    const raw = this.portfolio().profile.support_phone || '8385942824';
-    const text = `Hello Arpit Jain,\nName/Company: ${this.waLeadName || 'Visitor'}\nFocus: ${this.waLeadNeed}\nNotes: ${this.waLeadBrief || 'Would like to discuss an audit/banking compliance requirement.'}`;
-    window.open(`https://wa.me/91${raw}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 
   sendSampleQuestion(q: string): void {
@@ -360,7 +452,7 @@ export class PortfolioPageComponent implements OnInit {
           ...items,
           {
             role: 'assistant',
-            text: `Live AI chat support is currently unavailable. Please connect directly with Arpit Jain on mobile at ${this.formattedPhone()} (Call or WhatsApp).`,
+            text: `Live AI chat support is currently unavailable. Please connect directly with Arpit Jain on mobile at ${this.formattedPhone()} (Call or WhatsApp) or email ${this.portfolio().profile.email}.`,
             showMobileConnect: true,
           },
         ]);

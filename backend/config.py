@@ -24,6 +24,8 @@ class Settings(BaseSettings):
 
     ENABLE_POSTGRES: bool = True
     SUPPORT_PHONE: str = "8385942824"
+    GA_MEASUREMENT_ID: str = ""
+    GOOGLE_SITE_VERIFICATION: str = ""
 
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     DEFAULT_OLLAMA_MODEL: str = "llama3.2:3b"

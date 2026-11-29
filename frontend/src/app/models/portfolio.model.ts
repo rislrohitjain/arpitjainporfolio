@@ -15,16 +15,21 @@ export interface PortfolioProfile {
   id: number;
   full_name: string;
   headline: string;
+  positioning?: string;
   tagline: string;
   summary: string;
+  biography?: string;
   experience_years: string;
   location: string;
+  work_location?: string;
   address?: string;
   google_maps_url?: string;
   linkedin_url?: string;
+  linkedin_headline?: string;
   map_coordinates?: string;
   support_phone: string;
   email: string;
+  resume_pdf_url?: string;
   opportunities?: string;
   highlights: ProfileHighlight[];
   stats: ProfileStat[];
@@ -61,6 +66,22 @@ export interface AuditEngagement {
   summary: string;
   deliverables: string[];
   tools: string[];
+}
+
+export interface ServiceOffering {
+  title: string;
+  category: string;
+  description: string;
+  topics: string[];
+}
+
+export interface BlogArticle {
+  slug: string;
+  title: string;
+  category: string;
+  read_time: string;
+  summary: string;
+  content: string;
 }
 
 export interface EducationCredential {
@@ -104,9 +125,16 @@ export interface PortfolioResponse {
   competencies: CoreCompetency[];
   experiences: ExperienceItem[];
   projects: AuditEngagement[];
+  services?: ServiceOffering[];
+  service_disclaimer?: string;
+  blog_posts?: BlogArticle[];
   education: EducationCredential[];
   faqs: FAQItem[];
   developer_credit: DeveloperCredit;
+  analytics?: {
+    ga_measurement_id?: string;
+    google_site_verification?: string;
+  };
 }
 
 export interface HealthResponse {
@@ -120,20 +148,25 @@ export interface HealthResponse {
   inquiry_count?: number;
 }
 
-export interface SubscriberPayload {
-  name: string;
-  email: string;
-  phone: string;
-  topic: string;
-}
-
 export interface InquiryPayload {
   name: string;
   organization: string;
   phone: string;
   email: string;
+  country: string;
+  category: string;
+  subject: string;
   service_topic: string;
   message: string;
+  consent: boolean;
+  website?: string;
+}
+
+export interface SubscriberPayload {
+  name: string;
+  email: string;
+  phone: string;
+  topic: string;
 }
 
 export interface ChatResponse {

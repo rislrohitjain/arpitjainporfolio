@@ -22,7 +22,8 @@ describe('AppComponent & PortfolioPageComponent', () => {
     const fixture = TestBed.createComponent(PortfolioPageComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1.brand-title')?.textContent).toContain('Arpit Jain');
+    expect(compiled.querySelector('.brand-title')?.textContent).toContain('Arpit Jain');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Arpit Jain');
     expect(compiled.querySelector('.developer-credit-box')?.textContent).toContain('Rohit Jain');
   });
 });

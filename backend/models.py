@@ -1,7 +1,7 @@
 """SQLAlchemy ORM models for Arpit Jain's Internal Control & Audit Portfolio."""
 
 from datetime import datetime, timezone
-from sqlalchemy import DateTime, Integer, JSON, String, Text
+from sqlalchemy import Boolean, DateTime, Integer, JSON, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.database import Base
@@ -106,7 +106,7 @@ class FAQItem(Base):
 
 
 class ContactInquiry(Base):
-    """Visitor inquiries submitted from the Contact / Quick Audit form."""
+    """Visitor inquiries submitted from the Contact form."""
 
     __tablename__ = "contact_inquiries"
 
@@ -115,8 +115,12 @@ class ContactInquiry(Base):
     organization: Mapped[str] = mapped_column(String(160), default="")
     phone: Mapped[str] = mapped_column(String(40), default="")
     email: Mapped[str] = mapped_column(String(140), default="")
+    country: Mapped[str] = mapped_column(String(100), default="India")
+    category: Mapped[str] = mapped_column(String(120), default="Job Opportunities")
+    subject: Mapped[str] = mapped_column(String(220), default="")
     service_topic: Mapped[str] = mapped_column(String(120), nullable=False)
     message: Mapped[str] = mapped_column(Text, nullable=False)
+    consent_given: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),

@@ -47,14 +47,19 @@ def _append_system_log(filename: str, record: dict[str, Any]) -> bool:
 
 
 class InquiryCreate(BaseModel):
-    """Validated contact/audit inquiry payload."""
+    """Validated contact enquiry payload with honeypot spam check and consent."""
 
     name: str = Field(..., min_length=2, max_length=140)
     organization: str = Field(default="", max_length=160)
     phone: str = Field(default="", max_length=40)
     email: str = Field(default="", max_length=140)
+    country: str = Field(default="India", max_length=100)
+    category: str = Field(default="Job Opportunities", max_length=120)
+    subject: str = Field(default="", max_length=220)
     service_topic: str = Field(..., min_length=2, max_length=120)
     message: str = Field(..., min_length=4, max_length=2000)
+    consent: bool = Field(default=True)
+    website: str = Field(default="", max_length=200)  # Honeypot anti-spam field
 
 
 class SubscriberCreate(BaseModel):
@@ -154,19 +159,31 @@ def _serialize_portfolio(db: Session | None) -> dict[str, Any]:
             "id": profile.id,
             "full_name": profile.full_name,
             "headline": profile.headline,
+            "positioning": fallback["profile"]["positioning"],
             "tagline": profile.tagline,
             "summary": profile.summary,
+            "biography": fallback["profile"]["biography"],
             "experience_years": profile.experience_years,
             "location": profile.location,
+            "work_location": fallback["profile"]["work_location"],
             "address": fallback["profile"]["address"],
             "google_maps_url": fallback["profile"]["google_maps_url"],
             "linkedin_url": fallback["profile"]["linkedin_url"],
+            "linkedin_headline": fallback["profile"]["linkedin_headline"],
             "map_coordinates": fallback["profile"]["map_coordinates"],
             "support_phone": profile.support_phone,
             "email": profile.email,
+            "resume_pdf_url": fallback["profile"]["resume_pdf_url"],
             "opportunities": fallback["profile"]["opportunities"],
             "highlights": profile.highlights,
             "stats": profile.stats,
+        },
+        "services": fallback["services"],
+        "service_disclaimer": fallback["service_disclaimer"],
+        "blog_posts": fallback["blog_posts"],
+        "analytics": {
+            "ga_measurement_id": settings.GA_MEASUREMENT_ID,
+            "google_site_verification": settings.GOOGLE_SITE_VERIFICATION,
         },
         "competencies": [
             {
@@ -408,14 +425,23 @@ def create_inquiry(
     db: Session | None = Depends(get_db),
 ) -> dict[str, Any]:
     """Persist a new visitor contact inquiry to PostgreSQL and local system JSONL log."""
+    if payload.website.strip():
+        raise HTTPException(status_code=400, detail="Invalid submission.")
+    if not payload.consent:
+        raise HTTPException(status_code=422, detail="Consent is required to submit an enquiry.")
+
     now_iso = datetime.now(timezone.utc).isoformat()
     clean_data = {
         "name": payload.name.strip(),
         "organization": payload.organization.strip(),
         "phone": payload.phone.strip(),
         "email": payload.email.strip(),
+        "country": payload.country.strip() or "India",
+        "category": payload.category.strip() or "Job Opportunities",
+        "subject": payload.subject.strip(),
         "service_topic": payload.service_topic.strip(),
         "message": payload.message.strip(),
+        "consent_given": bool(payload.consent),
         "created_at": now_iso,
     }
 
@@ -434,8 +460,12 @@ def create_inquiry(
         organization=clean_data["organization"],
         phone=clean_data["phone"],
         email=clean_data["email"],
+        country=clean_data["country"],
+        category=clean_data["category"],
+        subject=clean_data["subject"],
         service_topic=clean_data["service_topic"],
         message=clean_data["message"],
+        consent_given=clean_data["consent_given"],
     )
     db.add(record)
     db.commit()
