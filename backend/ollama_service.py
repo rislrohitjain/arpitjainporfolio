@@ -129,10 +129,10 @@ async def _try_ollama(question: str, system_prompt: str) -> str | None:
         if c and c not in seen:
             seen.append(c)
 
-    async with httpx.AsyncClient(timeout=20.0) as client:
+    async with httpx.AsyncClient(timeout=90.0) as client:
         for base_url in seen:
             try:
-                tags_resp = await client.get(f"{base_url}/api/tags", timeout=2.5)
+                tags_resp = await client.get(f"{base_url}/api/tags", timeout=3.0)
                 if tags_resp.status_code != 200:
                     continue
                 models = [m.get("name", "") for m in tags_resp.json().get("models", []) if m.get("name")]
@@ -148,11 +148,14 @@ async def _try_ollama(question: str, system_prompt: str) -> str | None:
                     json={
                         "model": chosen_model,
                         "stream": False,
+                        "keep_alive": "15m",
+                        "options": {"num_predict": 220, "temperature": 0.3},
                         "messages": [
                             {"role": "system", "content": system_prompt},
                             {"role": "user", "content": question},
                         ],
                     },
+                    timeout=90.0,
                 )
                 if chat_resp.status_code == 200:
                     content = chat_resp.json().get("message", {}).get("content", "").strip()
