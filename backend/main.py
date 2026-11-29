@@ -160,6 +160,7 @@ def _serialize_portfolio(db: Session | None) -> dict[str, Any]:
             "location": profile.location,
             "address": fallback["profile"]["address"],
             "google_maps_url": fallback["profile"]["google_maps_url"],
+            "linkedin_url": fallback["profile"]["linkedin_url"],
             "map_coordinates": fallback["profile"]["map_coordinates"],
             "support_phone": profile.support_phone,
             "email": profile.email,

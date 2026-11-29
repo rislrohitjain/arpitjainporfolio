@@ -33,6 +33,7 @@ def test_health_and_portfolio_endpoints() -> None:
         assert p_data["developer_credit"]["name"] == "Rohit Jain"
         assert p_data["developer_credit"]["portfolio_url"] == "https://rohitjain-resume.vercel.app/"
         assert p_data["profile"]["google_maps_url"] == "https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6"
+        assert p_data["profile"]["linkedin_url"] == "https://www.linkedin.com/in/arpit-jain-868715ba/"
 
 
 def test_subscriber_persistence() -> None:

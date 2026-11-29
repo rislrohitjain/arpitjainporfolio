@@ -37,6 +37,7 @@ def get_default_portfolio_dict() -> dict:
             "location": "Jaipur, Rajasthan, India",
             "address": "Jaipur, Rajasthan, India (Verified Google Maps Location)",
             "google_maps_url": "https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6",
+            "linkedin_url": "https://www.linkedin.com/in/arpit-jain-868715ba/",
             "map_coordinates": "26.88768° N, 75.70922° E",
             "support_phone": phone,
             "email": "arpit.jain.audit@gmail.com",

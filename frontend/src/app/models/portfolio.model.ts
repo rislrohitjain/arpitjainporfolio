@@ -21,6 +21,7 @@ export interface PortfolioProfile {
   location: string;
   address?: string;
   google_maps_url?: string;
+  linkedin_url?: string;
   map_coordinates?: string;
   support_phone: string;
   email: string;

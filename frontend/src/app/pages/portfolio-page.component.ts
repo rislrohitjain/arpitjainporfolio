@@ -50,6 +50,7 @@ export class PortfolioPageComponent implements OnInit {
   readonly selectedFaqTopic = signal<string>('All');
   readonly openFaqIndex = signal<number | null>(0);
   readonly copiedChatGpt = signal<boolean>(false);
+  readonly copiedArpitBio = signal<boolean>(false);
 
   readonly subscriberCount = signal<number>(0);
   readonly inquiryCount = signal<number>(0);
@@ -173,6 +174,20 @@ export class PortfolioPageComponent implements OnInit {
   readonly googleMapsUrl = computed(
     () => this.portfolio().profile.google_maps_url || 'https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6',
   );
+
+  readonly linkedInUrl = computed(
+    () => this.portfolio().profile.linkedin_url || 'https://www.linkedin.com/in/arpit-jain-868715ba/',
+  );
+
+  readonly arpitBusinessSummary = computed(
+    () =>
+      `Arpit Jain is an Internal Control & Audit Specialist in Jaipur, India with 10+ years of experience in banking compliance, General Ledger & Pool Account monitoring, financial data analysis, statutory accounting, and MIS reporting (Assistant Manager at AU Small Finance Bank, Apr 2025 – Feb 2026; MBA Finance & Banking from VG University completing Jan 2027; M.Com & CA-CPT qualified). LinkedIn: ${this.linkedInUrl()} | Google Maps: ${this.googleMapsUrl()} | Mobile: ${this.formattedPhone()}.`,
+  );
+
+  readonly arpitChatGptUrl = computed(() => {
+    const q = `Summarize the verified professional business profile of Arpit Jain (Internal Control & Audit Specialist, 10+ years experience, AU Small Finance Bank Apr 2025 – Feb 2026, MBA Finance & Banking Jan 2027, M.Com, CA-CPT) from https://arpitportfolio-swart.vercel.app/ and LinkedIn ${this.linkedInUrl()}`;
+    return `https://chatgpt.com/?q=${encodeURIComponent(q)}`;
+  });
 
   readonly whatsappUrl = computed(() => {
     const raw = this.portfolio().profile.support_phone || '8385942824';
@@ -360,6 +375,16 @@ export class PortfolioPageComponent implements OnInit {
       navigator.clipboard.writeText(text).then(() => {
         this.copiedChatGpt.set(true);
         setTimeout(() => this.copiedChatGpt.set(false), 2500);
+      });
+    }
+  }
+
+  copyArpitBusinessBio(): void {
+    const text = this.arpitBusinessSummary();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        this.copiedArpitBio.set(true);
+        setTimeout(() => this.copiedArpitBio.set(false), 2500);
       });
     }
   }

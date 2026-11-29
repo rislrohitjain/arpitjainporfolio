@@ -77,6 +77,9 @@
       <a class="btn btn-sm btn-navy" [href]="'tel:+91' + portfolio().profile.support_phone">
         <i class="bi bi-telephone-fill me-1"></i>Call
       </a>
+      <a class="btn btn-sm btn-outline-primary" [href]="linkedInUrl()" target="_blank" rel="noopener">
+        <i class="bi bi-linkedin me-1"></i>LinkedIn
+      </a>
       <button type="button" class="btn btn-sm btn-outline-primary" (click)="selectTab('contact')">
         Contact &amp; Subscribe
       </button>
@@ -165,6 +168,9 @@
       <a class="btn btn-outline-primary" [href]="googleMapsUrl()" target="_blank" rel="noopener">
         <i class="bi bi-geo-alt-fill me-1"></i> Open Google Maps
       </a>
+      <a class="btn btn-outline-primary" [href]="linkedInUrl()" target="_blank" rel="noopener">
+        <i class="bi bi-linkedin me-1"></i> LinkedIn Profile
+      </a>
       <button type="button" class="btn btn-saffron" (click)="printCv()">
         <i class="bi bi-file-earmark-pdf-fill me-1"></i> Print / Save Official CV
       </button>
@@ -251,6 +257,9 @@
           <a class="btn btn-outline-primary" [href]="googleMapsUrl()" target="_blank" rel="noopener">
             <i class="bi bi-geo-alt-fill me-1"></i> Google Maps
           </a>
+          <a class="btn btn-outline-primary" [href]="linkedInUrl()" target="_blank" rel="noopener">
+            <i class="bi bi-linkedin me-1"></i> LinkedIn
+          </a>
           <button type="button" class="btn btn-saffron" (click)="printCv()">
             <i class="bi bi-printer-fill me-1"></i> Print / Save CV
           </button>
@@ -303,6 +312,12 @@
             <span style="color: var(--text-dim);">Location</span>
             <a class="fw-semibold text-decoration-none" [href]="googleMapsUrl()" target="_blank" rel="noopener">
               <i class="bi bi-geo-alt-fill text-danger me-1"></i>Jaipur, India
+            </a>
+          </div>
+          <div class="small d-flex align-items-center justify-content-between">
+            <span style="color: var(--text-dim);">LinkedIn</span>
+            <a class="fw-semibold text-decoration-none" [href]="linkedInUrl()" target="_blank" rel="noopener">
+              <i class="bi bi-linkedin text-primary me-1"></i>arpit-jain-868715ba
             </a>
           </div>
           <div class="small d-flex align-items-center justify-content-between">
@@ -852,10 +867,16 @@
           <i class="bi bi-telephone-fill me-1"></i>
           <a [href]="'tel:+91' + portfolio().profile.support_phone">{{ formattedPhone() }}</a>
         </div>
-        <div class="small">
+        <div class="small mb-1">
           <i class="bi bi-geo-alt-fill me-1 text-warning"></i>
           <a [href]="googleMapsUrl()" target="_blank" rel="noopener">
             Jaipur, Rajasthan — Google Maps Location
+          </a>
+        </div>
+        <div class="small">
+          <i class="bi bi-linkedin me-1 text-info"></i>
+          <a [href]="linkedInUrl()" target="_blank" rel="noopener">
+            LinkedIn Profile (arpit-jain-868715ba)
           </a>
         </div>
       </div>
@@ -888,9 +909,33 @@
           <li><i class="bi bi-telephone-fill me-1"></i> <a [href]="'tel:+91' + portfolio().profile.support_phone">Call: {{ formattedPhone() }}</a></li>
           <li><i class="bi bi-whatsapp me-1"></i> <a [href]="whatsappUrl()" target="_blank" rel="noopener">WhatsApp: {{ formattedPhone() }}</a></li>
           <li><i class="bi bi-geo-alt-fill me-1"></i> <a [href]="googleMapsUrl()" target="_blank" rel="noopener">Google Maps Pin</a></li>
+          <li><i class="bi bi-linkedin me-1"></i> <a [href]="linkedInUrl()" target="_blank" rel="noopener">LinkedIn Profile</a></li>
           <li><i class="bi bi-chat-dots-fill me-1"></i> <a href="javascript:void(0)" (click)="selectTab('assistant')">Chat Support</a></li>
         </ul>
       </div>
+    </div>
+
+    <!-- Canonical Business Profile & AI Search Visibility (ChatGPT, Gemini, AI Search) -->
+    <div class="developer-credit-box mb-3">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <div class="small text-uppercase fw-bold text-info">
+          <i class="bi bi-search me-1"></i> Verified Business Profile for ChatGPT, Google Gemini &amp; AI Search
+        </div>
+        <div class="d-flex flex-wrap gap-2 no-print">
+          <button type="button" class="btn btn-xs btn-outline-info py-0 px-2" style="font-size: 0.74rem;" (click)="copyArpitBusinessBio()">
+            {{ copiedArpitBio() ? 'Copied!' : 'Copy Business Profile' }}
+          </button>
+          <a [href]="arpitChatGptUrl()" target="_blank" rel="noopener" class="btn btn-xs btn-info text-dark fw-semibold py-0 px-2" style="font-size: 0.74rem;">
+            Ask ChatGPT about Arpit Jain
+          </a>
+          <a [href]="linkedInUrl()" target="_blank" rel="noopener" class="btn btn-xs btn-outline-light py-0 px-2" style="font-size: 0.74rem;">
+            <i class="bi bi-linkedin me-1"></i>LinkedIn
+          </a>
+        </div>
+      </div>
+      <p class="small mb-0" style="line-height: 1.5;">
+        {{ arpitBusinessSummary() }}
+      </p>
     </div>
 
     <!-- Dedicated Software Engineer Rohit Jain Credit & ChatGPT Developer Text -->

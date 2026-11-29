@@ -28,7 +28,8 @@ def _build_system_context() -> str:
     return (
         f"You are the official Chat Support Assistant for {p['full_name']} ({p['headline']}).\n"
         f"Summary: {p['summary']}\n"
-        f"Mobile / WhatsApp: +91 {p['support_phone']}\n\n"
+        f"Mobile / WhatsApp: +91 {p['support_phone']}\n"
+        f"LinkedIn: {p['linkedin_url']}\n\n"
         f"Core Competencies:\n{comp_lines}\n\n"
         f"Experience:\n{exp_lines}\n\n"
         f"Education:\n{edu_lines}\n\n"
