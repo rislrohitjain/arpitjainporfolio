@@ -6,7 +6,7 @@ Full-stack portfolio web application built with **Python (`uv` + FastAPI)**, **P
 
 | Service | Tech | Local Port | Docker Port |
 | --- | --- | --- | --- |
-| Frontend SPA | Angular 19 + Bootstrap 5.3 + Nginx | `4200` / `7005` | `7005` |
+| Frontend SPA | Angular 19 + Bootstrap 5.3 + Nginx | `4200` / `7008` | `7008` |
 | Backend API | Python 3.12 (`uv`) + FastAPI | `7006` | `7006` |
 | Database | PostgreSQL (`arpitportfolio`) | `5432` | `7007` |
 | Local AI | Ollama (`llama3.2:3b`) | `11434` | `host.docker.internal:11434` |
@@ -27,12 +27,12 @@ Full-stack portfolio web application built with **Python (`uv` + FastAPI)**, **P
    npm start
    ```
 
-## Docker Deployment (Ports 7005, 7006, 7007)
+## Docker Deployment (Ports 7008, 7006, 7007)
 
 ```bash
 docker compose up --build -d
 ```
-- Web UI: `http://localhost:7005`
+- Web UI: `http://localhost:7008`
 - API Health: `http://localhost:7006/api/health`
 - PostgreSQL: `localhost:7007` (`DB_NAME=arpitportfolio`)
 

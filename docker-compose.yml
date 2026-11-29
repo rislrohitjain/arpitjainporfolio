@@ -38,7 +38,7 @@ services:
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       DEFAULT_OLLAMA_MODEL: ${DEFAULT_OLLAMA_MODEL:-llama3.2:3b}
       BACKEND_PORT: 7006
-      CORS_ORIGINS: "http://localhost:7005,http://127.0.0.1:7005"
+      CORS_ORIGINS: "http://localhost:7008,http://127.0.0.1:7008,http://localhost:7005,http://127.0.0.1:7005"
     ports:
       - "7006:7006"
     extra_hosts:
@@ -53,7 +53,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "7005:7005"
+      - "7008:7005"
 
 volumes:
   arpitportfolio_pgdata:
