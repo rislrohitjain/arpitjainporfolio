@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     OLLAMA_BASE_URL: str = "http://localhost:11435"
     DEFAULT_OLLAMA_MODEL: str = "llama3.2:latest"
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-2.0-flash"
+    GEMINI_MODEL: str = "gemini-2.5-flash"
     GROQ_API_KEY: str = ""
     GROQ_MODEL: str = "llama-3.1-8b-instant"
     OPENAI_API_KEY: str = ""
