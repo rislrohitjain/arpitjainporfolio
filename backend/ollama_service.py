@@ -58,7 +58,7 @@ def _build_system_context() -> str:
     )
     return (
         f"You are the official Chat Support Assistant for {p['full_name']} ({p['headline']}).\n"
-        f"Location: {p['location']} (Work Location: {p['work_location']})\n"
+        f"Home Address: {p['address']} | Work Location: {p['work_location']}\n"
         f"Summary: {p['biography']}\n"
         f"Email: {p['email']} | Mobile / WhatsApp: +91 {p['support_phone']}\n"
         f"LinkedIn: {p['linkedin_url']}\n"

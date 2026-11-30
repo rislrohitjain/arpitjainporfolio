@@ -319,9 +319,9 @@
                 {{ formattedPhone() }}
               </a>
             </div>
-            <div class="d-flex align-items-center justify-content-between">
-              <span style="color: var(--text-dim);">Home / Work</span>
-              <span class="fw-semibold" style="color: var(--text-main);">Kishangarh &bull; Jaipur</span>
+            <div class="d-flex align-items-start justify-content-between gap-2">
+              <span style="color: var(--text-dim);">Address</span>
+              <span class="fw-semibold text-end" style="color: var(--text-main); max-width: 68%;">{{ portfolio().profile.address }}</span>
             </div>
             <div class="d-flex align-items-center justify-content-between">
               <span style="color: var(--text-dim);">LinkedIn</span>
@@ -385,7 +385,9 @@
           <h1 class="h3 fw-bold mb-1" style="color: var(--text-heading);">{{ portfolio().profile.full_name }}</h1>
           <div class="small fw-semibold mb-2" style="color: var(--secondary-blue);">{{ portfolio().profile.positioning }}</div>
           <div class="small mb-3" style="color: var(--text-dim);">
-            Kishangarh, Ajmer &bull; Work Location: Jaipur, Rajasthan, India
+            <strong>Home Address:</strong> {{ portfolio().profile.address }}
+            <br>
+            Work Location: Jaipur, Rajasthan, India
           </div>
           <div class="d-grid gap-2">
             <a class="btn btn-saffron" [href]="resumePdfUrl()" download="Resume_Arpit_Jain.pdf" (click)="trackResumeDownload()">
@@ -1002,7 +1004,9 @@
               Location &amp; Google Maps
             </h2>
             <p class="small mb-2" style="color: var(--text-dim);">
-              Location: Kishangarh, Ajmer &bull; Work Location: Jaipur, Rajasthan, India
+              <strong>Home Address:</strong> {{ portfolio().profile.address }}
+              <br>
+              Work Location: Jaipur, Rajasthan, India
             </p>
             <div class="mb-3 small">
               <a [href]="googleMapsUrl()" target="_blank" rel="noopener" class="fw-semibold">
@@ -1093,7 +1097,7 @@
         </div>
         <div class="small mb-1">
           <i class="bi bi-geo-alt-fill me-1 text-warning"></i>
-          <a [href]="googleMapsUrl()" target="_blank" rel="noopener">Jaipur &amp; Kishangarh, Rajasthan (Google Maps)</a>
+          <a [href]="googleMapsUrl()" target="_blank" rel="noopener">{{ portfolio().profile.address }} (Google Maps)</a>
         </div>
         <div class="small">
           <i class="bi bi-linkedin me-1 text-info"></i>

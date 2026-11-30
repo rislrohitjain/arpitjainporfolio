@@ -31,7 +31,7 @@ export const FALLBACK_PORTFOLIO: PortfolioResponse = {
     experience_years: '~10 Years (2016 – Present)',
     location: 'Jaipur, Rajasthan, India',
     work_location: 'Jaipur, Rajasthan, India',
-    address: 'Jaipur, Rajasthan, India (Verified Google Maps Location)',
+    address: 'Flat 103, Astha Empire II, Chordiya City, Jaipur – 302026 (Rajasthan)',
     google_maps_url: 'https://maps.app.goo.gl/RGtGy8KY7uHhSBfF6',
     linkedin_url: 'https://www.linkedin.com/in/arpit-jain-868715ba/',
     linkedin_headline:
