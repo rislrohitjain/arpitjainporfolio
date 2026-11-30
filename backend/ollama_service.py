@@ -10,9 +10,21 @@ from backend.seed import get_default_portfolio_dict
 logger = logging.getLogger(__name__)
 
 
+def _resolved_hf_token() -> str:
+    """Return configured Hugging Face access token from standard env var names."""
+    settings = get_settings()
+    return (
+        settings.HF_TOKEN.strip()
+        or settings.HUGGINGFACE_API_KEY.strip()
+        or os.getenv("HUGGINGFACEHUB_API_TOKEN", "").strip()
+    )
+
+
 def active_llm_provider() -> str:
     """Return the active configured LLM provider name without exposing secrets."""
     settings = get_settings()
+    if _resolved_hf_token():
+        return f"huggingface:{settings.HF_LLM_MODEL}"
     if settings.GEMINI_API_KEY.strip():
         return f"gemini:{settings.GEMINI_MODEL}"
     if settings.GROQ_API_KEY.strip():
@@ -196,12 +208,65 @@ async def _try_ollama(question: str, system_prompt: str) -> str | None:
     return None
 
 
+async def _try_huggingface(question: str, system_prompt: str) -> str | None:
+    """Query Hugging Face Inference Router chat completions when HF_TOKEN is configured."""
+    settings = get_settings()
+    token = _resolved_hf_token()
+    if not token:
+        return None
+    models_to_try: list[str] = []
+    for candidate in (
+        settings.HF_LLM_MODEL,
+        "meta-llama/Llama-3.2-3B-Instruct",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "Qwen/Qwen2.5-7B-Instruct",
+    ):
+        if candidate and candidate not in models_to_try:
+            models_to_try.append(candidate)
+
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    try:
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            for model in models_to_try:
+                payload = {
+                    "model": model,
+                    "temperature": 0.3,
+                    "max_tokens": 350,
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": question},
+                    ],
+                }
+                resp = await client.post(
+                    "https://router.huggingface.co/v1/chat/completions",
+                    headers=headers,
+                    json=payload,
+                )
+                if resp.status_code == 200:
+                    choices = resp.json().get("choices", [])
+                    if choices:
+                        content = choices[0].get("message", {}).get("content", "").strip()
+                        if content:
+                            return content
+                else:
+                    logger.warning("Hugging Face (%s) returned HTTP %s", model, resp.status_code)
+    except Exception as exc:
+        logger.warning("Hugging Face Inference Router call failed: %s", exc)
+    return None
+
+
 async def ask_portfolio_assistant(question: str) -> tuple[str, bool]:
-    """Query Cloud LLM (Gemini/Groq/OpenAI) or Ollama; fallback to mobile connect prompt."""
+    """Query Cloud LLM (Hugging Face/Gemini/Groq/OpenRouter/OpenAI) or Ollama; fallback to mobile connect."""
     settings = get_settings()
     system_prompt = _build_system_context()
 
-    # 1. Google Gemini (works locally & live Vercel when GEMINI_API_KEY is set)
+    # 1. Hugging Face Serverless Inference Router (works locally & live Vercel when HF_TOKEN is set)
+    if _resolved_hf_token():
+        ans = await _try_huggingface(question, system_prompt)
+        if ans:
+            return ans, True
+
+    # 2. Google Gemini (works locally & live Vercel when GEMINI_API_KEY is set)
     if settings.GEMINI_API_KEY.strip():
         ans = await _try_gemini(question, system_prompt)
         if ans:

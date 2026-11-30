@@ -29,6 +29,10 @@ class Settings(BaseSettings):
 
     OLLAMA_BASE_URL: str = "http://localhost:11435"
     DEFAULT_OLLAMA_MODEL: str = "llama3.2:latest"
+    HF_TOKEN: str = ""
+    HUGGINGFACE_API_KEY: str = ""
+    HF_LLM_MODEL: str = "meta-llama/Llama-3.2-3B-Instruct"
+    ENV_MODE: str = "local"
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-2.5-flash"
     GROQ_API_KEY: str = ""

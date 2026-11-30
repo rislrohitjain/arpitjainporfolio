@@ -111,3 +111,49 @@ def test_inquiry_persistence() -> None:
         created = resp.json()
         assert created["persisted_to"] == "postgresql"
         assert created["name"] == "Test Recruiter"
+
+
+def test_huggingface_router_chat_path(monkeypatch) -> None:
+    """Verify Hugging Face Router integration activates when HF_TOKEN is configured."""
+    import asyncio
+    from backend.config import get_settings
+    from backend import ollama_service
+
+    monkeypatch.setenv("HF_TOKEN", "hf_test_token_123")
+    get_settings.cache_clear()
+
+    class _MockResponse:
+        status_code = 200
+
+        def json(self):
+            return {
+                "choices": [
+                    {"message": {"content": "Arpit Jain works at Kogta Financial (India) Limited."}}
+                ]
+            }
+
+    class _MockAsyncClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def post(self, url, headers=None, json=None):
+            assert url == "https://router.huggingface.co/v1/chat/completions"
+            assert headers["Authorization"] == "Bearer hf_test_token_123"
+            assert json["model"] == "meta-llama/Llama-3.2-3B-Instruct"
+            return _MockResponse()
+
+    monkeypatch.setattr(ollama_service.httpx, "AsyncClient", _MockAsyncClient)
+    try:
+        assert ollama_service.active_llm_provider().startswith("huggingface:")
+        answer, ok = asyncio.run(ollama_service.ask_portfolio_assistant("Where does Arpit work?"))
+        assert ok is True
+        assert "Kogta Financial" in answer
+    finally:
+        monkeypatch.delenv("HF_TOKEN", raising=False)
+        get_settings.cache_clear()
