@@ -26,7 +26,7 @@ from backend.models import (
     PortfolioProfile,
     Subscriber,
 )
-from backend.ollama_service import ask_portfolio_assistant
+from backend.ollama_service import active_llm_provider, ask_portfolio_assistant
 from backend.seed import get_default_portfolio_dict, seed_database
 
 _in_memory_inquiries: list[dict[str, Any]] = []
@@ -265,12 +265,15 @@ def health_check(db: Session | None = Depends(get_db)) -> dict[str, Any]:
         except Exception:
             db_ok = False
 
+    provider = active_llm_provider()
     return {
         "status": "ok",
         "db_type": settings.DB_TYPE,
         "db_name": settings.DB_NAME,
         "postgres_connected": db_ok,
         "ollama_model": settings.DEFAULT_OLLAMA_MODEL,
+        "llm_provider": provider,
+        "llm_configured": provider != "unconfigured-on-vercel",
         "support_phone": settings.SUPPORT_PHONE,
         "subscriber_count": subscriber_count,
         "inquiry_count": inquiry_count,

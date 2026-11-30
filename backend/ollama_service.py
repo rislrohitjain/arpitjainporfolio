@@ -1,12 +1,31 @@
 """Multi-provider LLM chat support (Gemini / Groq / OpenAI / Ollama) with mobile fallback."""
 
 import logging
+import os
 import httpx
 
 from backend.config import get_settings
 from backend.seed import get_default_portfolio_dict
 
 logger = logging.getLogger(__name__)
+
+
+def active_llm_provider() -> str:
+    """Return the active configured LLM provider name without exposing secrets."""
+    settings = get_settings()
+    if settings.GEMINI_API_KEY.strip():
+        return f"gemini:{settings.GEMINI_MODEL}"
+    if settings.GROQ_API_KEY.strip():
+        return f"groq:{settings.GROQ_MODEL}"
+    if settings.OPENROUTER_API_KEY.strip():
+        return f"openrouter:{settings.OPENROUTER_MODEL}"
+    if settings.OPENAI_API_KEY.strip():
+        return f"openai:{settings.OPENAI_MODEL}"
+    if os.getenv("VERCEL") and any(
+        host in settings.OLLAMA_BASE_URL for host in ("localhost", "127.0.0.1", "host.docker.internal")
+    ):
+        return "unconfigured-on-vercel"
+    return f"ollama:{settings.DEFAULT_OLLAMA_MODEL}"
 
 
 def _build_system_context() -> str:
@@ -122,6 +141,7 @@ async def _try_openai_compatible(
 async def _try_ollama(question: str, system_prompt: str) -> str | None:
     """Query configured Ollama URLs and auto-discover an available local model."""
     settings = get_settings()
+    running_on_vercel = bool(os.getenv("VERCEL"))
     candidates = [
         settings.OLLAMA_BASE_URL.rstrip("/"),
         "http://host.docker.internal:11435",
@@ -131,8 +151,13 @@ async def _try_ollama(question: str, system_prompt: str) -> str | None:
     ]
     seen: list[str] = []
     for c in candidates:
-        if c and c not in seen:
-            seen.append(c)
+        if not c or c in seen:
+            continue
+        if running_on_vercel and any(h in c for h in ("localhost", "127.0.0.1", "host.docker.internal")):
+            continue
+        seen.append(c)
+    if not seen:
+        return None
 
     async with httpx.AsyncClient(timeout=90.0) as client:
         for base_url in seen:
@@ -194,7 +219,19 @@ async def ask_portfolio_assistant(question: str) -> tuple[str, bool]:
         if ans:
             return ans, True
 
-    # 3. OpenAI (when OPENAI_API_KEY is set)
+    # 3. OpenRouter (when OPENROUTER_API_KEY is set)
+    if settings.OPENROUTER_API_KEY.strip():
+        ans = await _try_openai_compatible(
+            "https://openrouter.ai/api/v1/chat/completions",
+            settings.OPENROUTER_API_KEY.strip(),
+            settings.OPENROUTER_MODEL,
+            question,
+            system_prompt,
+        )
+        if ans:
+            return ans, True
+
+    # 4. OpenAI (when OPENAI_API_KEY is set)
     if settings.OPENAI_API_KEY.strip():
         ans = await _try_openai_compatible(
             "https://api.openai.com/v1/chat/completions",
@@ -206,7 +243,7 @@ async def ask_portfolio_assistant(question: str) -> tuple[str, bool]:
         if ans:
             return ans, True
 
-    # 4. Local / Docker Ollama (auto-detects port 11435/11434 and installed model)
+    # 5. Local / Docker / Public Ollama (auto-detects port 11435/11434 and installed model)
     ans = await _try_ollama(question, system_prompt)
     if ans:
         return ans, True
