@@ -153,6 +153,27 @@ async def _try_openai_compatible(
     return None
 
 
+def _pick_best_ollama_model(models: list[str], preferred: str) -> str:
+    """Choose the best English-capable chat model available in Ollama, skipping embedding models."""
+    chat_models = [m for m in models if "embed" not in m.lower()]
+    pool = chat_models or models
+    priority = [
+        preferred,
+        "llama3.2:latest",
+        "llama3.1:latest",
+        "llama3.1:8b",
+        "gemma3:latest",
+        "gemma3:4b",
+        "phi3:latest",
+        "llama3.2:1b",
+        "mistral:latest",
+    ]
+    for candidate in priority:
+        if candidate and candidate in pool:
+            return candidate
+    return pool[0]
+
+
 async def _try_ollama(question: str, system_prompt: str) -> str | None:
     """Query configured Ollama URLs and auto-discover an available local model."""
     settings = get_settings()
@@ -183,11 +204,7 @@ async def _try_ollama(question: str, system_prompt: str) -> str | None:
                 models = [m.get("name", "") for m in tags_resp.json().get("models", []) if m.get("name")]
                 if not models:
                     continue
-                chosen_model = (
-                    settings.DEFAULT_OLLAMA_MODEL
-                    if settings.DEFAULT_OLLAMA_MODEL in models
-                    else models[0]
-                )
+                chosen_model = _pick_best_ollama_model(models, settings.DEFAULT_OLLAMA_MODEL)
                 chat_resp = await client.post(
                     f"{base_url}/api/chat",
                     json={
