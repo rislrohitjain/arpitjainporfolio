@@ -427,6 +427,15 @@ export class PortfolioPageComponent implements OnInit, OnDestroy {
     this.sendChat();
   }
 
+  private scrollChatToBottom(): void {
+    setTimeout(() => {
+      const windows = this.document.querySelectorAll('.chat-window');
+      windows.forEach((el) => {
+        el.scrollTop = el.scrollHeight;
+      });
+    }, 30);
+  }
+
   sendChat(): void {
     const question = this.chatInput.trim();
     if (!question || this.chatLoading()) {
@@ -435,6 +444,7 @@ export class PortfolioPageComponent implements OnInit, OnDestroy {
     this.chatHistory.update((items) => [...items, { role: 'user', text: question }]);
     this.chatInput = '';
     this.chatLoading.set(true);
+    this.scrollChatToBottom();
 
     this.portfolioService.askAssistant(question).subscribe({
       next: (res) => {
@@ -447,6 +457,7 @@ export class PortfolioPageComponent implements OnInit, OnDestroy {
           },
         ]);
         this.chatLoading.set(false);
+        this.scrollChatToBottom();
       },
       error: () => {
         this.chatHistory.update((items) => [
@@ -458,6 +469,7 @@ export class PortfolioPageComponent implements OnInit, OnDestroy {
           },
         ]);
         this.chatLoading.set(false);
+        this.scrollChatToBottom();
       },
     });
   }
