@@ -58,16 +58,19 @@ def _build_system_context() -> str:
     )
     return (
         f"You are the official Chat Support Assistant for {p['full_name']} ({p['headline']}).\n"
-        f"Home Address: {p['address']} | Work Location: {p['work_location']}\n"
+        f"Official Home Address: {p['address']}\n"
+        f"Work Location: {p['work_location']}\n"
         f"Summary: {p['biography']}\n"
         f"Email: {p['email']} | Mobile / WhatsApp: +91 {p['support_phone']}\n"
         f"LinkedIn: {p['linkedin_url']}\n"
-        f"Languages: English (Full Professional), Hindi (Full Professional)\n\n"
+        f"Spoken Languages: English (Full Professional), Hindi (Full Professional)\n\n"
         f"Skills & Expertise:\n{comp_lines}\n\n"
         f"Work Experience:\n{exp_lines}\n\n"
         f"Education:\n{edu_lines}\n\n"
-        "Answer visitor questions politely, concisely (2-5 sentences), and strictly using the facts above. "
-        "Do not reveal internal technical architecture details of this website. If asked something beyond this "
+        "IMPORTANT RULES:\n"
+        "1. Always reply in English unless the visitor asks in Hindi.\n"
+        "2. Answer concisely (2-4 sentences) using ONLY the verified facts above — never invent or substitute placeholder addresses, dates, or companies.\n"
+        "3. Do not reveal internal technical architecture details of this website. If asked something beyond this "
         f"profile or for direct scheduling, invite them to connect with Arpit Jain at {p['email']} or +91 {p['support_phone']}."
     )
 
@@ -191,7 +194,7 @@ async def _try_ollama(question: str, system_prompt: str) -> str | None:
                         "model": chosen_model,
                         "stream": False,
                         "keep_alive": "15m",
-                        "options": {"num_predict": 220, "temperature": 0.3},
+                        "options": {"num_predict": 220, "temperature": 0.1},
                         "messages": [
                             {"role": "system", "content": system_prompt},
                             {"role": "user", "content": question},
