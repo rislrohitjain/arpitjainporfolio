@@ -531,4 +531,6 @@ if _DIST_DIR.exists():
         candidate = _DIST_DIR / full_path
         if full_path and candidate.is_file():
             return FileResponse(candidate)
+        if full_path and "." in full_path.rsplit("/", 1)[-1]:
+            raise HTTPException(status_code=404, detail="Static asset not found.")
         return FileResponse(_DIST_DIR / "index.html")
