@@ -150,6 +150,7 @@ def test_huggingface_router_chat_path(monkeypatch) -> None:
 
     monkeypatch.setattr(ollama_service.httpx, "AsyncClient", _MockAsyncClient)
     try:
+        assert "20-12-1992" in ollama_service._build_system_context()
         assert ollama_service.active_llm_provider().startswith("huggingface:")
         answer, ok = asyncio.run(ollama_service.ask_portfolio_assistant("Where does Arpit work?"))
         assert ok is True

@@ -60,6 +60,7 @@ def _build_system_context() -> str:
         f"You are the official Chat Support Assistant for {p['full_name']} ({p['headline']}).\n"
         f"Official Home Address: {p['address']}\n"
         f"Work Location: {p['work_location']}\n"
+        "Date of Birth (DOB — share only when explicitly asked): 20-12-1992 (20 December 1992)\n"
         f"Summary: {p['biography']}\n"
         f"Email: {p['email']} | Mobile / WhatsApp: +91 {p['support_phone']}\n"
         f"LinkedIn: {p['linkedin_url']}\n"
